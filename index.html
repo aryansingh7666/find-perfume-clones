@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Find Perfume Clones | Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#c9a24b",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-container": "#7b3d4d",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#703344",
+                    "tertiary-fixed": "#b8f389",
+                    "inverse-surface": "#313030",
+                    "primary-fixed": "#ffdf9e",
+                    "on-surface-variant": "#4e4637",
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary": "#ffffff",
+                    "secondary": "#8c4a5b",
+                    "background": "#fcf9f8",
+                    "surface-tint": "#795902",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e5e2e1",
+                    "primary": "#795902",
+                    "on-primary-fixed": "#261a00",
+                    "surface-container": "#f0eded",
+                    "secondary-fixed": "#ffd9e0",
+                    "on-primary-fixed-variant": "#5b4300",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ffb1c2",
+                    "on-tertiary-fixed-variant": "#265100",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-fixed-dim": "#9dd770",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#ffadbf",
+                    "outline": "#7f7665",
+                    "on-surface": "#1c1b1b",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#204500",
+                    "on-secondary-fixed": "#390819",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary-container": "#7fb654",
+                    "outline-variant": "#d1c5b2",
+                    "on-tertiary-fixed": "#0c2000",
+                    "on-background": "#1c1b1b",
+                    "inverse-primary": "#ebc166",
+                    "on-primary-container": "#4f3900",
+                    "surface": "#fcf9f8",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#ebc166",
+                    "tertiary": "#386a0e",
+                    "accent-gold": "#C9A24B",
+                    "obsidian": "#141414"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "base": "8px",
+                    "xxl": "48px",
+                    "container_max": "1280px",
+                    "huge": "64px",
+                    "enormous": "96px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "h3": ["Manrope"],
+                    "h2": ["Playfair Display"],
+                    "h1": ["Playfair Display"],
+                    "small": ["Manrope"],
+                    "display": ["Playfair Display"],
+                    "display-mobile": ["Playfair Display"],
+                    "button": ["Manrope"],
+                    "body": ["Manrope"]
+            },
+            "fontSize": {
+                    "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "h2": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                    "h1": ["36px", {"lineHeight": "44px", "fontWeight": "600"}],
+                    "small": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "button": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body": ["16px", {"lineHeight": "26px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(20, 20, 20, 0.4), rgba(20, 20, 20, 0.7));
+        }
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Enhanced Hover CTA */
+        .perfume-card .cta-btn {
+            transform: translateY(10px);
+            opacity: 0.8;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .perfume-card:hover .cta-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        /* Hide element class for filtering */
+        .hidden-card {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container transition-colors duration-300">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full h-[84px] bg-[#f8f5ee] border-b border-[#e8e4db] z-50">
+<div class="flex items-center px-6 md:px-10 w-full h-full justify-between">
+    <!-- Left: Logo -->
+    <div class="flex-1 flex justify-start">
+        <a href="index.html" class="font-display text-[34px] font-bold text-primary cursor-pointer hover:opacity-80 transition-opacity whitespace-nowrap" style="letter-spacing: -0.5px;">Find Perfume Clones</a>
+    </div>
+    
+    <!-- Right: Button -->
+    <div class="flex-1 flex justify-end items-center gap-6">
+        <span class="material-symbols-outlined text-[#4a4a4a] text-[28px] cursor-pointer hover:text-[#c69c65] transition-colors" style="font-variation-settings: 'FILL' 0, 'wght' 300;">bookmark</span>
+        <button class="bg-[#cc9f62] text-white px-8 py-2.5 rounded-full font-body font-semibold tracking-wide hover:bg-[#b88c51] transition-all duration-300 shadow-sm text-[15px]" onclick="window.location.href='browse.html'">
+            Find Your Clone
+        </button>
+    </div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[600px] flex items-center justify-center text-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Luxury perfume display" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmtO9ttwb0XdGBWLKMuZv0y-g7o4HLUGjLaiGuIp376V7cuhqD18yoBKdFZ5UdRHgekqfZcttR6WACav9uLmN0BTC5tjEgm76lBKAXy3RCzqjzIW9hK_c8dSJMbKRnHH10EIIzQdGkNYvkYWR8Z396GsRH5WlQZQTy9Z6XR3jzhE5IBlOUCdU8G6H2Uog0GL3xNUU2yHjGtidJYmMsHUhVUWV26qiqIIU9dB93wvyDQ6uA7o3WU1LI-w"/>
+<div class="absolute inset-0 hero-overlay"></div>
+</div>
+<div class="relative z-10 max-w-3xl px-lg">
+<h1 class="font-display text-white text-display-mobile md:text-display mb-md">
+                    Discover Your Signature Scent, Without the Luxury Price Tag.
+                </h1>
+<p class="text-white/90 font-body text-body mb-xl max-w-xl mx-auto">
+                    Find curated, high-quality clones of the world's most iconic fragrances. Verified matches and direct affiliate links.
+                </p>
+<div class="flex max-w-lg mx-auto bg-white rounded-full border-2 border-accent-gold overflow-hidden p-xs shadow-xl">
+<input id="home-search-input" class="flex-grow border-none focus:ring-0 px-lg py-md text-on-surface font-body outline-none" placeholder="Search for a designer fragrance..." type="text"/>
+<button onclick="executeHomeSearch()" class="bg-accent-gold text-white px-xl py-sm rounded-full font-button uppercase tracking-widest hover:opacity-90 transition-opacity">Search</button>
+</div>
+</div>
+</section>
+<!-- Category Chips -->
+<section class="max-w-container_max mx-auto py-xl px-lg">
+<div class="flex flex-wrap justify-center gap-md" id="category-filters">
+<button data-filter="all" class="filter-btn active px-xl py-sm rounded-full border border-accent-gold bg-accent-gold text-white font-button transition-colors">All</button>
+<button data-filter="date-night" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Date Night</button>
+<button data-filter="everyday" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Everyday Wear</button>
+<button data-filter="office" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Office Wear</button>
+<button data-filter="vacation" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Vacations</button>
+<button data-filter="clubbing" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Clubbing</button>
+<button data-filter="special" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Special Occasions</button>
+</div>
+</section>
+<!-- Trending Luxury Perfumes -->
+<section class="max-w-container_max mx-auto py-xxl px-lg">
+<div class="flex items-end justify-between mb-xl">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface">Trending Luxury Perfumes</h2>
+<p class="text-on-surface-variant font-body">The most sought-after originals this season.</p>
+</div>
+<a class="text-primary font-button hover:underline" href="#">View All Originals</a>
+</div>
+<div id="trending-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-xl"></div>
+
+<script type="module">
+    import { supabase } from './src/supabaseClient.js';
+
+    async function loadTrending() {
+        const container = document.getElementById('trending-container');
+        if (!container) return;
+
+        // Fetch 4 luxury perfumes and their top clone
+        // Since we don't have a complex view, we'll fetch luxury perfumes, 
+        // then for each, fetch its top clone from matches.
+        const { data: luxuryPerfumes, error: luxErr } = await supabase
+            .from('luxury_perfumes')
+            .select('*')
+            .limit(4);
+
+        if (luxErr) {
+            console.error('Error fetching trending:', luxErr);
+            container.innerHTML = '<p class="text-red-500">Failed to load trending perfumes.</p>';
+            return;
+        }
+
+        if (luxuryPerfumes.length === 0) {
+            container.innerHTML = '<p class="text-gray-500">No trending perfumes found.</p>';
+            return;
+        }
+
+        let htmlContent = '';
+        let delay = 0;
+
+        for (const lp of luxuryPerfumes) {
+            // Get best clone
+            const { data: matches, error: matchErr } = await supabase
+                .from('matches')
+                .select(`
+                    *,
+                    clone_perfumes (*)
+                `)
+                .eq('luxury_perfume_id', lp.id)
+                .limit(1);
+
+            let cloneName = 'N/A';
+            let cloneBrand = '';
+            let clonePrice = 0;
+            let cloneLabel = 'Best Alternative';
+            
+            if (matches && matches.length > 0 && matches[0].clone_perfumes) {
+                const cp = matches[0].clone_perfumes;
+                cloneName = cp.name;
+                cloneBrand = cp.brand;
+                clonePrice = cp.price;
+                cloneLabel = matches[0].match_label;
+            }
+
+            const savings = lp.price - clonePrice;
+            const savingsText = savings > 0 ? `₹${savings.toLocaleString("en-IN")}` : '₹0';
+
+            htmlContent += `
+<div data-category="${lp.category.toLowerCase().replace(' ', '-')}" class="perfume-card reveal active bg-[#fcf9f8] rounded-[24px] overflow-hidden soft-shadow p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col" style="transition-delay: ${delay}ms;">
+    <div class="relative rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
+        <img class="w-full h-full object-cover" alt="${lp.name}" src="${lp.image_url}"/>
+    </div>
+    
+    <div class="text-left mt-4 mb-3">
+        <h3 class="font-display text-[20px] leading-tight mb-1 text-on-surface truncate">${lp.name}</h3>
+        <p class="text-[9px] text-accent-gold font-bold uppercase tracking-widest">${lp.brand}</p>
+    </div>
+    
+    <div class="text-left mb-4">
+        <h4 class="font-body font-bold text-[16px] text-on-surface leading-tight truncate">${cloneName} <span class="text-gray-400 font-normal text-[13px] ml-1">&mdash; ${cloneBrand}</span></h4>
+    </div>
+    
+    <div class="flex flex-col gap-1 mt-auto mb-3">
+        <div class="flex justify-between items-center text-gray-500 text-[10px] font-bold tracking-wider">
+            <span>ORIGINAL</span>
+            <span class="line-through">₹${lp.price.toLocaleString("en-IN")}</span>
+        </div>
+        <div class="flex justify-between items-center font-bold">
+            <span class="text-accent-gold text-[10px] tracking-wider">CLONE</span>
+            <span class="text-base text-gray-900">₹${clonePrice.toLocaleString("en-IN")}</span>
+        </div>
+        <div class="flex justify-between items-center text-emerald-600 text-[10px] font-bold tracking-wider pt-1 mt-0.5 border-t border-gray-200">
+            <span>SAVE</span>
+            <span>${savingsText}</span>
+        </div>
+    </div>
+    
+    <button onclick="window.location.href='perfume.html?slug=${lp.slug}'" class="w-full bg-[#251e18] text-white rounded-xl py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-colors">
+        Best Alternatives &rarr;
+    </button>
+</div>
+`;
+            delay += 100;
+        }
+
+        container.innerHTML = htmlContent;
+    }
+
+    document.addEventListener('DOMContentLoaded', loadTrending);
+</script>
+</section>
+<!-- Trust Strip -->
+<section class="bg-surface-container py-xl border-y border-outline-variant transition-colors duration-300">
+<div class="max-w-container_max mx-auto px-lg flex flex-col md:flex-row justify-around items-center gap-xl text-center">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-accent-gold text-3xl" data-icon="verified">verified</span>
+<span class="font-h3 text-h3">Verified Matches</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-accent-gold text-3xl" data-icon="link">link</span>
+<span class="font-h3 text-h3">Direct Affiliate Links</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-accent-gold text-3xl" data-icon="update">update</span>
+<span class="font-h3 text-h3">Updated Weekly</span>
+</div>
+</div>
+</section>
+<!-- Top Picks This Week -->
+<section class="max-w-container_max mx-auto py-xxl px-lg">
+<div class="mb-xl text-center">
+<h2 class="font-h2 text-h2 text-on-surface">Top Picks This Week</h2>
+<div class="w-24 h-1 bg-accent-gold mx-auto mt-sm"></div>
+</div>
+<div id="trending-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-xl"></div>
+
+<script type="module">
+    import { supabase } from './src/supabaseClient.js';
+
+    async function loadTrending() {
+        const container = document.getElementById('trending-container');
+        if (!container) return;
+
+        const { data: luxuryPerfumes, error: luxErr } = await supabase
+            .from('luxury_perfumes')
+            .select('*')
+            .limit(4);
+
+        if (luxErr) {
+            console.error('Error fetching trending:', luxErr);
+            container.innerHTML = '<p class="text-red-500">Failed to load trending perfumes.</p>';
+            return;
+        }
+
+        if (luxuryPerfumes.length === 0) {
+            container.innerHTML = '<p class="text-gray-500">No trending perfumes found.</p>';
+            return;
+        }
+
+        let htmlContent = '';
+        let delay = 0;
+
+        for (const lp of luxuryPerfumes) {
+            const { data: matches, error: matchErr } = await supabase
+                .from('matches')
+                .select(`
+                    *,
+                    clone_perfumes (*)
+                `)
+                .eq('luxury_perfume_id', lp.id)
+                .limit(1);
+
+            let cloneName = 'N/A';
+            let cloneBrand = '';
+            let clonePrice = 0;
+            let cloneLabel = 'Best Alternative';
+            
+            if (matches && matches.length > 0 && matches[0].clone_perfumes) {
+                const cp = matches[0].clone_perfumes;
+                cloneName = cp.name;
+                cloneBrand = cp.brand;
+                clonePrice = cp.price;
+                cloneLabel = matches[0].match_label;
+            }
+
+            const savings = lp.price - clonePrice;
+            const savingsText = savings > 0 ? `₹${savings.toLocaleString("en-IN")}` : '₹0';
+
+            htmlContent += `
+<div data-category="${lp.category.toLowerCase().replace(' ', '-')}" class="perfume-card reveal active bg-[#fcf9f8] rounded-[24px] overflow-hidden soft-shadow p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col" style="transition-delay: ${delay}ms;">
+    <div class="relative rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
+        <img class="w-full h-full object-cover" alt="${lp.name}" src="${lp.image_url}"/>
+    </div>
+    
+    <div class="text-left mt-4 mb-3">
+        <h3 class="font-display text-[20px] leading-tight mb-1 text-on-surface truncate">${lp.name}</h3>
+        <p class="text-[9px] text-accent-gold font-bold uppercase tracking-widest">${lp.brand}</p>
+    </div>
+    
+    <div class="text-left mb-4">
+        <h4 class="font-body font-bold text-[16px] text-on-surface leading-tight truncate">${cloneName} <span class="text-gray-400 font-normal text-[13px] ml-1">&mdash; ${cloneBrand}</span></h4>
+    </div>
+    
+    <div class="flex flex-col gap-1 mt-auto mb-3">
+        <div class="flex justify-between items-center text-gray-500 text-[10px] font-bold tracking-wider">
+            <span>ORIGINAL</span>
+            <span class="line-through">₹${lp.price.toLocaleString("en-IN")}</span>
+        </div>
+        <div class="flex justify-between items-center font-bold">
+            <span class="text-accent-gold text-[10px] tracking-wider">CLONE</span>
+            <span class="text-base text-gray-900">₹${clonePrice.toLocaleString("en-IN")}</span>
+        </div>
+        <div class="flex justify-between items-center text-emerald-600 text-[10px] font-bold tracking-wider pt-1 mt-0.5 border-t border-gray-200">
+            <span>SAVE</span>
+            <span>${savingsText}</span>
+        </div>
+    </div>
+    
+    <button onclick="window.location.href='perfume.html?slug=${lp.slug}'" class="w-full bg-[#251e18] text-white rounded-xl py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-colors">
+        Best Alternatives &rarr;
+    </button>
+</div>
+`;
+            delay += 100;
+        }
+
+        container.innerHTML = htmlContent;
+    }
+
+    document.addEventListener('DOMContentLoaded', loadTrending);
+</script>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-obsidian text-white pt-huge pb-xl">
+<div class="max-w-container_max mx-auto px-lg grid grid-cols-1 md:grid-cols-4 gap-xl mb-huge">
+<div class="col-span-1">
+<a class="font-display text-h2 text-accent-gold block mb-md" href="#">Find Perfume Clones</a>
+<p class="text-white/60 font-body text-small">
+                    Curating the finest fragrance alternatives for the discerning enthusiast. Discover your next favorite scent without the premium markup.
+                </p>
+</div>
+<div>
+<h4 class="font-h3 text-white mb-md">Explore</h4>
+<ul class="space-y-sm">
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="browse.html">Browse All Clones</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Top 10 This Month</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">New Arrivals</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Fragrance Guide</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-h3 text-white mb-md">Company</h4>
+<ul class="space-y-sm">
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">About Us</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Contact Us</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">FAQ</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Shipping Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-h3 text-white mb-md">Legal</h4>
+<ul class="space-y-sm">
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Privacy Policy</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Terms of Service</a></li>
+<li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Affiliate Disclosure</a></li>
+</ul>
+<div class="flex gap-md mt-xl">
+<a class="text-white/60 hover:text-accent-gold transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+</a>
+<a class="text-white/60 hover:text-accent-gold transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="max-w-container_max mx-auto px-lg border-t border-white/10 pt-xl text-center">
+<p class="text-[11px] text-white/40 font-body mb-sm uppercase tracking-widest">
+                Affiliate Disclosure: We may earn commissions from qualifying purchases made through our links.
+            </p>
+<p class="text-white/40 font-body text-small">
+                © 2024 Find Perfume Clones. All rights reserved.
+            </p>
+</div>
+</footer>
+<script>
+        // --- 1. Micro-interaction for cards ---
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const img = card.querySelector('img');
+                if (img) img.style.transform = 'scale(1.05)';
+            });
+            card.addEventListener('mouseleave', () => {
+                const img = card.querySelector('img');
+                if (img) img.style.transform = 'scale(1)';
+            });
+        });
+
+        document.querySelectorAll('img').forEach(img => {
+            img.style.transition = 'transform 0.5s ease';
+        });
+
+        // --- 2. Home Search Functionality ---
+        function executeHomeSearch() {
+            const query = document.getElementById('home-search-input').value.trim();
+            if (query) {
+                window.location.href = 'browse.html?search=' + encodeURIComponent(query);
+            } else {
+                window.location.href = 'browse.html';
+            }
+        }
+
+        // Allow pressing Enter to search
+        document.getElementById('home-search-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                executeHomeSearch();
+            }
+        });
+
+        // --- 3. Scroll Animations (Intersection Observer) ---
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 50;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // --- 4. Dynamic Category Filtering ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const perfumeCards = document.querySelectorAll('.perfume-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-accent-gold', 'text-white');
+                    b.classList.add('text-accent-gold', 'hover:bg-accent-gold/10');
+                });
+                // Add active class to clicked
+                btn.classList.add('bg-accent-gold', 'text-white');
+                btn.classList.remove('text-accent-gold', 'hover:bg-accent-gold/10');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                perfumeCards.forEach(card => {
+                    card.classList.remove('reveal', 'active'); // Reset animation
+                    
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.classList.remove('hidden-card');
+                        // Small timeout to allow display:block to apply before animating
+                        setTimeout(() => {
+                            card.classList.add('reveal', 'active');
+                        }, 50);
+                    } else {
+                        card.classList.add('hidden-card');
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

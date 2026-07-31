@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfume Findwer - Admin Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden-view { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans text-gray-900">
+
+    <!-- Auth Container -->
+    <div id="auth-container" class="flex items-center justify-center min-h-screen">
+        <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
+            <h2 class="text-2xl font-bold mb-6 text-center">Admin Login</h2>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Email</label>
+                    <input type="email" id="login-email" class="w-full border rounded px-3 py-2" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-1">Password</label>
+                    <input type="password" id="login-password" class="w-full border rounded px-3 py-2" required>
+                </div>
+                <button type="submit" class="w-full bg-black text-white rounded py-2 font-medium hover:bg-gray-800 transition-colors">
+                    Login
+                </button>
+                <p id="login-error" class="text-red-500 text-sm mt-3 text-center hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboard-container" class="hidden-view flex min-h-screen">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r">
+            <div class="p-6 border-b">
+                <h1 class="text-xl font-bold">Admin Panel</h1>
+                <button id="logout-btn" class="text-sm text-gray-500 hover:text-black mt-2 underline">Logout</button>
+            </div>
+            <nav class="p-4 space-y-2">
+                <a href="#luxury" class="nav-link block px-4 py-2 rounded bg-gray-100 font-medium" data-target="view-luxury">Luxury Perfumes</a>
+                <a href="#clones" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-clones">Clone Perfumes</a>
+                <a href="#matches" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-matches">Matches</a>
+                <a href="#affiliates" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-affiliates">Affiliate Links</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8 overflow-y-auto">
+            
+            <!-- Luxury Perfumes View -->
+            <section id="view-luxury" class="dashboard-view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Luxury Perfumes</h2>
+                    <button onclick="document.getElementById('form-luxury').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                </div>
+                
+                <!-- Add Form -->
+                <form id="form-luxury" class="bg-white p-6 rounded shadow mb-8 hidden">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm mb-1">Name</label>
+                            <input type="text" id="lux-name" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Brand</label>
+                            <input type="text" id="lux-brand" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm mb-1">Description</label>
+                        <textarea id="lux-desc" class="w-full border rounded px-3 py-2" rows="3"></textarea>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm mb-1">Top Notes (comma sep)</label>
+                            <input type="text" id="lux-top" class="w-full border rounded px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Heart Notes</label>
+                            <input type="text" id="lux-heart" class="w-full border rounded px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Base Notes</label>
+                            <input type="text" id="lux-base" class="w-full border rounded px-3 py-2">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm mb-1">Category</label>
+                            <input type="text" id="lux-category" class="w-full border rounded px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Price (₹)</label>
+                            <input type="number" id="lux-price" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Slug (auto-generates)</label>
+                            <input type="text" id="lux-slug" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm mb-1">Image Upload</label>
+                        <input type="file" id="lux-image" accept="image/*" class="w-full border rounded px-3 py-2" required>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Perfume</button>
+                    <p id="lux-msg" class="text-sm mt-2"></p>
+                </form>
+
+                <!-- Table -->
+                <div class="bg-white rounded shadow overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b">
+                                <th class="p-4 font-medium text-sm">Image</th>
+                                <th class="p-4 font-medium text-sm">Name</th>
+                                <th class="p-4 font-medium text-sm">Brand</th>
+                                <th class="p-4 font-medium text-sm">Price</th>
+                                <th class="p-4 font-medium text-sm">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-luxury"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Clone Perfumes View -->
+            <section id="view-clones" class="dashboard-view hidden-view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Clone Perfumes</h2>
+                    <button onclick="document.getElementById('form-clone').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                </div>
+                
+                <form id="form-clone" class="bg-white p-6 rounded shadow mb-8 hidden">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm mb-1">Name</label>
+                            <input type="text" id="clone-name" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Brand</label>
+                            <input type="text" id="clone-brand" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm mb-1">Price (₹)</label>
+                            <input type="number" id="clone-price" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Rating (out of 5)</label>
+                            <input type="number" step="0.1" id="clone-rating" class="w-full border rounded px-3 py-2" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm mb-1">Image Upload</label>
+                        <input type="file" id="clone-image" accept="image/*" class="w-full border rounded px-3 py-2" required>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Clone</button>
+                    <p id="clone-msg" class="text-sm mt-2"></p>
+                </form>
+
+                <div class="bg-white rounded shadow overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b">
+                                <th class="p-4 font-medium text-sm">Image</th>
+                                <th class="p-4 font-medium text-sm">Name</th>
+                                <th class="p-4 font-medium text-sm">Brand</th>
+                                <th class="p-4 font-medium text-sm">Price</th>
+                                <th class="p-4 font-medium text-sm">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-clones"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Matches View -->
+            <section id="view-matches" class="dashboard-view hidden-view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Matches</h2>
+                    <button onclick="document.getElementById('form-match').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                </div>
+                
+                <form id="form-match" class="bg-white p-6 rounded shadow mb-8 hidden">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm mb-1">Luxury Perfume</label>
+                            <select id="match-lux" class="w-full border rounded px-3 py-2" required></select>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Clone Perfume</label>
+                            <select id="match-clone" class="w-full border rounded px-3 py-2" required></select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm mb-1">Match Label (e.g. Closest Match)</label>
+                            <input type="text" id="match-label" class="w-full border rounded px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Match Notes</label>
+                            <input type="text" id="match-notes" class="w-full border rounded px-3 py-2">
+                        </div>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Match</button>
+                    <p id="match-msg" class="text-sm mt-2"></p>
+                </form>
+
+                <div class="bg-white rounded shadow overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b">
+                                <th class="p-4 font-medium text-sm">Luxury Perfume</th>
+                                <th class="p-4 font-medium text-sm">Clone Perfume</th>
+                                <th class="p-4 font-medium text-sm">Label</th>
+                                <th class="p-4 font-medium text-sm">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-matches"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Affiliate Links View -->
+            <section id="view-affiliates" class="dashboard-view hidden-view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Affiliate Links</h2>
+                    <button onclick="document.getElementById('form-affiliate').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                </div>
+                
+                <form id="form-affiliate" class="bg-white p-6 rounded shadow mb-8 hidden">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm mb-1">Clone Perfume</label>
+                            <select id="aff-clone" class="w-full border rounded px-3 py-2" required></select>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Retailer</label>
+                            <select id="aff-retailer" class="w-full border rounded px-3 py-2" required>
+                                <option value="Amazon">Amazon</option>
+                                <option value="Myntra">Myntra</option>
+                                <option value="Flipkart">Flipkart</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm mb-1">URL</label>
+                        <input type="url" id="aff-url" class="w-full border rounded px-3 py-2" required>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Link</button>
+                    <p id="aff-msg" class="text-sm mt-2"></p>
+                </form>
+
+                <div class="bg-white rounded shadow overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b">
+                                <th class="p-4 font-medium text-sm">Clone Perfume</th>
+                                <th class="p-4 font-medium text-sm">Retailer</th>
+                                <th class="p-4 font-medium text-sm">URL</th>
+                                <th class="p-4 font-medium text-sm">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-affiliates"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- App Logic -->
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
