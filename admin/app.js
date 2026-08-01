@@ -749,7 +749,7 @@ window.addQaCloneBlock = () => {
             
             <div class="mb-4">
                 <label class="block text-sm mb-1 font-bold text-blue-600">Smart Paste</label>
-                <textarea class="qa-clone-smart w-full border border-blue-200 bg-blue-50 rounded px-3 py-2 text-sm" rows="2" placeholder="Brand - Name - Rs. XXXX - X.X/5 - Match Label"></textarea>
+                <textarea class="qa-clone-smart w-full border border-blue-200 bg-blue-50 rounded px-3 py-2 text-sm" rows="5" placeholder="[Name]\nBrand\n[Brand Name]\nPrice (India)\n[Price]\nRating\n[Rating]\nSimilarity\n[Similarity Label]"></textarea>
                 <button type="button" onclick="window.qaParseClone('${blockId}')" class="mt-2 bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm">Auto Fill Clone</button>
             </div>
             
@@ -789,83 +789,74 @@ window.addQaCloneBlock = () => {
     window.addQaRetailerRow(containerId);
 };
 
+// Robust Smart Paste Parser
+function parseSmartData(text) {
+    const lines = text.split('\\n').map(l => l.trim()).filter(l => l);
+    if (lines.length === 0) return null;
+    
+    const data = {};
+    const labels = ['Brand', 'Price (India)', 'Price', 'Rating', 'Similarity', 'Description', 'Top Notes', 'Heart Notes', 'Base Notes'];
+    
+    if (!labels.includes(lines[0])) {
+        data.Name = lines[0];
+    }
+    
+    let currentLabel = null;
+    let currentValue = [];
+    
+    for (let i = 1; i < lines.length; i++) {
+        const line = lines[i];
+        const foundLabel = labels.find(l => line.toLowerCase() === l.toLowerCase() || line.toLowerCase().startsWith(l.toLowerCase() + ':'));
+        
+        if (foundLabel) {
+            if (currentLabel) data[currentLabel] = currentValue.join('\\n').trim();
+            currentLabel = foundLabel === 'Price' ? 'Price (India)' : foundLabel;
+            currentValue = [];
+            
+            const parts = line.split(':');
+            if (parts.length > 1 && parts[1].trim() !== '') {
+                currentValue.push(parts.slice(1).join(':').trim());
+            }
+        } else {
+            if (currentLabel) {
+                currentValue.push(line);
+            } else if (!data.Name) {
+                data.Name = line;
+            }
+        }
+    }
+    
+    if (currentLabel) data[currentLabel] = currentValue.join('\\n').trim();
+    
+    if (data['Price (India)']) {
+        const match = data['Price (India)'].match(/[0-9,]+/);
+        if (match) data.PriceParsed = parseInt(match[0].replace(/,/g, ''), 10);
+    }
+    if (data['Rating']) {
+        const match = data['Rating'].match(/[0-9]+(\.[0-9]+)?/);
+        if (match) data.RatingParsed = match[0];
+    }
+    
+    return data;
+}
+
 // Smart Paste Logic for Luxury
 document.getElementById('qa-lux-smart-btn')?.addEventListener('click', () => {
     const text = document.getElementById('qa-lux-smart').value;
     if (!text) return;
     
     try {
-        console.log("Parsing Luxury Text:\\n", text);
-        const lines = text.split('\\n').map(l => l.trim()).filter(l => l);
+        const parsed = parseSmartData(text);
+        if (!parsed) return;
         
-        // Multi-line structured format detection
-        if (lines.includes('Brand') || lines.some(l => l.includes('Price')) || lines.includes('Description')) {
-            let name = lines[0] !== 'Brand' ? lines[0] : '';
-            if (name) document.getElementById('qa-lux-name').value = name;
-            
-            for (let i = 0; i < lines.length; i++) {
-                const l = lines[i].toLowerCase();
-                if (l === 'brand' && lines[i+1]) {
-                    document.getElementById('qa-lux-brand').value = lines[i+1];
-                }
-                else if (l.includes('price') && lines[i+1]) {
-                    let priceMatch = lines[i+1].match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
-                    if (priceMatch) document.getElementById('qa-lux-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
-                }
-                else if (l === 'description') {
-                    let desc = [];
-                    for (let j = i+1; j < lines.length; j++) {
-                        const nextL = lines[j].toLowerCase();
-                        if (['brand','price','rating','similarity','top notes:','heart notes:','base notes:','category:'].some(k => nextL.startsWith(k))) break;
-                        desc.push(lines[j]);
-                    }
-                    document.getElementById('qa-lux-desc').value = desc.join(' ');
-                }
-                else if (l.includes('top notes:')) document.getElementById('qa-lux-top').value = l.split(/top notes:/i)[1].trim();
-                else if (l.includes('heart notes:')) document.getElementById('qa-lux-heart').value = l.split(/heart notes:/i)[1].trim();
-                else if (l.includes('base notes:')) document.getElementById('qa-lux-base').value = l.split(/base notes:/i)[1].trim();
-                else if (l.includes('category:')) {
-                    let c = l.split(/category:/i)[1].trim().toLowerCase();
-                    if (c.includes('men')) document.getElementById('qa-lux-category').value = 'For Him';
-                    else if (c.includes('women')) document.getElementById('qa-lux-category').value = 'For Her';
-                    else document.getElementById('qa-lux-category').value = 'Unisex';
-                }
-            }
-        } else {
-            // Old one-line parser fallback
-            const line1 = lines[0]; // Title/brand/price
-            
-            let priceMatch = line1.match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
-            if (priceMatch) {
-                document.getElementById('qa-lux-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
-            }
-            
-            let byParts = line1.replace(/(?:rs\.?|₹|inr)\s*[0-9,]+/i, '').split(/\s+by\s+/i);
-            if (byParts.length >= 2) {
-                document.getElementById('qa-lux-name').value = byParts[0].trim();
-                document.getElementById('qa-lux-brand').value = byParts[1].replace(/-$/, '').trim();
-            } else {
-                let dashParts = line1.split('-');
-                if (dashParts.length >= 2) {
-                    document.getElementById('qa-lux-brand').value = dashParts[0].trim();
-                    document.getElementById('qa-lux-name').value = dashParts[1].replace(/(?:rs\.?|₹|inr).*/i, '').trim();
-                }
-            }
-            
-            // Notes parsing fallback
-            for(let line of lines) {
-                const l = line.toLowerCase();
-                if (l.includes('top notes:')) document.getElementById('qa-lux-top').value = l.split(/top notes:/i)[1].trim();
-                else if (l.includes('heart notes:')) document.getElementById('qa-lux-heart').value = l.split(/heart notes:/i)[1].trim();
-                else if (l.includes('base notes:')) document.getElementById('qa-lux-base').value = l.split(/base notes:/i)[1].trim();
-                else if (l.includes('category:')) {
-                    let c = l.split(/category:/i)[1].trim().toLowerCase();
-                    if (c.includes('men')) document.getElementById('qa-lux-category').value = 'For Him';
-                    else if (c.includes('women')) document.getElementById('qa-lux-category').value = 'For Her';
-                    else document.getElementById('qa-lux-category').value = 'Unisex';
-                }
-            }
-        }
+        if (parsed.Name) document.getElementById('qa-lux-name').value = parsed.Name;
+        if (parsed.Brand) document.getElementById('qa-lux-brand').value = parsed.Brand;
+        if (parsed.PriceParsed) document.getElementById('qa-lux-price').value = parsed.PriceParsed;
+        if (parsed.Description) document.getElementById('qa-lux-desc').value = parsed.Description;
+        if (parsed['Top Notes']) document.getElementById('qa-lux-top').value = parsed['Top Notes'];
+        if (parsed['Heart Notes']) document.getElementById('qa-lux-heart').value = parsed['Heart Notes'];
+        if (parsed['Base Notes']) document.getElementById('qa-lux-base').value = parsed['Base Notes'];
+        
         document.getElementById('qa-lux-smart').value = '';
     } catch (e) {
         console.error("Smart paste error", e);
@@ -879,47 +870,15 @@ window.qaParseClone = (blockId) => {
     if (!text) return;
     
     try {
-        console.log("Parsing Clone Text:\\n", text);
-        const lines = text.split('\\n').map(l => l.trim()).filter(l => l);
+        const parsed = parseSmartData(text);
+        if (!parsed) return;
         
-        if (lines.includes('Brand') || lines.some(l => l.includes('Price')) || lines.some(l => l.includes('Rating'))) {
-            let name = lines[0] !== 'Brand' ? lines[0] : '';
-            if (name) block.querySelector('.qa-clone-name').value = name;
-            
-            for (let i = 0; i < lines.length; i++) {
-                const l = lines[i].toLowerCase();
-                if (l === 'brand' && lines[i+1]) {
-                    block.querySelector('.qa-clone-brand').value = lines[i+1];
-                }
-                else if (l.includes('price') && lines[i+1]) {
-                    let priceMatch = lines[i+1].match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
-                    if (priceMatch) block.querySelector('.qa-clone-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
-                }
-                else if (l.includes('rating') && lines[i+1]) {
-                    let ratingMatch = lines[i+1].match(/([0-9]+(\.[0-9]+)?)\s*\/\s*5/);
-                    if (ratingMatch) block.querySelector('.qa-clone-rating').value = ratingMatch[1];
-                }
-                else if (l.includes('similarity') && lines[i+1]) {
-                    block.querySelector('.qa-clone-match').value = lines[i+1];
-                }
-            }
-        } else {
-            // Old one-line parser fallback
-            const parts = text.split('-').map(s => s.trim());
-            if (parts.length >= 2) block.querySelector('.qa-clone-brand').value = parts[0];
-            if (parts.length >= 2) block.querySelector('.qa-clone-name').value = parts[1];
-            
-            for (let p of parts) {
-                let priceMatch = p.match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
-                if (priceMatch) block.querySelector('.qa-clone-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
-                
-                let ratingMatch = p.match(/([0-9]+(\.[0-9]+)?)\s*\/\s*5/);
-                if (ratingMatch) block.querySelector('.qa-clone-rating').value = ratingMatch[1];
-                else if (p.toLowerCase().includes('match') || p.toLowerCase().includes('alternative') || p.toLowerCase().includes('clone') || p.includes('%')) {
-                    block.querySelector('.qa-clone-match').value = p;
-                }
-            }
-        }
+        if (parsed.Name) block.querySelector('.qa-clone-name').value = parsed.Name;
+        if (parsed.Brand) block.querySelector('.qa-clone-brand').value = parsed.Brand;
+        if (parsed.PriceParsed) block.querySelector('.qa-clone-price').value = parsed.PriceParsed;
+        if (parsed.RatingParsed) block.querySelector('.qa-clone-rating').value = parsed.RatingParsed;
+        if (parsed.Similarity) block.querySelector('.qa-clone-match').value = parsed.Similarity;
+        
         block.querySelector('.qa-clone-smart').value = '';
     } catch(e) {
         console.error("Clone parse error", e);
