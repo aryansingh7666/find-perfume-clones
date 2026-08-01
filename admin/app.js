@@ -794,40 +794,76 @@ document.getElementById('qa-lux-smart-btn')?.addEventListener('click', () => {
     const text = document.getElementById('qa-lux-smart').value;
     if (!text) return;
     
-    // Example: "Baccarat Rouge 540 by Maison Francis Kurkdjian - Rs. 35000"
-    // Or multi-line with notes
     try {
-        const lines = text.split('\n');
-        const line1 = lines[0]; // Title/brand/price
+        console.log("Parsing Luxury Text:\\n", text);
+        const lines = text.split('\\n').map(l => l.trim()).filter(l => l);
         
-        let priceMatch = line1.match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
-        if (priceMatch) {
-            document.getElementById('qa-lux-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
-        }
-        
-        let byParts = line1.replace(/(?:rs\.?|₹|inr)\s*[0-9,]+/i, '').split(/\s+by\s+/i);
-        if (byParts.length >= 2) {
-            document.getElementById('qa-lux-name').value = byParts[0].trim();
-            document.getElementById('qa-lux-brand').value = byParts[1].replace(/-$/, '').trim();
-        } else {
-            let dashParts = line1.split('-');
-            if (dashParts.length >= 2) {
-                document.getElementById('qa-lux-brand').value = dashParts[0].trim();
-                document.getElementById('qa-lux-name').value = dashParts[1].replace(/(?:rs\.?|₹|inr).*/i, '').trim();
+        // Multi-line structured format detection
+        if (lines.includes('Brand') || lines.some(l => l.includes('Price')) || lines.includes('Description')) {
+            let name = lines[0] !== 'Brand' ? lines[0] : '';
+            if (name) document.getElementById('qa-lux-name').value = name;
+            
+            for (let i = 0; i < lines.length; i++) {
+                const l = lines[i].toLowerCase();
+                if (l === 'brand' && lines[i+1]) {
+                    document.getElementById('qa-lux-brand').value = lines[i+1];
+                }
+                else if (l.includes('price') && lines[i+1]) {
+                    let priceMatch = lines[i+1].match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
+                    if (priceMatch) document.getElementById('qa-lux-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
+                }
+                else if (l === 'description') {
+                    let desc = [];
+                    for (let j = i+1; j < lines.length; j++) {
+                        const nextL = lines[j].toLowerCase();
+                        if (['brand','price','rating','similarity','top notes:','heart notes:','base notes:','category:'].some(k => nextL.startsWith(k))) break;
+                        desc.push(lines[j]);
+                    }
+                    document.getElementById('qa-lux-desc').value = desc.join(' ');
+                }
+                else if (l.includes('top notes:')) document.getElementById('qa-lux-top').value = l.split(/top notes:/i)[1].trim();
+                else if (l.includes('heart notes:')) document.getElementById('qa-lux-heart').value = l.split(/heart notes:/i)[1].trim();
+                else if (l.includes('base notes:')) document.getElementById('qa-lux-base').value = l.split(/base notes:/i)[1].trim();
+                else if (l.includes('category:')) {
+                    let c = l.split(/category:/i)[1].trim().toLowerCase();
+                    if (c.includes('men')) document.getElementById('qa-lux-category').value = 'For Him';
+                    else if (c.includes('women')) document.getElementById('qa-lux-category').value = 'For Her';
+                    else document.getElementById('qa-lux-category').value = 'Unisex';
+                }
             }
-        }
-        
-        // Notes parsing
-        for(let line of lines) {
-            const l = line.toLowerCase();
-            if (l.includes('top notes:')) document.getElementById('qa-lux-top').value = line.split(/top notes:/i)[1].trim();
-            else if (l.includes('heart notes:')) document.getElementById('qa-lux-heart').value = line.split(/heart notes:/i)[1].trim();
-            else if (l.includes('base notes:')) document.getElementById('qa-lux-base').value = line.split(/base notes:/i)[1].trim();
-            else if (l.includes('category:')) {
-                let c = line.split(/category:/i)[1].trim().toLowerCase();
-                if (c.includes('men')) document.getElementById('qa-lux-category').value = 'For Him';
-                else if (c.includes('women')) document.getElementById('qa-lux-category').value = 'For Her';
-                else document.getElementById('qa-lux-category').value = 'Unisex';
+        } else {
+            // Old one-line parser fallback
+            const line1 = lines[0]; // Title/brand/price
+            
+            let priceMatch = line1.match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
+            if (priceMatch) {
+                document.getElementById('qa-lux-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
+            }
+            
+            let byParts = line1.replace(/(?:rs\.?|₹|inr)\s*[0-9,]+/i, '').split(/\s+by\s+/i);
+            if (byParts.length >= 2) {
+                document.getElementById('qa-lux-name').value = byParts[0].trim();
+                document.getElementById('qa-lux-brand').value = byParts[1].replace(/-$/, '').trim();
+            } else {
+                let dashParts = line1.split('-');
+                if (dashParts.length >= 2) {
+                    document.getElementById('qa-lux-brand').value = dashParts[0].trim();
+                    document.getElementById('qa-lux-name').value = dashParts[1].replace(/(?:rs\.?|₹|inr).*/i, '').trim();
+                }
+            }
+            
+            // Notes parsing fallback
+            for(let line of lines) {
+                const l = line.toLowerCase();
+                if (l.includes('top notes:')) document.getElementById('qa-lux-top').value = l.split(/top notes:/i)[1].trim();
+                else if (l.includes('heart notes:')) document.getElementById('qa-lux-heart').value = l.split(/heart notes:/i)[1].trim();
+                else if (l.includes('base notes:')) document.getElementById('qa-lux-base').value = l.split(/base notes:/i)[1].trim();
+                else if (l.includes('category:')) {
+                    let c = l.split(/category:/i)[1].trim().toLowerCase();
+                    if (c.includes('men')) document.getElementById('qa-lux-category').value = 'For Him';
+                    else if (c.includes('women')) document.getElementById('qa-lux-category').value = 'For Her';
+                    else document.getElementById('qa-lux-category').value = 'Unisex';
+                }
             }
         }
         document.getElementById('qa-lux-smart').value = '';
@@ -842,20 +878,46 @@ window.qaParseClone = (blockId) => {
     const text = block.querySelector('.qa-clone-smart').value;
     if (!text) return;
     
-    // Example: Lattafa - Fakhar Black - Rs. 1450 - 4.6/5 - Closest Match
     try {
-        const parts = text.split('-').map(s => s.trim());
-        if (parts.length >= 2) block.querySelector('.qa-clone-brand').value = parts[0];
-        if (parts.length >= 2) block.querySelector('.qa-clone-name').value = parts[1];
+        console.log("Parsing Clone Text:\\n", text);
+        const lines = text.split('\\n').map(l => l.trim()).filter(l => l);
         
-        for (let p of parts) {
-            let priceMatch = p.match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
-            if (priceMatch) block.querySelector('.qa-clone-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
+        if (lines.includes('Brand') || lines.some(l => l.includes('Price')) || lines.some(l => l.includes('Rating'))) {
+            let name = lines[0] !== 'Brand' ? lines[0] : '';
+            if (name) block.querySelector('.qa-clone-name').value = name;
             
-            let ratingMatch = p.match(/([0-9]+(\.[0-9]+)?)\s*\/\s*5/);
-            if (ratingMatch) block.querySelector('.qa-clone-rating').value = ratingMatch[1];
-            else if (p.toLowerCase().includes('match') || p.toLowerCase().includes('alternative') || p.toLowerCase().includes('clone')) {
-                block.querySelector('.qa-clone-match').value = p;
+            for (let i = 0; i < lines.length; i++) {
+                const l = lines[i].toLowerCase();
+                if (l === 'brand' && lines[i+1]) {
+                    block.querySelector('.qa-clone-brand').value = lines[i+1];
+                }
+                else if (l.includes('price') && lines[i+1]) {
+                    let priceMatch = lines[i+1].match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
+                    if (priceMatch) block.querySelector('.qa-clone-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
+                }
+                else if (l.includes('rating') && lines[i+1]) {
+                    let ratingMatch = lines[i+1].match(/([0-9]+(\.[0-9]+)?)\s*\/\s*5/);
+                    if (ratingMatch) block.querySelector('.qa-clone-rating').value = ratingMatch[1];
+                }
+                else if (l.includes('similarity') && lines[i+1]) {
+                    block.querySelector('.qa-clone-match').value = lines[i+1];
+                }
+            }
+        } else {
+            // Old one-line parser fallback
+            const parts = text.split('-').map(s => s.trim());
+            if (parts.length >= 2) block.querySelector('.qa-clone-brand').value = parts[0];
+            if (parts.length >= 2) block.querySelector('.qa-clone-name').value = parts[1];
+            
+            for (let p of parts) {
+                let priceMatch = p.match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
+                if (priceMatch) block.querySelector('.qa-clone-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
+                
+                let ratingMatch = p.match(/([0-9]+(\.[0-9]+)?)\s*\/\s*5/);
+                if (ratingMatch) block.querySelector('.qa-clone-rating').value = ratingMatch[1];
+                else if (p.toLowerCase().includes('match') || p.toLowerCase().includes('alternative') || p.toLowerCase().includes('clone') || p.includes('%')) {
+                    block.querySelector('.qa-clone-match').value = p;
+                }
             }
         }
         block.querySelector('.qa-clone-smart').value = '';
