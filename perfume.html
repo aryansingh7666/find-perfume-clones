@@ -229,7 +229,10 @@
                         <div class="flex-1">
                             <span class="pill ${pillClass} mb-2">${m.match_label}</span>
                             <h3 class="font-h1 text-[18px] md:text-[22px] text-on-background leading-tight mb-1">${cp.name}</h3>
-                            <p class="text-[12px] md:text-[13px] text-outline font-body">by ${cp.brand}</p>
+                            <p class="text-[12px] md:text-[13px] text-outline font-body mb-2">by ${cp.brand}</p>
+                            <div class="flex gap-1 flex-wrap">
+                                ${cp.available_sizes && cp.available_sizes.length > 0 ? cp.available_sizes.map(s => `<span class="px-1.5 py-0.5 border border-outline-variant text-[10px] rounded text-on-surface-variant">${s}</span>`).join('') : ''}
+                            </div>
                         </div>
                         
                         <!-- Price & Rating -->
@@ -310,9 +313,12 @@
             </div>
         </div>
         
-        <div class="flex items-center gap-4 md:gap-6">
+        <div class="flex items-center gap-4 md:gap-6 flex-wrap">
             <span class="font-display text-[24px] md:text-[32px] text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
             <span class="px-3 md:px-4 py-1.5 md:py-2 bg-surface-container-high text-on-surface-variant rounded-full font-small text-[11px] md:text-[13px]">${luxury.category}</span>
+            <div class="flex gap-1">
+                ${luxury.available_sizes && luxury.available_sizes.length > 0 ? luxury.available_sizes.map(s => `<span class="px-2 py-1 border border-outline-variant text-[11px] rounded text-on-surface-variant">${s}</span>`).join('') : ''}
+            </div>
         </div>
     </div>
 </section>

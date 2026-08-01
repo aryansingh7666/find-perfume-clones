@@ -157,6 +157,7 @@ window.cancelEdit = (section) => {
     const btnCancelId = `btn-cancel-${section}`;
     
     document.getElementById(formId).reset();
+    document.querySelectorAll(`#${formId} input[type="checkbox"]`).forEach(cb => cb.checked = false);
     document.getElementById(btnSubmitId).textContent = 'Save ' + section.charAt(0).toUpperCase() + section.slice(1);
     document.getElementById(btnCancelId).classList.add('hidden');
     document.getElementById(formId).classList.add('hidden');
@@ -185,12 +186,21 @@ window.editRow = (section, id) => {
         document.getElementById('lux-category').value = p.category || '';
         document.getElementById('lux-price').value = p.price;
         document.getElementById('lux-slug').value = p.slug;
+        
+        const occ = p.occasions || [];
+        document.querySelectorAll('#lux-occasions input[type="checkbox"]').forEach(cb => cb.checked = occ.includes(cb.value));
+        
+        const sizes = p.available_sizes || [];
+        document.querySelectorAll('#lux-sizes input[type="checkbox"]').forEach(cb => cb.checked = sizes.includes(cb.value));
     } else if (section === 'clone') {
         const p = clonePerfumes.find(x => x.id === id);
         document.getElementById('clone-name').value = p.name;
         document.getElementById('clone-brand').value = p.brand;
         document.getElementById('clone-price').value = p.price;
         document.getElementById('clone-rating').value = p.rating;
+        
+        const sizes = p.available_sizes || [];
+        document.querySelectorAll('#clone-sizes input[type="checkbox"]').forEach(cb => cb.checked = sizes.includes(cb.value));
     } else if (section === 'match') {
         const m = matches.find(x => x.id === id);
         document.getElementById('match-lux').value = m.luxury_perfume_id;
@@ -452,6 +462,8 @@ document.getElementById('form-luxury').addEventListener('submit', async (e) => {
             category: document.getElementById('lux-category').value,
             price: document.getElementById('lux-price').value,
             slug: document.getElementById('lux-slug').value,
+            occasions: Array.from(document.querySelectorAll('#lux-occasions input:checked')).map(cb => cb.value),
+            available_sizes: Array.from(document.querySelectorAll('#lux-sizes input:checked')).map(cb => cb.value),
             image_url: imageUrl
         };
 
@@ -503,6 +515,7 @@ document.getElementById('form-clone').addEventListener('submit', async (e) => {
             brand: document.getElementById('clone-brand').value,
             price: document.getElementById('clone-price').value,
             rating: document.getElementById('clone-rating').value,
+            available_sizes: Array.from(document.querySelectorAll('#clone-sizes input:checked')).map(cb => cb.value),
             image_url: imageUrl
         };
 
