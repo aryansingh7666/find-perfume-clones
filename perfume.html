@@ -180,6 +180,11 @@
                 .neq('id', luxury.id)
                 .limit(4);
 
+            if (matchErr) {
+                console.error("Match error:", matchErr);
+                container.innerHTML += `<p class="text-red-500 p-4">Debug Error: ${matchErr.message}</p>`;
+            }
+
             // Render Clones HTML
             let clonesHtml = '';
             if (matches && matches.length > 0) {
