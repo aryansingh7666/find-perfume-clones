@@ -787,58 +787,42 @@ window.addQaCloneBlock = () => {
     document.getElementById('qa-clones-container').insertAdjacentHTML('beforeend', html);
     // Add one retailer row by default
     window.addQaRetailerRow(containerId);
-// Robust Regex-Based Smart Paste Parser
-function parseSmartData(text) {
-    const data = {};
-    // Regex matches the labels case-insensitively and captures them
-    const regex = /(brand|price \(india\)|price|rating|similarity|description|top notes|heart notes|base notes):?\s*/i;
-    
-    // Clean up asterisks and emojis
-    text = text.replace(/⭐/g, '').replace(/\*/g, '').trim();
-    
-    // Split by the labels. Capturing groups ensure the labels themselves are kept in the resulting array.
-    const parts = text.split(regex).map(s => s ? s.trim() : '');
-    
-    // If the first part doesn't match a label, it's the Name
-    if (parts.length > 0 && parts[0] !== '') {
-        const isLabel = /(brand|price \(india\)|price|rating|similarity|description|top notes|heart notes|base notes)/i.test(parts[0]);
-        if (!isLabel) {
-            data.Name = parts[0];
-        }
-    }
-    
-    // Iterate through the parts to map labels to their corresponding values
-    for (let i = 0; i < parts.length; i++) {
-        const p = parts[i].toLowerCase();
-        
-        let label = null;
-        if (p === 'brand') label = 'Brand';
-        else if (p === 'price (india)' || p === 'price') label = 'Price (India)';
-        else if (p === 'rating') label = 'Rating';
-        else if (p === 'similarity') label = 'Similarity';
-        else if (p === 'description') label = 'Description';
-        else if (p === 'top notes') label = 'Top Notes';
-        else if (p === 'heart notes') label = 'Heart Notes';
-        else if (p === 'base notes') label = 'Base Notes';
-        
-        if (label && i + 1 < parts.length) {
-            // The value is in the very next index of the split array
-            let val = parts[i + 1].replace(/^[:\-]\s*/, '').trim();
-            data[label] = val;
-        }
-    }
-    
-    // Additional cleaning for strict fields
-    if (data['Price (India)']) {
-        const match = data['Price (India)'].match(/[0-9,]+/);
-        if (match) data.PriceParsed = parseInt(match[0].replace(/,/g, ''), 10);
-    }
-    if (data['Rating']) {
-        const match = data['Rating'].match(/[0-9]+(\.[0-9]+)?/);
-        if (match) data.RatingParsed = match[0];
-    }
-    
-    return data;
+function parseSmartPaste(text) {
+  const labels = ["Brand", "Price (India)", "Price", "Rating", "Similarity", "Description", "Top Notes", "Heart Notes", "Base Notes"];
+
+  // Build a regex that splits the text right before any known label
+  const labelPattern = new RegExp(`(?=^(${labels.map(l => l.replace(/[().]/g, '\\\\$&')).join('|')})$)`, 'gm');
+  const parts = text.split(labelPattern).map(p => p.trim()).filter(Boolean);
+
+  const result = {
+    name: parts[0] || "",
+    brand: "",
+    price: "",
+    rating: "",
+    similarity: "",
+    description: "",
+    topNotes: "",
+    heartNotes: "",
+    baseNotes: ""
+  };
+
+  for (let i = 1; i < parts.length; i++) {
+    const chunk = parts[i];
+    const lines = chunk.split("\\n");
+    const label = lines[0].trim();
+    const value = lines.slice(1).join("\\n").trim();
+
+    if (label === "Brand") result.brand = value;
+    else if (label === "Price (India)" || label === "Price") result.price = value.replace(/[₹,]/g, "").split(/[–-]/)[0].trim();
+    else if (label === "Rating") result.rating = (value.match(/[\\d.]+/) || [""])[0];
+    else if (label === "Similarity") result.similarity = value;
+    else if (label === "Description") result.description = value;
+    else if (label === "Top Notes") result.topNotes = value;
+    else if (label === "Heart Notes") result.heartNotes = value;
+    else if (label === "Base Notes") result.baseNotes = value;
+  }
+
+  return result;
 }
 
 // Smart Paste Logic for Luxury
@@ -847,16 +831,16 @@ document.getElementById('qa-lux-smart-btn')?.addEventListener('click', () => {
     if (!text) return;
     
     try {
-        const parsed = parseSmartData(text);
+        const parsed = parseSmartPaste(text);
         if (!parsed) return;
         
-        if (parsed.Name) document.getElementById('qa-lux-name').value = parsed.Name;
-        if (parsed.Brand) document.getElementById('qa-lux-brand').value = parsed.Brand;
-        if (parsed.PriceParsed) document.getElementById('qa-lux-price').value = parsed.PriceParsed;
-        if (parsed.Description) document.getElementById('qa-lux-desc').value = parsed.Description;
-        if (parsed['Top Notes']) document.getElementById('qa-lux-top').value = parsed['Top Notes'];
-        if (parsed['Heart Notes']) document.getElementById('qa-lux-heart').value = parsed['Heart Notes'];
-        if (parsed['Base Notes']) document.getElementById('qa-lux-base').value = parsed['Base Notes'];
+        if (parsed.name) document.getElementById('qa-lux-name').value = parsed.name;
+        if (parsed.brand) document.getElementById('qa-lux-brand').value = parsed.brand;
+        if (parsed.price) document.getElementById('qa-lux-price').value = parsed.price;
+        if (parsed.description) document.getElementById('qa-lux-desc').value = parsed.description;
+        if (parsed.topNotes) document.getElementById('qa-lux-top').value = parsed.topNotes;
+        if (parsed.heartNotes) document.getElementById('qa-lux-heart').value = parsed.heartNotes;
+        if (parsed.baseNotes) document.getElementById('qa-lux-base').value = parsed.baseNotes;
         
         document.getElementById('qa-lux-smart').value = '';
     } catch (e) {
@@ -871,14 +855,14 @@ window.qaParseClone = (blockId) => {
     if (!text) return;
     
     try {
-        const parsed = parseSmartData(text);
+        const parsed = parseSmartPaste(text);
         if (!parsed) return;
         
-        if (parsed.Name) block.querySelector('.qa-clone-name').value = parsed.Name;
-        if (parsed.Brand) block.querySelector('.qa-clone-brand').value = parsed.Brand;
-        if (parsed.PriceParsed) block.querySelector('.qa-clone-price').value = parsed.PriceParsed;
-        if (parsed.RatingParsed) block.querySelector('.qa-clone-rating').value = parsed.RatingParsed;
-        if (parsed.Similarity) block.querySelector('.qa-clone-match').value = parsed.Similarity;
+        if (parsed.name) block.querySelector('.qa-clone-name').value = parsed.name;
+        if (parsed.brand) block.querySelector('.qa-clone-brand').value = parsed.brand;
+        if (parsed.price) block.querySelector('.qa-clone-price').value = parsed.price;
+        if (parsed.rating) block.querySelector('.qa-clone-rating').value = parsed.rating;
+        if (parsed.similarity) block.querySelector('.qa-clone-match').value = parsed.similarity;
         
         block.querySelector('.qa-clone-smart').value = '';
     } catch(e) {
