@@ -292,7 +292,15 @@
             // Apply category filter directly to query
             const cat = filterCategory.value;
             if (cat !== 'all') {
-                query = query.eq('category', cat);
+                if (cat === 'For Him') {
+                    query = query.or('category.ilike.%men%,category.ilike.%him%');
+                } else if (cat === 'For Her') {
+                    query = query.or('category.ilike.%women%,category.ilike.%her%');
+                } else if (cat === 'Unisex') {
+                    query = query.ilike('category', '%unisex%');
+                } else {
+                    query = query.eq('category', cat);
+                }
             }
 
             // Execute Query
