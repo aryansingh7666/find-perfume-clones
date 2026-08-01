@@ -10,11 +10,11 @@ serve(async (req) => {
   // Fetch luxury perfumes to get dynamic slugs
   const { data: perfumes, error } = await supabase
     .from('luxury_perfumes')
-    .select('slug, created_at')
+    .select('slug')
     
   if (error) {
     console.error("Error fetching perfumes:", error)
-    return new Response('Error fetching perfumes', { status: 500 })
+    return new Response(`Error fetching perfumes: ${error.message || JSON.stringify(error)}`, { status: 500 })
   }
 
   const siteUrl = 'https://findperfumeclones.com'
@@ -43,9 +43,8 @@ serve(async (req) => {
     for (const perfume of perfumes) {
       xml += `  <url>\n`
       xml += `    <loc>${siteUrl}/perfume.html?slug=${perfume.slug}</loc>\n`
-      
-      // Use the database timestamp if available, else today
-      const modDate = perfume.created_at ? new Date(perfume.created_at).toISOString() : today
+      // Since created_at might not exist on the table, default to today
+      const modDate = today
       
       xml += `    <lastmod>${modDate}</lastmod>\n`
       xml += `    <changefreq>weekly</changefreq>\n`
