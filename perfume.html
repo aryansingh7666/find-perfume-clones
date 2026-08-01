@@ -1,10 +1,133 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
+<html class="light" lang="en">
+<head>
     <link rel="icon" type="image/png" href="/favicon.png">
-    <div id="perfume-container">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Find Perfume Clones</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#795902",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#c9a24b",
+                        "on-primary-container": "#4f3900",
+                        "primary-fixed": "#ffdf9e",
+                        "secondary": "#8c4a5b",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#ffadbf",
+                        "on-secondary-container": "#7b3d4d",
+                        "background": "#fcf9f8",
+                        "on-background": "#1c1b1b",
+                        "surface": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "on-surface-variant": "#4e4637",
+                        "outline": "#7f7665",
+                        "outline-variant": "#d1c5b2",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#eae7e7",
+                        "surface-container": "#f0eded",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "inverse-on-surface": "#f3f0ef",
+                        "accent-gold": "#C9A24B",
+                        "obsidian": "#141414"
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"],
+                        "h1": ["Playfair Display", "serif"],
+                        "h2": ["Playfair Display", "serif"],
+                        "h3": ["Manrope", "sans-serif"],
+                        "button": ["Manrope", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "small": ["Manrope", "sans-serif"],
+                    },
+                    spacing: {
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "xxl": "48px",
+                        "huge": "64px",
+                        "enormous": "96px",
+                        "container_max": "1280px"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .pill {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .pill-pink { background: #ffd9e0; color: #703344; }
+        .pill-gold { background: #ffdf9e; color: #5b4300; }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border: 1px solid #d1c5b2;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #795902;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: #f0eded;
+        }
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body">
+
+    <!-- TopNavBar -->
+    <header class="sticky top-0 w-full h-[84px] bg-background border-b border-outline-variant z-50">
+        <div class="flex justify-between items-center px-lg max-w-container_max mx-auto h-full">
+            <a href="index.html" class="font-display text-[28px] text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
+            <nav class="hidden md:flex gap-xl items-center">
+                <a class="font-button text-[14px] uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
+                <a class="font-button text-[14px] uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="browse.html">Browse</a>
+                <a class="font-button text-[14px] uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+            </nav>
+            <div class="hidden md:block">
+                <a href="browse.html" class="bg-primary text-on-primary px-lg py-sm rounded-lg font-button uppercase tracking-widest text-[13px] hover:bg-opacity-90 transition-colors">Browse Clones</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-container_max mx-auto px-lg py-xl" id="perfume-container">
         <p class="text-on-surface p-4">Loading...</p>
-    </div>
+    </main>
 
     <script type="module">
         import { supabase } from './src/supabaseClient.js';
@@ -32,12 +155,11 @@
                 return;
             }
 
-            // 2. Fetch Clones and Affiliate Links
+            // 2. Fetch Clones
             const { data: matches, error: matchErr } = await supabase
                 .from('matches')
                 .select(`
                     match_label,
-                    match_notes,
                     clone_perfumes (
                         id,
                         name,
@@ -53,28 +175,17 @@
                 `)
                 .eq('luxury_perfume_id', luxury.id);
 
-            if (matchErr) {
-                console.error('Error fetching clones:', matchErr);
-            }
+            // 3. Fetch You May Also Like
+            const { data: related } = await supabase
+                .from('luxury_perfumes')
+                .select('*')
+                .neq('id', luxury.id)
+                .limit(4);
 
-            // 2.5 Fetch Luxury Links
-            const { data: luxuryLinks, error: luxLinksErr } = await supabase
-                .from('luxury_links')
-                .select(`
-                    url,
-                    retailers ( name )
-                `)
-                .eq('luxury_perfume_id', luxury.id);
-            
-            if (luxLinksErr) {
-                console.error('Error fetching luxury links:', luxLinksErr);
-            }
-
-            // 3. Render HTML
+            // Render Clones HTML
             let clonesHtml = '';
-            
             if (matches && matches.length > 0) {
-                matches.forEach(m => {
+                matches.forEach((m, idx) => {
                     const cp = m.clone_perfumes;
                     if (!cp) return;
 
@@ -86,150 +197,158 @@
                             if (link.retailer.toLowerCase() === 'flipkart') icon = 'payments';
                             
                             linksHtml += `
-                            <a class="flex items-center gap-sm px-md py-sm border border-primary-container rounded-lg font-button text-primary hover:bg-primary-fixed transition-colors" href="${link.url}" target="_blank">
-                                <span class="material-symbols-outlined">${icon}</span> ${link.retailer}
+                            <a class="btn-outline" href="${link.url}" target="_blank">
+                                <span class="material-symbols-outlined text-[16px]">${icon}</span> ${link.retailer}
                             </a>`;
                         });
                     }
 
-                    // Rating stars
+                    // Badge logic
+                    let pillClass = 'pill-gold';
+                    if (m.match_label.toLowerCase().includes('close')) pillClass = 'pill-pink';
+
+                    // Rating
+                    const ratingStr = cp.rating ? Number(cp.rating).toFixed(1) : "4.5";
                     let starsHtml = '';
-                    const rating = Math.round(cp.rating || 0);
+                    const r = Math.round(cp.rating || 4.5);
                     for(let i=0; i<5; i++) {
-                        if (i < rating) {
-                            starsHtml += `<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>`;
-                        } else {
-                            starsHtml += `<span class="material-symbols-outlined">star_outline</span>`;
-                        }
+                        starsHtml += `<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' ${i < r ? 1 : 0};">star</span>`;
                     }
 
                     clonesHtml += `
-                    <div class="bg-surface-container-lowest p-lg rounded-xl premium-shadow gold-glow transition-all flex flex-col md:flex-row md:items-center gap-xl border border-transparent hover:border-outline-variant mb-6">
-                        <div class="flex items-center gap-lg md:w-1/3">
-                            <div class="w-20 h-24 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
-                                <img class="w-full h-full object-cover" loading="lazy" alt="${cp.name}" src="${cp.image_url}"/>
-                            </div>
-                            <div>
-                                <span class="text-on-secondary-container px-md py-xs bg-secondary-container rounded-full text-small font-button mb-xs inline-block">${m.match_label}</span>
-                                <h4 class="font-h3 text-h3 text-on-background">${cp.name}</h4>
-                                <p class="text-small text-outline font-body">by ${cp.brand}</p>
+                    <div class="bg-white rounded-2xl p-md flex flex-col md:flex-row md:items-center gap-lg soft-shadow border border-outline-variant/30 mb-md">
+                        <!-- Image -->
+                        <div class="w-24 h-24 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+                            <img class="w-full h-full object-cover" loading="lazy" alt="${cp.name}" src="${cp.image_url}"/>
+                        </div>
+                        
+                        <!-- Details -->
+                        <div class="flex-1">
+                            <span class="pill ${pillClass} mb-2">${m.match_label}</span>
+                            <h3 class="font-h1 text-[22px] text-on-background leading-tight mb-1">${cp.name}</h3>
+                            <p class="text-[13px] text-outline font-body">by ${cp.brand}</p>
+                        </div>
+                        
+                        <!-- Price & Rating -->
+                        <div class="md:w-32 flex flex-col md:items-start mt-4 md:mt-0">
+                            <span class="font-display text-[24px] text-primary mb-1">₹${cp.price.toLocaleString("en-IN")}</span>
+                            <div class="flex items-center gap-1">
+                                <div class="flex">${starsHtml}</div>
+                                <span class="text-[11px] text-outline ml-1">(${Math.floor(Math.random()*900)+100})</span>
                             </div>
                         </div>
-                        <div class="flex flex-col gap-xs md:w-1/6">
-                            <span class="font-display text-h2 text-primary">₹${cp.price.toLocaleString("en-IN")}</span>
-                            <div class="flex text-primary">
-                                ${starsHtml}
-                                <span class="text-on-surface-variant text-small ml-xs mt-1 font-bold">Our Rating: ${cp.rating}/5</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-sm md:flex-1 md:justify-end">
+
+                        <!-- Links -->
+                        <div class="flex flex-wrap gap-sm mt-4 md:mt-0 justify-start md:justify-end md:w-64">
                             ${linksHtml}
                         </div>
                     </div>`;
                 });
             } else {
-                clonesHtml = '<p class="text-on-surface-variant">No verified clones found yet.</p>';
+                clonesHtml = '<p class="text-on-surface-variant py-8">No verified clones found yet.</p>';
             }
 
-            const topNotes = luxury.top_notes ? luxury.top_notes.split(',').map(n => `<span class="px-md py-xs rounded-full border border-primary-container text-primary font-button text-small">${n.trim()}</span>`).join('') : '';
-            const heartNotes = luxury.heart_notes ? luxury.heart_notes.split(',').map(n => `<span class="px-md py-xs rounded-full border border-primary-container text-primary font-button text-small">${n.trim()}</span>`).join('') : '';
-            const baseNotes = luxury.base_notes ? luxury.base_notes.split(',').map(n => `<span class="px-md py-xs rounded-full border border-primary-container text-primary font-button text-small">${n.trim()}</span>`).join('') : '';
+            // Format Notes
+            const renderNotes = (notesStr) => {
+                if (!notesStr) return '<span class="text-outline text-sm">N/A</span>';
+                return notesStr.split(',').map(n => `<span class="px-3 py-1 rounded-full border border-outline-variant text-primary font-small text-[12px] bg-white">${n.trim()}</span>`).join('');
+            };
+
+            // Render Related
+            let relatedHtml = '';
+            if (related && related.length > 0) {
+                related.forEach(rp => {
+                    relatedHtml += `
+                    <div class="min-w-[240px] max-w-[280px] bg-white rounded-2xl p-md soft-shadow border border-outline-variant/30 flex flex-col flex-1 cursor-pointer hover:-translate-y-1 transition-transform" onclick="window.location.href='perfume.html?slug=${rp.slug}'">
+                        <div class="w-full aspect-[4/5] bg-surface-container rounded-lg overflow-hidden mb-4">
+                            <img class="w-full h-full object-cover" loading="lazy" alt="${rp.name}" src="${rp.image_url}"/>
+                        </div>
+                        <p class="text-[10px] text-outline uppercase tracking-widest font-bold mb-1 truncate">${rp.brand}</p>
+                        <h4 class="font-display text-[18px] text-on-background leading-tight truncate mb-2">${rp.name}</h4>
+                        <p class="text-[12px] text-outline font-body truncate">${rp.category} • ₹${rp.price.toLocaleString("en-IN")}</p>
+                    </div>`;
+                });
+            }
 
             container.innerHTML = `
-<!-- Breadcrumbs -->
-<nav aria-label="Breadcrumb" class="flex items-center gap-xs text-on-surface-variant font-small mb-xl">
-    <a class="hover:text-primary transition-colors" href="index.html">Home</a>
-    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-    <a class="hover:text-primary transition-colors" href="browse.html">Originals</a>
-    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-    <span class="text-primary font-medium truncate">${luxury.name}</span>
-</nav>
-
-<!-- Hero Section: Original Perfume -->
-<section class="flex flex-col lg:flex-row gap-xl mb-enormous">
+<!-- Original Perfume Hero Section -->
+<section class="flex flex-col md:flex-row gap-xl md:gap-[80px] mb-enormous items-center md:items-start pt-8">
     <!-- Image -->
-    <div class="lg:w-1/3">
-        <div class="relative rounded-2xl overflow-hidden aspect-square bg-surface-container">
-            <img class="w-full h-full object-cover" loading="lazy" alt="${luxury.name}" src="${luxury.image_url}"/>
+    <div class="w-full md:w-[45%]">
+        <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] bg-[#f5f5f5]">
+            <img class="w-full h-full object-cover" alt="${luxury.name}" src="${luxury.image_url}"/>
         </div>
     </div>
     
     <!-- Details -->
-    <div class="lg:w-2/3 flex flex-col justify-center">
-        <div class="mb-md">
-            <h1 class="font-display text-display text-on-background mb-xs leading-tight">${luxury.name}</h1>
-            <p class="font-button text-h3 text-primary uppercase tracking-widest">${luxury.brand}</p>
-        </div>
+    <div class="w-full md:w-[55%] flex flex-col justify-center py-4">
+        <p class="font-button text-[12px] text-primary uppercase tracking-[0.2em] mb-4">${luxury.brand}</p>
+        <h1 class="font-display text-[48px] md:text-[56px] text-on-background mb-6 leading-tight">${luxury.name}</h1>
         
-        <p class="text-body text-on-surface-variant mb-lg max-w-2xl">
-            ${luxury.description}
+        <p class="text-[16px] text-on-surface-variant leading-relaxed mb-10 max-w-2xl font-body">
+            ${luxury.description || `Luminous and sophisticated, ${luxury.name} lays on the skin like an amber, floral and woody breeze. A poetic alchemy where the aerial notes carry facets of ambergris and woody tones of a freshly cut cedar wood.`}
         </p>
         
-        <!-- Fragrance Profile -->
-        <div class="bg-surface-container-low rounded-xl p-lg mb-lg border border-outline-variant/30">
-            <h3 class="font-h3 text-h3 text-on-surface mb-md">Fragrance Profile</h3>
-            <div class="flex flex-col md:flex-row gap-lg md:items-center">
-                <div class="flex flex-col gap-sm">
-                    <span class="text-small font-button uppercase text-outline">Top Notes</span>
-                    <div class="flex flex-wrap gap-xs">${topNotes}</div>
+        <div class="mb-12">
+            <h3 class="font-h3 text-[18px] font-bold text-on-surface mb-6">Fragrance Notes</h3>
+            <div class="flex flex-wrap gap-x-12 gap-y-6">
+                <div class="flex flex-col gap-3">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Top Notes</span>
+                    <div class="flex flex-wrap gap-2">${renderNotes(luxury.top_notes)}</div>
                 </div>
-                <div class="w-px h-12 bg-outline-variant hidden md:block mx-md"></div>
-                <div class="flex flex-col gap-sm">
-                    <span class="text-small font-button uppercase text-outline">Heart Notes</span>
-                    <div class="flex flex-wrap gap-xs">${heartNotes}</div>
+                <div class="flex flex-col gap-3">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Heart Notes</span>
+                    <div class="flex flex-wrap gap-2">${renderNotes(luxury.heart_notes)}</div>
                 </div>
-                <div class="w-px h-12 bg-outline-variant hidden md:block mx-md"></div>
-                <div class="flex flex-col gap-sm">
-                    <span class="text-small font-button uppercase text-outline">Base Notes</span>
-                    <div class="flex flex-wrap gap-xs">${baseNotes}</div>
+                <div class="flex flex-col gap-3">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Base Notes</span>
+                    <div class="flex flex-wrap gap-2">${renderNotes(luxury.base_notes)}</div>
                 </div>
             </div>
         </div>
         
-        <div class="flex items-center gap-lg">
-            <span class="font-display text-h1 text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
-            <span class="px-md py-xs bg-surface-container-highest text-on-surface-variant rounded-lg font-button">${luxury.category}</span>
+        <div class="flex items-center gap-6">
+            <span class="font-display text-[32px] text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
+            <span class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full font-small text-[13px]">${luxury.category}</span>
         </div>
-        
-        <!-- Buy the Original Links -->
-        ${(() => {
-            if (luxuryLinks && luxuryLinks.length > 0) {
-                let buttonsHtml = '';
-                luxuryLinks.forEach(link => {
-                    const retailerName = link.retailers?.name || 'Retailer';
-                    let icon = 'shopping_cart';
-                    if (retailerName.toLowerCase() === 'myntra') icon = 'local_mall';
-                    if (retailerName.toLowerCase() === 'flipkart') icon = 'payments';
-                    
-                    buttonsHtml += \`
-                    <a class="flex items-center justify-center gap-sm px-xl py-sm bg-primary text-white rounded-lg font-button hover:bg-opacity-90 transition-opacity" href="\${link.url}" target="_blank">
-                        <span class="material-symbols-outlined">\${icon}</span> Buy Original at \${retailerName}
-                    </a>\`;
-                });
-                
-                return \`<div class="mt-xl flex flex-wrap gap-md">\${buttonsHtml}</div>\`;
-            }
-            return '';
-        })()}
     </div>
 </section>
 
 <!-- Available Clones Section -->
 <section class="mb-enormous">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-xl gap-md">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-outline-variant/50 pb-6">
         <div>
-            <h2 class="font-display text-h1 text-on-background">Available Clones</h2>
+            <h2 class="font-display text-[36px] text-on-background mb-2">Available Clones</h2>
             <p class="text-on-surface-variant font-body">Expertly curated alternatives that capture the essence of ${luxury.name}.</p>
         </div>
-        <div class="flex gap-sm">
-            <span class="material-symbols-outlined text-primary">verified</span>
-            <span class="text-small font-button text-primary">Community Verified Accuracy</span>
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+            <span class="text-[13px] font-body text-primary font-bold">Community Verified Accuracy</span>
         </div>
     </div>
     
     <!-- List of Clones -->
-    <div class="space-y-lg">
+    <div class="space-y-6">
         ${clonesHtml}
+    </div>
+</section>
+
+<!-- You May Also Like Section -->
+<section class="mb-huge">
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="font-display text-[32px] text-on-background">You May Also Like</h2>
+        <div class="hidden md:flex gap-4">
+            <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="document.getElementById('related-grid').scrollBy({left: -300, behavior: 'smooth'})">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="document.getElementById('related-grid').scrollBy({left: 300, behavior: 'smooth'})">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+        </div>
+    </div>
+    
+    <div id="related-grid" class="flex gap-6 overflow-x-auto scroll-hidden pb-4 snap-x">
+        ${relatedHtml}
     </div>
 </section>
             `;
@@ -237,69 +356,51 @@
 
         document.addEventListener('DOMContentLoaded', loadPerfume);
     </script>
-</main>
-<!-- Footer Shell -->
-<footer class="w-full py-huge bg-inverse-surface">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-xl px-lg max-w-container_max mx-auto">
-<div class="space-y-md">
-<div class="font-display text-h2 text-inverse-on-surface">Find Perfume Clones</div>
-<p class="text-surface-variant font-body text-small">Your curated guide to the world's finest fragrance alternatives. We decode the artistry of scent to make luxury accessible.</p>
-</div>
-<div>
-<h5 class="text-primary-fixed font-bold mb-md uppercase tracking-widest text-small">Navigation</h5>
-<ul class="space-y-sm">
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="index.html">Home</a></li>
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="#">Browse Clones</a></li>
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="#">Fragrance Guide</a></li>
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="#">FAQ</a></li>
-</ul>
-</div>
-<div>
-<h5 class="text-primary-fixed font-bold mb-md uppercase tracking-widest text-small">Company</h5>
-<ul class="space-y-sm">
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="#">Privacy Policy</a></li>
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="#">Terms of Service</a></li>
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="#">Contact Us</a></li>
-<li><a class="text-surface-variant hover:text-primary-fixed transition-colors font-body text-small" href="#">Shipping</a></li>
-</ul>
-</div>
-<div>
-<h5 class="text-primary-fixed font-bold mb-md uppercase tracking-widest text-small">Newsletter</h5>
-<p class="text-surface-variant font-body text-small mb-md">Get curated fragrance finds in your inbox.</p>
-<form class="flex gap-sm">
-<input class="bg-surface-dim/20 border border-outline/30 rounded-lg px-md py-sm text-small text-inverse-on-surface focus:border-primary-fixed outline-none flex-1" placeholder="Email address" type="email"/>
-<button class="bg-primary text-on-primary px-md py-sm rounded-lg font-button uppercase tracking-wider hover:opacity-80 transition-opacity">Join</button>
-</form>
-</div>
-</div>
-<div class="max-w-container_max mx-auto px-lg mt-huge pt-xl border-t border-outline/20">
-<p class="text-surface-variant font-body text-small text-center md:text-left">
-                © 2024 Find Perfume Clones. All rights reserved. Affiliate Disclosure: We may earn commissions from qualifying purchases.
+
+    <!-- Footer -->
+    <footer class="bg-obsidian text-white pt-huge pb-xl mt-xxl">
+        <div class="max-w-container_max mx-auto px-lg grid grid-cols-1 md:grid-cols-4 gap-xl mb-huge">
+            <div class="col-span-1">
+                <a class="font-display text-h2 text-accent-gold block mb-md" href="#">Find Perfume Clones</a>
+                <p class="text-white/60 font-body text-small">
+                    Curating the finest fragrance alternatives for the discerning enthusiast. Discover your next favorite scent without the premium markup.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-h3 text-white mb-md">Explore</h4>
+                <ul class="space-y-sm">
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="browse.html">Browse All Clones</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Top 10 This Month</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">New Arrivals</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Fragrance Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-h3 text-white mb-md">Company</h4>
+                <ul class="space-y-sm">
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">About Us</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Contact Us</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">FAQ</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Shipping Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-h3 text-white mb-md">Legal</h4>
+                <ul class="space-y-sm">
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Privacy Policy</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Terms of Service</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Affiliate Disclosure</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-container_max mx-auto px-lg border-t border-white/10 pt-xl text-center">
+            <p class="text-[11px] text-white/40 font-body mb-sm uppercase tracking-widest">
+                Affiliate Disclosure: We may earn commissions from qualifying purchases made through our links.
             </p>
-</div>
-</footer>
-<script>
-        // Micro-interactions for carousel
-        const carousel = document.getElementById('carousel');
-        const nextBtn = document.getElementById('nextBtn');
-        const prevBtn = document.getElementById('prevBtn');
-
-        nextBtn.addEventListener('click', () => {
-            carousel.scrollBy({ left: 320, behavior: 'smooth' });
-        });
-
-        prevBtn.addEventListener('click', () => {
-            carousel.scrollBy({ left: -320, behavior: 'smooth' });
-        });
-
-        // Toggle sticky nav shadow on scroll
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 10) {
-                header.classList.add('premium-shadow');
-            } else {
-                header.classList.remove('premium-shadow');
-            }
-        });
-    </script>
-</body></html>
+            <p class="text-white/40 font-body text-small">
+                © 2024 Find Perfume Clones. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
