@@ -156,11 +156,11 @@
 <div class="flex flex-col gap-sm">
 <label class="font-small font-bold uppercase tracking-widest text-primary text-[11px] opacity-80">Category</label>
 <div class="relative">
-<select class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
-<option>All Categories</option>
-<option>For Him</option>
-<option>For Her</option>
-<option>Unisex</option>
+<select id="filter-category" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
+<option value="all">All Categories</option>
+<option value="For Him">For Him</option>
+<option value="For Her">For Her</option>
+<option value="Unisex">Unisex</option>
 </select>
 </div>
 </div>
@@ -182,21 +182,20 @@
 <div class="flex flex-col gap-sm">
 <div class="flex justify-between items-center px-1">
 <label class="font-small font-bold uppercase tracking-widest text-primary text-[11px] opacity-80">Budget</label>
-<span class="font-small text-primary font-bold text-[13px] bg-primary/10 px-2 py-0.5 rounded-full">Under $150</span>
+<span id="budget-label" class="font-small text-primary font-bold text-[13px] bg-primary/10 px-2 py-0.5 rounded-full">Under ₹2000</span>
 </div>
 <div class="px-2 py-3">
-<input class="w-full h-1.5 bg-outline-variant/50 rounded-lg appearance-none custom-range cursor-pointer" max="500" min="20" type="range" value="150"/>
+<input id="filter-budget" class="w-full h-1.5 bg-outline-variant/50 rounded-lg appearance-none custom-range cursor-pointer" max="15000" min="500" step="500" type="range" value="2000"/>
 </div>
 </div>
 <!-- Dropdown: Sort -->
 <div class="flex flex-col gap-sm">
 <label class="font-small font-bold uppercase tracking-widest text-primary text-[11px] opacity-80">Sort By</label>
 <div class="relative">
-<select class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
-<option>Popularity</option>
-<option>Price: Low-High</option>
-<option>Price: High-Low</option>
-<option>Newest Arrivals</option>
+<select id="sort-select" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
+<option value="popularity">Popularity</option>
+<option value="price-low">Price: Low-High</option>
+<option value="price-high">Price: High-Low</option>
 </select>
 </div>
 </div>
@@ -328,10 +327,7 @@
                 }
 
                 // Budget filter
-                if(bud === 'under2000' && clonePrice >= 2000) return false;
-                if(bud === '50to100' && (clonePrice < 50 || clonePrice >= 100)) return false;
-                if(bud === '100to150' && (clonePrice < 100 || clonePrice >= 150)) return false;
-                if(bud === 'over150' && clonePrice < 150) return false;
+                if (clonePrice > bud) return false;
 
                 return true;
             });
@@ -432,10 +428,7 @@
 
             if(searchQuery) addChip(`Search: "${searchQuery}"`, 'search');
             if(cat !== 'all') addChip(cat, 'category');
-            if(bud !== 'all') {
-                const bText = filterBudget.options[filterBudget.selectedIndex].text;
-                addChip(bText, 'budget');
-            }
+            if(bud < 15000) addChip(`Under ₹${bud}`, 'budget');
 
             if(hasFilters) {
                 const clearBtn = document.createElement('button');
@@ -457,13 +450,18 @@
                 searchQuery = '';
             }
             if(type === 'category') filterCategory.value = 'all';
-            if(type === 'budget') filterBudget.value = 'all';
+            if(type === 'budget') filterBudget.value = 15000;
             fetchAndRender();
         };
 
-        filterCategory.addEventListener('change', fetchAndRender);
-        filterBudget.addEventListener('change', fetchAndRender);
-        sortSelect.addEventListener('change', fetchAndRender);
+        if (filterCategory) filterCategory.addEventListener('change', fetchAndRender);
+        if (filterBudget) {
+            filterBudget.addEventListener('input', (e) => {
+                document.getElementById('budget-label').textContent = `Under ₹${e.target.value}`;
+            });
+            filterBudget.addEventListener('change', fetchAndRender);
+        }
+        if (sortSelect) sortSelect.addEventListener('change', fetchAndRender);
 
         // Initial fetch
         document.addEventListener('DOMContentLoaded', fetchAndRender);
