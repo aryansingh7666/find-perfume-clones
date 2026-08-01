@@ -57,6 +57,19 @@
                 console.error('Error fetching clones:', matchErr);
             }
 
+            // 2.5 Fetch Luxury Links
+            const { data: luxuryLinks, error: luxLinksErr } = await supabase
+                .from('luxury_links')
+                .select(`
+                    url,
+                    retailers ( name )
+                `)
+                .eq('luxury_perfume_id', luxury.id);
+            
+            if (luxLinksErr) {
+                console.error('Error fetching luxury links:', luxLinksErr);
+            }
+
             // 3. Render HTML
             let clonesHtml = '';
             
@@ -177,6 +190,27 @@
             <span class="font-display text-h1 text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
             <span class="px-md py-xs bg-surface-container-highest text-on-surface-variant rounded-lg font-button">${luxury.category}</span>
         </div>
+        
+        <!-- Buy the Original Links -->
+        ${(() => {
+            if (luxuryLinks && luxuryLinks.length > 0) {
+                let buttonsHtml = '';
+                luxuryLinks.forEach(link => {
+                    const retailerName = link.retailers?.name || 'Retailer';
+                    let icon = 'shopping_cart';
+                    if (retailerName.toLowerCase() === 'myntra') icon = 'local_mall';
+                    if (retailerName.toLowerCase() === 'flipkart') icon = 'payments';
+                    
+                    buttonsHtml += \`
+                    <a class="flex items-center justify-center gap-sm px-xl py-sm bg-primary text-white rounded-lg font-button hover:bg-opacity-90 transition-opacity" href="\${link.url}" target="_blank">
+                        <span class="material-symbols-outlined">\${icon}</span> Buy Original at \${retailerName}
+                    </a>\`;
+                });
+                
+                return \`<div class="mt-xl flex flex-wrap gap-md">\${buttonsHtml}</div>\`;
+            }
+            return '';
+        })()}
     </div>
 </section>
 

@@ -81,12 +81,15 @@ async function uploadImage(file) {
 // --- Data Loading & Rendering ---
 let luxuryPerfumes = [];
 let clonePerfumes = [];
+let retailers = [];
 
 async function loadAllData() {
+    await fetchRetailers();
     await fetchLuxuryPerfumes();
     await fetchClonePerfumes();
     await fetchMatches();
     await fetchAffiliates();
+    await fetchLuxuryLinks();
 }
 
 async function fetchLuxuryPerfumes() {
@@ -109,6 +112,30 @@ async function fetchLuxuryPerfumes() {
 
     // Update Dropdowns
     updateSelectOptions('match-lux', luxuryPerfumes);
+    updateSelectOptions('lux-link-perfume', luxuryPerfumes);
+}
+
+async function fetchRetailers() {
+    const { data, error } = await supabase.from('retailers').select('*').order('id', { ascending: false });
+    if (error) return console.error(error);
+    retailers = data;
+
+    const tbody = document.getElementById('table-retailers');
+    tbody.innerHTML = data.map(r => `
+        <tr class="border-b">
+            <td class="p-4">${r.name}</td>
+            <td class="p-4">
+                <button onclick="deleteRow('retailers', ${r.id})" class="text-red-500 text-sm hover:underline">Delete</button>
+            </td>
+        </tr>
+    `).join('');
+
+    // Update Dropdown
+    const el = document.getElementById('aff-retailer');
+    el.innerHTML = '<option value="">Select...</option>' + data.map(r => `<option value="${r.name}">${r.name}</option>`).join('');
+
+    const elLux = document.getElementById('lux-link-retailer');
+    elLux.innerHTML = '<option value="">Select...</option>' + data.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
 }
 
 async function fetchClonePerfumes() {
@@ -173,6 +200,28 @@ async function fetchAffiliates() {
             <td class="p-4"><a href="${a.url}" target="_blank" class="text-blue-500 underline text-sm">Link</a></td>
             <td class="p-4">
                 <button onclick="deleteRow('affiliate_links', ${a.id})" class="text-red-500 text-sm hover:underline">Delete</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function fetchLuxuryLinks() {
+    const { data, error } = await supabase.from('luxury_links').select(`
+        id,
+        url,
+        luxury_perfumes (name),
+        retailers (name)
+    `);
+    if (error) return console.error(error);
+
+    const tbody = document.getElementById('table-luxury-links');
+    tbody.innerHTML = data.map(l => `
+        <tr class="border-b">
+            <td class="p-4">${l.luxury_perfumes?.name || 'N/A'}</td>
+            <td class="p-4">${l.retailers?.name || 'N/A'}</td>
+            <td class="p-4"><a href="${l.url}" target="_blank" class="text-blue-500 underline text-sm">Link</a></td>
+            <td class="p-4">
+                <button onclick="deleteRow('luxury_links', ${l.id})" class="text-red-500 text-sm hover:underline">Delete</button>
             </td>
         </tr>
     `).join('');
@@ -321,6 +370,61 @@ document.getElementById('form-affiliate').addEventListener('submit', async (e) =
         msg.className = "text-sm mt-2 text-green-500";
         e.target.reset();
         fetchAffiliates();
+        setTimeout(() => msg.textContent = "", 3000);
+    } catch (err) {
+        msg.textContent = err.message;
+        msg.className = "text-sm mt-2 text-red-500";
+    }
+});
+
+// --- Retailers Form ---
+document.getElementById('form-retailer').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('ret-msg');
+    
+    try {
+        msg.textContent = "Saving to database...";
+        msg.className = "text-sm mt-2 text-blue-500";
+
+        const { error } = await supabase.from('retailers').insert({
+            name: document.getElementById('ret-name').value
+        });
+
+        if (error) throw error;
+        
+        msg.textContent = "Saved successfully!";
+        msg.className = "text-sm mt-2 text-green-500";
+        e.target.reset();
+        fetchRetailers();
+        setTimeout(() => msg.textContent = "", 3000);
+    } catch (err) {
+        msg.textContent = err.message;
+        msg.className = "text-sm mt-2 text-red-500";
+    }
+});
+
+// --- Luxury Links Form ---
+document.getElementById('form-luxury-link').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('lux-link-msg');
+    
+    try {
+        msg.textContent = "Saving to database...";
+        msg.className = "text-sm mt-2 text-blue-500";
+
+        const { error } = await supabase.from('luxury_links').insert({
+            luxury_perfume_id: document.getElementById('lux-link-perfume').value,
+            retailer_id: document.getElementById('lux-link-retailer').value,
+            url: document.getElementById('lux-link-url').value,
+            last_updated: new Date().toISOString()
+        });
+
+        if (error) throw error;
+        
+        msg.textContent = "Saved successfully!";
+        msg.className = "text-sm mt-2 text-green-500";
+        e.target.reset();
+        fetchLuxuryLinks();
         setTimeout(() => msg.textContent = "", 3000);
     } catch (err) {
         msg.textContent = err.message;

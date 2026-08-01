@@ -46,7 +46,9 @@
                 <a href="#luxury" class="nav-link block px-4 py-2 rounded bg-gray-100 font-medium" data-target="view-luxury">Luxury Perfumes</a>
                 <a href="#clones" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-clones">Clone Perfumes</a>
                 <a href="#matches" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-matches">Matches</a>
+                <a href="#retailers" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-retailers">Retailers</a>
                 <a href="#affiliates" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-affiliates">Affiliate Links</a>
+                <a href="#luxury-links" class="nav-link block px-4 py-2 rounded text-gray-600 hover:bg-gray-50" data-target="view-luxury-links">Luxury Links</a>
             </nav>
         </aside>
 
@@ -228,6 +230,35 @@
                 </div>
             </section>
 
+            <!-- Retailers View -->
+            <section id="view-retailers" class="dashboard-view hidden-view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Retailers</h2>
+                    <button onclick="document.getElementById('form-retailer').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                </div>
+                
+                <form id="form-retailer" class="bg-white p-6 rounded shadow mb-8 hidden">
+                    <div class="mb-4">
+                        <label class="block text-sm mb-1">Retailer Name</label>
+                        <input type="text" id="ret-name" class="w-full border rounded px-3 py-2" required>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Retailer</button>
+                    <p id="ret-msg" class="text-sm mt-2"></p>
+                </form>
+
+                <div class="bg-white rounded shadow overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b">
+                                <th class="p-4 font-medium text-sm">Retailer Name</th>
+                                <th class="p-4 font-medium text-sm">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-retailers"></tbody>
+                    </table>
+                </div>
+            </section>
+
             <!-- Affiliate Links View -->
             <section id="view-affiliates" class="dashboard-view hidden-view">
                 <div class="flex justify-between items-center mb-6">
@@ -243,11 +274,7 @@
                         </div>
                         <div>
                             <label class="block text-sm mb-1">Retailer</label>
-                            <select id="aff-retailer" class="w-full border rounded px-3 py-2" required>
-                                <option value="Amazon">Amazon</option>
-                                <option value="Myntra">Myntra</option>
-                                <option value="Flipkart">Flipkart</option>
-                            </select>
+                            <select id="aff-retailer" class="w-full border rounded px-3 py-2" required></select>
                         </div>
                     </div>
                     <div class="mb-6">
@@ -269,6 +296,47 @@
                             </tr>
                         </thead>
                         <tbody id="table-affiliates"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Luxury Links View -->
+            <section id="view-luxury-links" class="dashboard-view hidden-view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Luxury Links</h2>
+                    <button onclick="document.getElementById('form-luxury-link').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                </div>
+                
+                <form id="form-luxury-link" class="bg-white p-6 rounded shadow mb-8 hidden">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm mb-1">Luxury Perfume</label>
+                            <select id="lux-link-perfume" class="w-full border rounded px-3 py-2" required></select>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-1">Retailer</label>
+                            <select id="lux-link-retailer" class="w-full border rounded px-3 py-2" required></select>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm mb-1">URL</label>
+                        <input type="url" id="lux-link-url" class="w-full border rounded px-3 py-2" required>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Link</button>
+                    <p id="lux-link-msg" class="text-sm mt-2"></p>
+                </form>
+
+                <div class="bg-white rounded shadow overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b">
+                                <th class="p-4 font-medium text-sm">Luxury Perfume</th>
+                                <th class="p-4 font-medium text-sm">Retailer</th>
+                                <th class="p-4 font-medium text-sm">URL</th>
+                                <th class="p-4 font-medium text-sm">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-luxury-links"></tbody>
                     </table>
                 </div>
             </section>
