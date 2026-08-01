@@ -188,6 +188,8 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         let searchQuery = urlParams.get('search') ? urlParams.get('search').toLowerCase() : '';
+        let urlCategory = urlParams.get('category') ? urlParams.get('category').toLowerCase().replace(/-/g, ' ') : '';
+        let urlBrand = urlParams.get('brand') ? urlParams.get('brand').toLowerCase().replace(/-/g, ' ') : '';
 
         // Store active data
         let luxuryPerfumes = [];
@@ -206,7 +208,9 @@
 
             // Apply category filter directly to query
             const cat = filterCategory.value;
-            if (cat !== 'all') {
+            if (urlCategory) {
+                query = query.ilike('category', `%${urlCategory}%`);
+            } else if (cat !== 'all') {
                 if (cat === 'For Him') {
                     query = query.or('category.ilike.%men%,category.ilike.%him%');
                 } else if (cat === 'For Her') {

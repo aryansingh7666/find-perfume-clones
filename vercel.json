@@ -3,6 +3,14 @@
     {
       "source": "/sitemap.xml",
       "destination": "https://rmpgtqyrfkwoprzgfjiq.supabase.co/functions/v1/sitemap"
+    },
+    {
+      "source": "/best-perfume-clones-for-:category",
+      "destination": "/browse.html?category=:category"
+    },
+    {
+      "source": "/clone-brands/:brand",
+      "destination": "/browse.html?brand=:brand"
     }
   ]
 }
