@@ -128,9 +128,7 @@
 <div class="flex justify-between items-center px-lg max-w-container_max mx-auto h-full">
 <a href="index.html" class="font-display text-h2 text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
 <nav class="hidden md:flex gap-xl items-center">
-<a class="font-button text-button uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
-<a class="font-button text-button uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="browse.html">Browse</a>
-<a class="font-button text-button uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<!-- Links removed to prevent duplication -->
 </nav>
 </div>
 </header>
@@ -164,17 +162,16 @@
 </select>
 </div>
 </div>
-<!-- Dropdown: Fragrance Family -->
+<!-- Dropdown: Brand -->
 <div class="flex flex-col gap-sm">
-<label class="font-small font-bold uppercase tracking-widest text-primary text-[11px] opacity-80">Fragrance Family</label>
+<label class="font-small font-bold uppercase tracking-widest text-primary text-[11px] opacity-80">Brand</label>
 <div class="relative">
-<select class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
-<option>All Families</option>
-<option>Floral</option>
-<option>Woody</option>
-<option>Oriental</option>
-<option>Fresh</option>
-<option>Aromatic</option>
+<select id="filter-brand" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
+<option value="all">All Brands</option>
+<option value="Armaf">Armaf</option>
+<option value="Lattafa">Lattafa</option>
+<option value="Afnan">Afnan</option>
+<option value="Al Haramain">Al Haramain</option>
 </select>
 </div>
 </div>
@@ -268,6 +265,7 @@
         const activeFiltersContainer = document.getElementById('active-filters');
         
         const filterCategory = document.getElementById('filter-category');
+        const filterBrand = document.getElementById('filter-brand');
         const filterBudget = document.getElementById('filter-budget');
         const sortSelect = document.getElementById('sort-select');
 
@@ -316,6 +314,7 @@
             // (Budget requires looking at clone_perfumes price if the budget is on clones, 
             // but the UI doesn't specify. Assuming budget is on clone price as that's what people buy).
             const bud = filterBudget.value;
+            const brandVal = filterBrand.value;
             
             let filtered = data.filter(lp => {
                 // Get best clone
@@ -332,6 +331,10 @@
                         !cloneBrand.includes(searchQuery)) {
                         return false;
                     }
+                // Brand filter (on clone brand)
+                if (brandVal !== 'all') {
+                    const cloneBrand = match && match.clone_perfumes ? match.clone_perfumes.brand : '';
+                    if (cloneBrand !== brandVal) return false;
                 }
 
                 // Budget filter
@@ -420,9 +423,11 @@
             if (resultsLabel) {
                  resultsLabel.textContent = `Showing ${perfumes.length} matches in our curated collection`;
             }
+            
+            renderActiveChips(cat, bud, brandVal);
         };
 
-        const renderActiveChips = (cat, bud) => {
+        const renderActiveChips = (cat, bud, brandVal) => {
             activeFiltersContainer.innerHTML = '';
             let hasFilters = false;
 
@@ -436,6 +441,7 @@
 
             if(searchQuery) addChip(`Search: "${searchQuery}"`, 'search');
             if(cat !== 'all') addChip(cat, 'category');
+            if(brandVal !== 'all') addChip(brandVal, 'brand');
             if(bud < 15000) addChip(`Under ₹${bud}`, 'budget');
 
             if(hasFilters) {
@@ -444,7 +450,8 @@
                 clearBtn.textContent = "Clear All";
                 clearBtn.onclick = () => {
                     filterCategory.value = 'all';
-                    filterBudget.value = 'all';
+                    filterBrand.value = 'all';
+                    filterBudget.value = 15000;
                     sortSelect.value = 'popularity';
                     searchQuery = '';
                     fetchAndRender();
@@ -458,11 +465,16 @@
                 searchQuery = '';
             }
             if(type === 'category') filterCategory.value = 'all';
-            if(type === 'budget') filterBudget.value = 15000;
+            if(type === 'brand') filterBrand.value = 'all';
+            if(type === 'budget') {
+                filterBudget.value = 15000;
+                document.getElementById('budget-label').textContent = `Under ₹15000`;
+            }
             fetchAndRender();
         };
 
         if (filterCategory) filterCategory.addEventListener('change', fetchAndRender);
+        if (filterBrand) filterBrand.addEventListener('change', fetchAndRender);
         if (filterBudget) {
             filterBudget.addEventListener('input', (e) => {
                 document.getElementById('budget-label').textContent = `Under ₹${e.target.value}`;
