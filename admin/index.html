@@ -59,10 +59,13 @@
             <section id="view-luxury" class="dashboard-view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold">Luxury Perfumes</h2>
-                    <button onclick="document.getElementById('form-luxury').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    <div class="flex gap-4 items-center">
+                        <input type="text" id="search-luxury" placeholder="Search by name..." class="border rounded px-3 py-2 text-sm w-64">
+                        <button onclick="document.getElementById('form-luxury').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    </div>
                 </div>
                 
-                <!-- Add Form -->
+                <!-- Add/Edit Form -->
                 <form id="form-luxury" class="bg-white p-6 rounded shadow mb-8 hidden">
                     <div class="grid grid-cols-2 gap-4 mb-4">
                         <div>
@@ -107,10 +110,13 @@
                         </div>
                     </div>
                     <div class="mb-6">
-                        <label class="block text-sm mb-1">Image Upload</label>
-                        <input type="file" id="lux-image" accept="image/*" class="w-full border rounded px-3 py-2" required>
+                        <label class="block text-sm mb-1">Image Upload (Leave empty if editing to keep current)</label>
+                        <input type="file" id="lux-image" accept="image/*" class="w-full border rounded px-3 py-2">
                     </div>
-                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Perfume</button>
+                    <div class="flex gap-4">
+                        <button type="submit" id="btn-submit-luxury" class="bg-blue-600 text-white px-6 py-2 rounded">Save Perfume</button>
+                        <button type="button" onclick="cancelEdit('luxury')" id="btn-cancel-luxury" class="bg-gray-400 text-white px-6 py-2 rounded hidden">Cancel</button>
+                    </div>
                     <p id="lux-msg" class="text-sm mt-2"></p>
                 </form>
 
@@ -135,7 +141,10 @@
             <section id="view-clones" class="dashboard-view hidden-view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold">Clone Perfumes</h2>
-                    <button onclick="document.getElementById('form-clone').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    <div class="flex gap-4 items-center">
+                        <input type="text" id="search-clone" placeholder="Search by name..." class="border rounded px-3 py-2 text-sm w-64">
+                        <button onclick="document.getElementById('form-clone').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    </div>
                 </div>
                 
                 <form id="form-clone" class="bg-white p-6 rounded shadow mb-8 hidden">
@@ -160,10 +169,13 @@
                         </div>
                     </div>
                     <div class="mb-6">
-                        <label class="block text-sm mb-1">Image Upload</label>
-                        <input type="file" id="clone-image" accept="image/*" class="w-full border rounded px-3 py-2" required>
+                        <label class="block text-sm mb-1">Image Upload (Leave empty if editing to keep current)</label>
+                        <input type="file" id="clone-image" accept="image/*" class="w-full border rounded px-3 py-2">
                     </div>
-                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Clone</button>
+                    <div class="flex gap-4">
+                        <button type="submit" id="btn-submit-clone" class="bg-blue-600 text-white px-6 py-2 rounded">Save Clone</button>
+                        <button type="button" onclick="cancelEdit('clone')" id="btn-cancel-clone" class="bg-gray-400 text-white px-6 py-2 rounded hidden">Cancel</button>
+                    </div>
                     <p id="clone-msg" class="text-sm mt-2"></p>
                 </form>
 
@@ -187,7 +199,10 @@
             <section id="view-matches" class="dashboard-view hidden-view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold">Matches</h2>
-                    <button onclick="document.getElementById('form-match').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    <div class="flex gap-4 items-center">
+                        <input type="text" id="search-match" placeholder="Search by lux/clone name..." class="border rounded px-3 py-2 text-sm w-64">
+                        <button onclick="document.getElementById('form-match').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    </div>
                 </div>
                 
                 <form id="form-match" class="bg-white p-6 rounded shadow mb-8 hidden">
@@ -211,7 +226,10 @@
                             <input type="text" id="match-notes" class="w-full border rounded px-3 py-2">
                         </div>
                     </div>
-                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Match</button>
+                    <div class="flex gap-4">
+                        <button type="submit" id="btn-submit-match" class="bg-blue-600 text-white px-6 py-2 rounded">Save Match</button>
+                        <button type="button" onclick="cancelEdit('match')" id="btn-cancel-match" class="bg-gray-400 text-white px-6 py-2 rounded hidden">Cancel</button>
+                    </div>
                     <p id="match-msg" class="text-sm mt-2"></p>
                 </form>
 
@@ -234,7 +252,10 @@
             <section id="view-retailers" class="dashboard-view hidden-view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold">Retailers</h2>
-                    <button onclick="document.getElementById('form-retailer').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    <div class="flex gap-4 items-center">
+                        <input type="text" id="search-retailer" placeholder="Search by name..." class="border rounded px-3 py-2 text-sm w-64">
+                        <button onclick="document.getElementById('form-retailer').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    </div>
                 </div>
                 
                 <form id="form-retailer" class="bg-white p-6 rounded shadow mb-8 hidden">
@@ -242,7 +263,10 @@
                         <label class="block text-sm mb-1">Retailer Name</label>
                         <input type="text" id="ret-name" class="w-full border rounded px-3 py-2" required>
                     </div>
-                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Retailer</button>
+                    <div class="flex gap-4">
+                        <button type="submit" id="btn-submit-retailer" class="bg-blue-600 text-white px-6 py-2 rounded">Save Retailer</button>
+                        <button type="button" onclick="cancelEdit('retailer')" id="btn-cancel-retailer" class="bg-gray-400 text-white px-6 py-2 rounded hidden">Cancel</button>
+                    </div>
                     <p id="ret-msg" class="text-sm mt-2"></p>
                 </form>
 
@@ -263,7 +287,10 @@
             <section id="view-affiliates" class="dashboard-view hidden-view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold">Affiliate Links</h2>
-                    <button onclick="document.getElementById('form-affiliate').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    <div class="flex gap-4 items-center">
+                        <input type="text" id="search-affiliate" placeholder="Search by clone/retailer..." class="border rounded px-3 py-2 text-sm w-64">
+                        <button onclick="document.getElementById('form-affiliate').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    </div>
                 </div>
                 
                 <form id="form-affiliate" class="bg-white p-6 rounded shadow mb-8 hidden">
@@ -281,7 +308,10 @@
                         <label class="block text-sm mb-1">URL</label>
                         <input type="url" id="aff-url" class="w-full border rounded px-3 py-2" required>
                     </div>
-                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Link</button>
+                    <div class="flex gap-4">
+                        <button type="submit" id="btn-submit-affiliate" class="bg-blue-600 text-white px-6 py-2 rounded">Save Link</button>
+                        <button type="button" onclick="cancelEdit('affiliate')" id="btn-cancel-affiliate" class="bg-gray-400 text-white px-6 py-2 rounded hidden">Cancel</button>
+                    </div>
                     <p id="aff-msg" class="text-sm mt-2"></p>
                 </form>
 
@@ -304,7 +334,10 @@
             <section id="view-luxury-links" class="dashboard-view hidden-view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold">Luxury Links</h2>
-                    <button onclick="document.getElementById('form-luxury-link').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    <div class="flex gap-4 items-center">
+                        <input type="text" id="search-luxury-link" placeholder="Search by lux/retailer..." class="border rounded px-3 py-2 text-sm w-64">
+                        <button onclick="document.getElementById('form-luxury-link').classList.toggle('hidden')" class="bg-black text-white px-4 py-2 rounded">+ Add New</button>
+                    </div>
                 </div>
                 
                 <form id="form-luxury-link" class="bg-white p-6 rounded shadow mb-8 hidden">
@@ -322,7 +355,10 @@
                         <label class="block text-sm mb-1">URL</label>
                         <input type="url" id="lux-link-url" class="w-full border rounded px-3 py-2" required>
                     </div>
-                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded">Save Link</button>
+                    <div class="flex gap-4">
+                        <button type="submit" id="btn-submit-luxury_link" class="bg-blue-600 text-white px-6 py-2 rounded">Save Link</button>
+                        <button type="button" onclick="cancelEdit('luxury_link')" id="btn-cancel-luxury_link" class="bg-gray-400 text-white px-6 py-2 rounded hidden">Cancel</button>
+                    </div>
                     <p id="lux-link-msg" class="text-sm mt-2"></p>
                 </form>
 
