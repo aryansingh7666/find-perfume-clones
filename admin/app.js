@@ -787,6 +787,7 @@ window.addQaCloneBlock = () => {
     document.getElementById('qa-clones-container').insertAdjacentHTML('beforeend', html);
     // Add one retailer row by default
     window.addQaRetailerRow(containerId);
+};
 function parseSmartPaste(text) {
   const labels = ["Brand", "Price (India)", "Price", "Rating", "Similarity", "Description", "Top Notes", "Heart Notes", "Base Notes"];
 
