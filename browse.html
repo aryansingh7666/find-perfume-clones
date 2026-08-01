@@ -425,6 +425,33 @@
                  resultsLabel.textContent = `Showing ${perfumes.length} matches in our curated collection`;
             }
             
+            // INJECT JSON-LD ITEMLIST SCHEMA
+            const schemaData = {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "itemListElement": perfumes.slice(0, 20).map((lp, index) => ({
+                    "@type": "ListItem",
+                    "position": index + 1,
+                    "item": {
+                        "@type": "Product",
+                        "name": lp.name,
+                        "brand": {
+                            "@type": "Brand",
+                            "name": lp.brand
+                        },
+                        "image": lp.image_url,
+                        "url": window.location.origin + "/perfume.html?slug=" + lp.slug
+                    }
+                }))
+            };
+            const existingScript = document.getElementById('jsonld-browse');
+            if (existingScript) existingScript.remove();
+            const script = document.createElement('script');
+            script.id = 'jsonld-browse';
+            script.type = 'application/ld+json';
+            script.text = JSON.stringify(schemaData);
+            document.head.appendChild(script);
+
             renderActiveChips(cat, bud, brandVal);
         };
 

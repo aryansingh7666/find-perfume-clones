@@ -307,6 +307,30 @@
         
         // Render Trending based on filter
         renderTrending('all');
+
+        // INJECT JSON-LD ITEMLIST SCHEMA
+        const schemaData = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "itemListElement": allLuxury.slice(0, 8).map((lp, index) => ({
+                "@type": "ListItem",
+                "position": index + 1,
+                "item": {
+                    "@type": "Product",
+                    "name": lp.name,
+                    "brand": {
+                        "@type": "Brand",
+                        "name": lp.brand
+                    },
+                    "image": lp.image_url,
+                    "url": window.location.origin + "/perfume.html?slug=" + lp.slug
+                }
+            }))
+        };
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.text = JSON.stringify(schemaData);
+        document.head.appendChild(script);
     }
 
     async function renderTrending(filterType) {

@@ -361,6 +361,52 @@
     </div>
 </section>
             `;
+
+            // INJECT JSON-LD PRODUCT SCHEMA
+            let lowPrice = Infinity;
+            let highPrice = 0;
+            let offerCount = 0;
+
+            if (matches && matches.length > 0) {
+                matches.forEach(m => {
+                    if (m.clone_perfumes) {
+                        offerCount++;
+                        let p = m.clone_perfumes.price;
+                        if (p < lowPrice) lowPrice = p;
+                        if (p > highPrice) highPrice = p;
+                    }
+                });
+            }
+            
+            if (lowPrice === Infinity) {
+                lowPrice = luxury.price || 0;
+                highPrice = luxury.price || 0;
+            }
+
+            const schemaData = {
+                "@context": "https://schema.org/",
+                "@type": "Product",
+                "name": luxury.name,
+                "brand": {
+                    "@type": "Brand",
+                    "name": luxury.brand
+                },
+                "description": luxury.description || `${luxury.name} perfume by ${luxury.brand}`,
+                "image": luxury.image_url,
+                "offers": {
+                    "@type": "AggregateOffer",
+                    "priceCurrency": "INR",
+                    "lowPrice": lowPrice,
+                    "highPrice": highPrice,
+                    "offerCount": offerCount || 1
+                }
+            };
+            
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.text = JSON.stringify(schemaData);
+            document.head.appendChild(script);
+            
         }
 
         document.addEventListener('DOMContentLoaded', loadPerfume);
