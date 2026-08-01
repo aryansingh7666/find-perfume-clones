@@ -239,6 +239,7 @@ async function fetchLuxuryPerfumes() {
     renderLuxuryPerfumes(luxuryPerfumes);
     updateSelectOptions('match-lux', luxuryPerfumes);
     updateSelectOptions('lux-link-perfume', luxuryPerfumes);
+    updateSelectOptions('qa-lux-existing-select', luxuryPerfumes);
 }
 
 function renderLuxuryPerfumes(data) {
