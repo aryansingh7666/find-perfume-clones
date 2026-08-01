@@ -787,47 +787,48 @@ window.addQaCloneBlock = () => {
     document.getElementById('qa-clones-container').insertAdjacentHTML('beforeend', html);
     // Add one retailer row by default
     window.addQaRetailerRow(containerId);
-};
-
-// Robust Smart Paste Parser
+// Robust Regex-Based Smart Paste Parser
 function parseSmartData(text) {
-    const lines = text.split('\\n').map(l => l.trim()).filter(l => l);
-    if (lines.length === 0) return null;
-    
     const data = {};
-    const labels = ['Brand', 'Price (India)', 'Price', 'Rating', 'Similarity', 'Description', 'Top Notes', 'Heart Notes', 'Base Notes'];
+    // Regex matches the labels case-insensitively and captures them
+    const regex = /(brand|price \(india\)|price|rating|similarity|description|top notes|heart notes|base notes):?\s*/i;
     
-    if (!labels.includes(lines[0])) {
-        data.Name = lines[0];
-    }
+    // Clean up asterisks and emojis
+    text = text.replace(/⭐/g, '').replace(/\*/g, '').trim();
     
-    let currentLabel = null;
-    let currentValue = [];
+    // Split by the labels. Capturing groups ensure the labels themselves are kept in the resulting array.
+    const parts = text.split(regex).map(s => s ? s.trim() : '');
     
-    for (let i = 1; i < lines.length; i++) {
-        const line = lines[i];
-        const foundLabel = labels.find(l => line.toLowerCase() === l.toLowerCase() || line.toLowerCase().startsWith(l.toLowerCase() + ':'));
-        
-        if (foundLabel) {
-            if (currentLabel) data[currentLabel] = currentValue.join('\\n').trim();
-            currentLabel = foundLabel === 'Price' ? 'Price (India)' : foundLabel;
-            currentValue = [];
-            
-            const parts = line.split(':');
-            if (parts.length > 1 && parts[1].trim() !== '') {
-                currentValue.push(parts.slice(1).join(':').trim());
-            }
-        } else {
-            if (currentLabel) {
-                currentValue.push(line);
-            } else if (!data.Name) {
-                data.Name = line;
-            }
+    // If the first part doesn't match a label, it's the Name
+    if (parts.length > 0 && parts[0] !== '') {
+        const isLabel = /(brand|price \(india\)|price|rating|similarity|description|top notes|heart notes|base notes)/i.test(parts[0]);
+        if (!isLabel) {
+            data.Name = parts[0];
         }
     }
     
-    if (currentLabel) data[currentLabel] = currentValue.join('\\n').trim();
+    // Iterate through the parts to map labels to their corresponding values
+    for (let i = 0; i < parts.length; i++) {
+        const p = parts[i].toLowerCase();
+        
+        let label = null;
+        if (p === 'brand') label = 'Brand';
+        else if (p === 'price (india)' || p === 'price') label = 'Price (India)';
+        else if (p === 'rating') label = 'Rating';
+        else if (p === 'similarity') label = 'Similarity';
+        else if (p === 'description') label = 'Description';
+        else if (p === 'top notes') label = 'Top Notes';
+        else if (p === 'heart notes') label = 'Heart Notes';
+        else if (p === 'base notes') label = 'Base Notes';
+        
+        if (label && i + 1 < parts.length) {
+            // The value is in the very next index of the split array
+            let val = parts[i + 1].replace(/^[:\-]\s*/, '').trim();
+            data[label] = val;
+        }
+    }
     
+    // Additional cleaning for strict fields
     if (data['Price (India)']) {
         const match = data['Price (India)'].match(/[0-9,]+/);
         if (match) data.PriceParsed = parseInt(match[0].replace(/,/g, ''), 10);
