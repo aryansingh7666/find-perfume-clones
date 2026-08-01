@@ -741,9 +741,11 @@ window.addQaCloneBlock = () => {
     const blockId = `qa-clone-block-${cloneBlockCount}`;
     const containerId = `qa-clone-retailers-${cloneBlockCount}`;
     const html = `
-        <div id="${blockId}" class="qa-clone-block bg-gray-50 p-6 rounded shadow-sm border border-gray-200 relative">
-            <button type="button" onclick="document.getElementById('${blockId}').remove()" class="absolute top-4 right-4 text-red-500 text-sm hover:underline font-bold">Remove Clone</button>
-            <h4 class="font-bold mb-4">Clone #${cloneBlockCount}</h4>
+        <div id="${blockId}" class="qa-clone-block bg-gray-50 p-6 rounded shadow-sm border border-gray-200">
+            <div class="flex justify-between items-center mb-4">
+                <h4 class="font-bold">Clone #${cloneBlockCount}</h4>
+                <button type="button" onclick="document.getElementById('${blockId}').remove()" class="text-red-500 text-sm hover:underline font-bold">Remove Clone</button>
+            </div>
             
             <div class="mb-4">
                 <label class="block text-sm mb-1 font-bold text-blue-600">Smart Paste</label>
