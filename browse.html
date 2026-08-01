@@ -5,106 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Browse Fragrance Clones | Find Perfume Clones</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="styles.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-container": "#f0eded",
-                        "secondary-fixed-dim": "#ffb1c2",
-                        "on-tertiary-container": "#204500",
-                        "on-primary-fixed": "#261a00",
-                        "outline-variant": "#d1c5b2",
-                        "on-surface-variant": "#4e4637",
-                        "surface-container-lowest": "#ffffff",
-                        "on-secondary": "#ffffff",
-                        "on-primary-fixed-variant": "#5b4300",
-                        "error-container": "#ffdad6",
-                        "primary-fixed": "#ffdf9e",
-                        "outline": "#7f7665",
-                        "on-error": "#ffffff",
-                        "primary-fixed-dim": "#ebc166",
-                        "primary-container": "#c9a24b",
-                        "on-tertiary-fixed-variant": "#265100",
-                        "on-surface": "#1c1b1b",
-                        "on-secondary-container": "#7b3d4d",
-                        "tertiary": "#386a0e",
-                        "on-primary": "#ffffff",
-                        "on-error-container": "#93000a",
-                        "surface-dim": "#dcd9d9",
-                        "tertiary-fixed": "#b8f389",
-                        "on-background": "#1c1b1b",
-                        "tertiary-fixed-dim": "#9dd770",
-                        "inverse-surface": "#313030",
-                        "secondary-container": "#ffadbf",
-                        "on-tertiary-fixed": "#0c2000",
-                        "background": "#fcf9f8",
-                        "secondary-fixed": "#ffd9e0",
-                        "inverse-on-surface": "#f3f0ef",
-                        "tertiary-container": "#7fb654",
-                        "surface-container-high": "#eae7e7",
-                        "surface-variant": "#e5e2e1",
-                        "surface": "#fcf9f8",
-                        "surface-container-highest": "#e5e2e1",
-                        "surface-container-low": "#f6f3f2",
-                        "surface-bright": "#fcf9f8",
-                        "on-tertiary": "#ffffff",
-                        "primary": "#795902",
-                        "on-primary-container": "#4f3900",
-                        "error": "#ba1a1a",
-                        "surface-tint": "#795902",
-                        "secondary": "#8c4a5b",
-                        "inverse-primary": "#ebc166",
-                        "on-secondary-fixed-variant": "#703344",
-                        "on-secondary-fixed": "#390819"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "xxl": "48px",
-                        "huge": "64px",
-                        "enormous": "96px",
-                        "container_max": "1280px",
-                        "sm": "8px",
-                        "gutter": "24px",
-                        "xs": "4px",
-                        "base": "8px",
-                        "xl": "32px",
-                        "lg": "24px"
-                    },
-                    "fontFamily": {
-                        "display": ["Playfair Display"],
-                        "h1": ["Playfair Display"],
-                        "display-mobile": ["Playfair Display"],
-                        "button": ["Manrope"],
-                        "small": ["Manrope"],
-                        "h2": ["Playfair Display"],
-                        "body": ["Manrope"],
-                        "h3": ["Manrope"]
-                    },
-                    "fontSize": {
-                        "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                        "h1": ["36px", {"lineHeight": "44px", "fontWeight": "600"}],
-                        "display-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
-                        "button": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
-                        "small": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
-                        "h2": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
-                        "body": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
-                        "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
-                    }
-                },
-            },
-        }
-    </script>
+
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -384,7 +292,7 @@
                 card.className = "perfume-card reveal active bg-[#fcf9f8] rounded-xl md:rounded-[24px] overflow-hidden soft-shadow p-2.5 md:p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col";
                 card.innerHTML = `
                     <div class="relative rounded-lg md:rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
-                        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" alt="${lp.name}" src="${lp.image_url}"/>
+                        <img width="400" height="400" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" alt="${lp.name}" src="${lp.image_url}"/>
                     </div>
                     
                     <div class="text-left mt-2 md:mt-4 mb-2 md:mb-3">
