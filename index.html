@@ -147,17 +147,17 @@
 </head>
 <body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container transition-colors duration-300">
 <!-- TopNavBar -->
-<header class="sticky top-0 w-full h-[84px] bg-[#f8f5ee] border-b border-[#e8e4db] z-50">
-<div class="flex items-center px-6 md:px-10 w-full h-full justify-between">
+<header class="sticky top-0 w-full h-[64px] md:h-[84px] bg-[#f8f5ee] border-b border-[#e8e4db] z-50">
+<div class="flex items-center px-4 md:px-10 w-full h-full justify-between gap-2">
     <!-- Left: Logo -->
-    <div class="flex-1 flex justify-start">
-        <a href="index.html" class="font-display text-[34px] font-bold text-primary cursor-pointer hover:opacity-80 transition-opacity whitespace-nowrap" style="letter-spacing: -0.5px;">Find Perfume Clones</a>
+    <div class="flex-shrink-0 flex justify-start">
+        <a href="index.html" class="font-display text-[22px] md:text-[34px] font-bold text-primary cursor-pointer hover:opacity-80 transition-opacity whitespace-nowrap" style="letter-spacing: -0.5px;">Find Perfume Clones</a>
     </div>
     
     <!-- Right: Button -->
-    <div class="flex-1 flex justify-end items-center gap-6">
-        <span class="material-symbols-outlined text-[#4a4a4a] text-[28px] cursor-pointer hover:text-[#c69c65] transition-colors" style="font-variation-settings: 'FILL' 0, 'wght' 300;">bookmark</span>
-        <button class="bg-[#cc9f62] text-white px-8 py-2.5 rounded-full font-body font-semibold tracking-wide hover:bg-[#b88c51] transition-all duration-300 shadow-sm text-[15px]" onclick="window.location.href='browse.html'">
+    <div class="flex-shrink-0 flex justify-end items-center gap-2 md:gap-6">
+        <span class="hidden md:inline-block material-symbols-outlined text-[#4a4a4a] text-[28px] cursor-pointer hover:text-[#c69c65] transition-colors" style="font-variation-settings: 'FILL' 0, 'wght' 300;">bookmark</span>
+        <button class="bg-[#cc9f62] text-white px-4 py-2 md:px-8 md:py-2.5 rounded-full font-body font-semibold tracking-wide hover:bg-[#b88c51] transition-all duration-300 shadow-sm text-[13px] md:text-[15px] whitespace-nowrap" onclick="window.location.href='browse.html'">
             Find Your Clone
         </button>
     </div>
@@ -165,34 +165,34 @@
 </header>
 <main>
 <!-- Hero Section -->
-<section class="relative h-[600px] flex items-center justify-center text-center overflow-hidden">
+<section class="relative h-[400px] md:h-[600px] flex items-center justify-center text-center overflow-hidden">
 <div class="absolute inset-0 z-0">
 <img alt="Luxury perfume display" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmtO9ttwb0XdGBWLKMuZv0y-g7o4HLUGjLaiGuIp376V7cuhqD18yoBKdFZ5UdRHgekqfZcttR6WACav9uLmN0BTC5tjEgm76lBKAXy3RCzqjzIW9hK_c8dSJMbKRnHH10EIIzQdGkNYvkYWR8Z396GsRH5WlQZQTy9Z6XR3jzhE5IBlOUCdU8G6H2Uog0GL3xNUU2yHjGtidJYmMsHUhVUWV26qiqIIU9dB93wvyDQ6uA7o3WU1LI-w"/>
 <div class="absolute inset-0 hero-overlay"></div>
 </div>
-<div class="relative z-10 max-w-3xl px-lg">
-<h1 class="font-display text-white text-display-mobile md:text-display mb-md">
+<div class="relative z-10 max-w-3xl px-4 md:px-lg mt-8 md:mt-0">
+<h1 class="font-display text-white text-[32px] leading-tight md:text-display mb-4 md:mb-md">
                     Discover Your Signature Scent, Without the Luxury Price Tag.
                 </h1>
-<p class="text-white/90 font-body text-body mb-xl max-w-xl mx-auto">
+<p class="text-white/90 font-body text-[14px] md:text-body mb-6 md:mb-xl max-w-xl mx-auto">
                     Find curated, high-quality clones of the world's most iconic fragrances. Verified matches and direct affiliate links.
                 </p>
-<div class="flex max-w-lg mx-auto bg-white rounded-full border-2 border-accent-gold overflow-hidden p-xs shadow-xl">
-<input id="home-search-input" class="flex-grow border-none focus:ring-0 px-lg py-md text-on-surface font-body outline-none" placeholder="Search for a designer fragrance..." type="text"/>
-<button onclick="executeHomeSearch()" class="bg-accent-gold text-white px-xl py-sm rounded-full font-button uppercase tracking-widest hover:opacity-90 transition-opacity">Search</button>
+<div class="flex max-w-lg mx-auto bg-white rounded-full border-2 border-accent-gold overflow-hidden p-1 md:p-xs shadow-xl">
+<input id="home-search-input" class="flex-grow border-none focus:ring-0 px-4 py-2 md:px-lg md:py-md text-on-surface font-body outline-none text-[14px] md:text-base" placeholder="Search for a designer fragrance..." type="text"/>
+<button onclick="executeHomeSearch()" class="bg-accent-gold text-white px-4 py-2 md:px-xl md:py-sm rounded-full font-button uppercase tracking-widest hover:opacity-90 transition-opacity text-[12px] md:text-[14px]">Search</button>
 </div>
 </div>
 </section>
 <!-- Category Chips -->
-<section class="max-w-container_max mx-auto py-xl px-lg">
-<div class="flex flex-wrap justify-center gap-md" id="category-filters">
-<button data-filter="all" class="filter-btn active px-xl py-sm rounded-full border border-accent-gold bg-accent-gold text-white font-button transition-colors">All</button>
-<button data-filter="date-night" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Date Night</button>
-<button data-filter="everyday" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Everyday Wear</button>
-<button data-filter="office" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Office Wear</button>
-<button data-filter="vacation" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Vacations</button>
-<button data-filter="clubbing" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Clubbing</button>
-<button data-filter="special" class="filter-btn px-xl py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors">Special Occasions</button>
+<section class="max-w-container_max mx-auto py-8 md:py-xl px-4 md:px-lg">
+<div class="flex flex-wrap justify-center gap-2 md:gap-md" id="category-filters">
+<button data-filter="all" class="filter-btn active px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold bg-accent-gold text-white font-button transition-colors text-[11px] md:text-[14px]">All</button>
+<button data-filter="date-night" class="filter-btn px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors text-[11px] md:text-[14px]">Date Night</button>
+<button data-filter="everyday" class="filter-btn px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors text-[11px] md:text-[14px]">Everyday Wear</button>
+<button data-filter="office" class="filter-btn px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors text-[11px] md:text-[14px]">Office Wear</button>
+<button data-filter="vacation" class="filter-btn px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors text-[11px] md:text-[14px]">Vacations</button>
+<button data-filter="clubbing" class="filter-btn px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors text-[11px] md:text-[14px]">Clubbing</button>
+<button data-filter="special" class="filter-btn px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors text-[11px] md:text-[14px]">Special Occasions</button>
 </div>
 </section>
 <!-- Trending Luxury Perfumes -->
@@ -204,7 +204,7 @@
 </div>
 <a class="text-primary font-button hover:underline" href="#">View All Originals</a>
 </div>
-<div id="trending-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-xl"></div>
+<div id="trending-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-xl"></div>
 
 <script type="module">
     import { supabase } from './src/supabaseClient.js';
@@ -263,36 +263,36 @@
             const savingsText = savings > 0 ? `₹${savings.toLocaleString("en-IN")}` : '₹0';
 
             htmlContent += `
-<div data-category="${lp.category.toLowerCase().replace(' ', '-')}" class="perfume-card reveal active bg-[#fcf9f8] rounded-[24px] overflow-hidden soft-shadow p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col" style="transition-delay: ${delay}ms;">
-    <div class="relative rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
+<div data-category="${lp.category.toLowerCase().replace(' ', '-')}" class="perfume-card reveal active bg-[#fcf9f8] rounded-xl md:rounded-[24px] overflow-hidden soft-shadow p-2.5 md:p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col" style="transition-delay: ${delay}ms;">
+    <div class="relative rounded-lg md:rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
         <img class="w-full h-full object-cover" loading="lazy" alt="${lp.name}" src="${lp.image_url}"/>
     </div>
     
-    <div class="text-left mt-4 mb-3">
-        <h3 class="font-display text-[20px] leading-tight mb-1 text-on-surface truncate">${lp.name}</h3>
-        <p class="text-[9px] text-accent-gold font-bold uppercase tracking-widest">${lp.brand}</p>
+    <div class="text-left mt-2 md:mt-4 mb-2 md:mb-3">
+        <h3 class="font-display text-[15px] md:text-[20px] leading-tight mb-0.5 md:mb-1 text-on-surface truncate">${lp.name}</h3>
+        <p class="text-[8px] md:text-[9px] text-accent-gold font-bold uppercase tracking-widest">${lp.brand}</p>
     </div>
     
-    <div class="text-left mb-4">
-        <h4 class="font-body font-bold text-[16px] text-on-surface leading-tight truncate">${cloneName} <span class="text-gray-400 font-normal text-[13px] ml-1">&mdash; ${cloneBrand}</span></h4>
+    <div class="text-left mb-2 md:mb-4">
+        <h4 class="font-body font-bold text-[12px] md:text-[16px] text-on-surface leading-tight truncate">${cloneName} <span class="text-gray-400 font-normal text-[10px] md:text-[13px] ml-0.5 md:ml-1">&mdash; ${cloneBrand}</span></h4>
     </div>
     
-    <div class="flex flex-col gap-1 mt-auto mb-3">
-        <div class="flex justify-between items-center text-gray-500 text-[10px] font-bold tracking-wider">
+    <div class="flex flex-col gap-0.5 md:gap-1 mt-auto mb-2 md:mb-3">
+        <div class="flex justify-between items-center text-gray-500 text-[8px] md:text-[10px] font-bold tracking-wider">
             <span>ORIGINAL</span>
             <span class="line-through">₹${lp.price.toLocaleString("en-IN")}</span>
         </div>
         <div class="flex justify-between items-center font-bold">
-            <span class="text-accent-gold text-[10px] tracking-wider">CLONE</span>
-            <span class="text-base text-gray-900">₹${clonePrice.toLocaleString("en-IN")}</span>
+            <span class="text-accent-gold text-[8px] md:text-[10px] tracking-wider">CLONE</span>
+            <span class="text-[13px] md:text-base text-gray-900">₹${clonePrice.toLocaleString("en-IN")}</span>
         </div>
-        <div class="flex justify-between items-center text-emerald-600 text-[10px] font-bold tracking-wider pt-1 mt-0.5 border-t border-gray-200">
+        <div class="flex justify-between items-center text-emerald-600 text-[8px] md:text-[10px] font-bold tracking-wider pt-1 mt-0.5 border-t border-gray-200">
             <span>SAVE</span>
             <span>${savingsText}</span>
         </div>
     </div>
     
-    <button onclick="window.location.href='perfume.html?slug=${lp.slug}'" class="w-full bg-[#251e18] text-white rounded-xl py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-colors">
+    <button onclick="window.location.href='perfume.html?slug=${lp.slug}'" class="w-full bg-[#251e18] text-white rounded-lg md:rounded-xl py-2 md:py-3.5 text-[9px] md:text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-colors">
         Best Alternatives &rarr;
     </button>
 </div>
@@ -329,7 +329,7 @@
 <h2 class="font-h2 text-h2 text-on-surface">Top Picks This Week</h2>
 <div class="w-24 h-1 bg-accent-gold mx-auto mt-sm"></div>
 </div>
-<div id="trending-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-xl"></div>
+<div id="top-picks-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-xl"></div>
 
 <script type="module">
     import { supabase } from './src/supabaseClient.js';

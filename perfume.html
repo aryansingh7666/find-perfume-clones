@@ -111,9 +111,9 @@
 <body class="bg-background text-on-background font-body">
 
     <!-- TopNavBar -->
-    <header class="sticky top-0 w-full h-[84px] bg-background border-b border-outline-variant z-50">
-        <div class="flex justify-between items-center px-lg max-w-container_max mx-auto h-full">
-            <a href="index.html" class="font-display text-[28px] text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
+    <header class="sticky top-0 w-full h-[64px] md:h-[84px] bg-background border-b border-outline-variant z-50">
+        <div class="flex justify-between items-center px-4 md:px-lg max-w-container_max mx-auto h-full">
+            <a href="index.html" class="font-display text-[22px] md:text-[28px] text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
             <nav class="hidden md:flex gap-xl items-center">
                 <!-- Links removed to prevent duplication -->
             </nav>
@@ -123,7 +123,7 @@
         </div>
     </header>
 
-    <main class="max-w-container_max mx-auto px-lg py-xl" id="perfume-container">
+    <main class="max-w-container_max mx-auto px-4 md:px-lg py-8 md:py-xl" id="perfume-container">
         <p class="text-on-surface p-4">Loading...</p>
     </main>
 
@@ -219,30 +219,30 @@
                     }
 
                     clonesHtml += `
-                    <div class="bg-white rounded-2xl p-md flex flex-col md:flex-row md:items-center gap-lg soft-shadow border border-outline-variant/30 mb-md">
+                    <div class="bg-white rounded-2xl p-4 md:p-md flex flex-col md:flex-row md:items-center gap-4 md:gap-lg soft-shadow border border-outline-variant/30 mb-4 md:mb-md">
                         <!-- Image -->
-                        <div class="w-24 h-24 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
+                        <div class="w-16 h-16 md:w-24 md:h-24 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
                             <img class="w-full h-full object-cover" loading="lazy" alt="${cp.name}" src="${cp.image_url}"/>
                         </div>
                         
                         <!-- Details -->
                         <div class="flex-1">
                             <span class="pill ${pillClass} mb-2">${m.match_label}</span>
-                            <h3 class="font-h1 text-[22px] text-on-background leading-tight mb-1">${cp.name}</h3>
-                            <p class="text-[13px] text-outline font-body">by ${cp.brand}</p>
+                            <h3 class="font-h1 text-[18px] md:text-[22px] text-on-background leading-tight mb-1">${cp.name}</h3>
+                            <p class="text-[12px] md:text-[13px] text-outline font-body">by ${cp.brand}</p>
                         </div>
                         
                         <!-- Price & Rating -->
-                        <div class="md:w-32 flex flex-col md:items-start mt-4 md:mt-0">
-                            <span class="font-display text-[24px] text-primary mb-1">₹${cp.price.toLocaleString("en-IN")}</span>
+                        <div class="md:w-32 flex flex-col md:items-start mt-2 md:mt-0">
+                            <span class="font-display text-[20px] md:text-[24px] text-primary mb-1">₹${cp.price.toLocaleString("en-IN")}</span>
                             <div class="flex items-center gap-1">
                                 <div class="flex">${starsHtml}</div>
-                                <span class="text-[11px] text-outline ml-1">(${Math.floor(Math.random()*900)+100})</span>
+                                <span class="text-[10px] md:text-[11px] text-outline ml-1">(${Math.floor(Math.random()*900)+100})</span>
                             </div>
                         </div>
 
                         <!-- Links -->
-                        <div class="flex flex-wrap gap-sm mt-4 md:mt-0 justify-start md:justify-end md:w-64">
+                        <div class="flex flex-wrap gap-2 md:gap-sm mt-3 md:mt-0 justify-start md:justify-end md:w-64">
                             ${linksHtml}
                         </div>
                     </div>`;
@@ -275,44 +275,44 @@
 
             container.innerHTML = `
 <!-- Original Perfume Hero Section -->
-<section class="flex flex-col md:flex-row gap-xl md:gap-[80px] mb-enormous items-center md:items-start pt-8">
+<section class="flex flex-col md:flex-row gap-6 md:gap-[80px] mb-12 md:mb-enormous items-center md:items-start pt-4 md:pt-8">
     <!-- Image -->
-    <div class="w-full md:w-[45%]">
-        <div class="relative rounded-[32px] overflow-hidden aspect-[4/5] bg-[#f5f5f5]">
+    <div class="w-full md:w-[45%] flex justify-center">
+        <div class="relative rounded-2xl md:rounded-[32px] overflow-hidden w-full max-w-[280px] md:max-w-none aspect-[4/5] bg-[#f5f5f5]">
             <img class="w-full h-full object-cover" alt="${luxury.name}" src="${luxury.image_url}"/>
         </div>
     </div>
     
     <!-- Details -->
-    <div class="w-full md:w-[55%] flex flex-col justify-center py-4">
-        <p class="font-button text-[12px] text-primary uppercase tracking-[0.2em] mb-4">${luxury.brand}</p>
-        <h1 class="font-display text-[48px] md:text-[56px] text-on-background mb-6 leading-tight">${luxury.name}</h1>
+    <div class="w-full md:w-[55%] flex flex-col justify-center py-2 md:py-4">
+        <p class="font-button text-[10px] md:text-[12px] text-primary uppercase tracking-[0.2em] mb-2 md:mb-4">${luxury.brand}</p>
+        <h1 class="font-display text-[32px] md:text-[56px] text-on-background mb-4 md:mb-6 leading-tight">${luxury.name}</h1>
         
-        <p class="text-[16px] text-on-surface-variant leading-relaxed mb-10 max-w-2xl font-body">
+        <p class="text-[14px] md:text-[16px] text-on-surface-variant leading-relaxed mb-6 md:mb-10 max-w-2xl font-body">
             ${luxury.description || `Luminous and sophisticated, ${luxury.name} lays on the skin like an amber, floral and woody breeze. A poetic alchemy where the aerial notes carry facets of ambergris and woody tones of a freshly cut cedar wood.`}
         </p>
         
-        <div class="mb-12">
-            <h3 class="font-h3 text-[18px] font-bold text-on-surface mb-6">Fragrance Notes</h3>
-            <div class="flex flex-wrap gap-x-12 gap-y-6">
-                <div class="flex flex-col gap-3">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Top Notes</span>
-                    <div class="flex flex-wrap gap-2">${renderNotes(luxury.top_notes)}</div>
+        <div class="mb-8 md:mb-12">
+            <h3 class="font-h3 text-[16px] md:text-[18px] font-bold text-on-surface mb-4 md:mb-6">Fragrance Notes</h3>
+            <div class="flex flex-wrap gap-x-6 md:gap-x-12 gap-y-4 md:gap-y-6">
+                <div class="flex flex-col gap-2 md:gap-3">
+                    <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-outline">Top Notes</span>
+                    <div class="flex flex-wrap gap-1.5 md:gap-2">${renderNotes(luxury.top_notes)}</div>
                 </div>
-                <div class="flex flex-col gap-3">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Heart Notes</span>
-                    <div class="flex flex-wrap gap-2">${renderNotes(luxury.heart_notes)}</div>
+                <div class="flex flex-col gap-2 md:gap-3">
+                    <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-outline">Heart Notes</span>
+                    <div class="flex flex-wrap gap-1.5 md:gap-2">${renderNotes(luxury.heart_notes)}</div>
                 </div>
-                <div class="flex flex-col gap-3">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-outline">Base Notes</span>
-                    <div class="flex flex-wrap gap-2">${renderNotes(luxury.base_notes)}</div>
+                <div class="flex flex-col gap-2 md:gap-3">
+                    <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-outline">Base Notes</span>
+                    <div class="flex flex-wrap gap-1.5 md:gap-2">${renderNotes(luxury.base_notes)}</div>
                 </div>
             </div>
         </div>
         
-        <div class="flex items-center gap-6">
-            <span class="font-display text-[32px] text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
-            <span class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-full font-small text-[13px]">${luxury.category}</span>
+        <div class="flex items-center gap-4 md:gap-6">
+            <span class="font-display text-[24px] md:text-[32px] text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
+            <span class="px-3 md:px-4 py-1.5 md:py-2 bg-surface-container-high text-on-surface-variant rounded-full font-small text-[11px] md:text-[13px]">${luxury.category}</span>
         </div>
     </div>
 </section>

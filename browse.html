@@ -124,32 +124,33 @@
 </head>
 <body class="bg-background text-on-background font-body selection:bg-primary-fixed">
 <!-- TopNavBar -->
-<header class="sticky top-0 w-full h-[72px] bg-background border-b border-outline-variant shadow-sm z-50">
-<div class="flex justify-between items-center px-lg max-w-container_max mx-auto h-full">
-<a href="index.html" class="font-display text-h2 text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
+<header class="sticky top-0 w-full h-[64px] md:h-[72px] bg-background border-b border-outline-variant shadow-sm z-50">
+<div class="flex justify-between items-center px-4 md:px-lg max-w-container_max mx-auto h-full">
+<a href="index.html" class="font-display text-[22px] md:text-h2 text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
 <nav class="hidden md:flex gap-xl items-center">
 <!-- Links removed to prevent duplication -->
 </nav>
 </div>
 </header>
-<main class="max-w-container_max mx-auto px-lg py-xl">
+<main class="max-w-container_max mx-auto px-4 md:px-lg py-8 md:py-xl">
 <!-- Breadcrumbs -->
-<nav aria-label="Breadcrumb" class="flex items-center gap-xs text-on-surface-variant font-small mb-lg">
+<nav aria-label="Breadcrumb" class="flex items-center gap-xs text-on-surface-variant font-small mb-4 md:mb-lg text-[10px] md:text-[12px]">
 <a class="hover:text-primary transition-colors" href="index.html">Home</a>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="material-symbols-outlined text-[14px] md:text-[16px]">chevron_right</span>
 <span class="text-primary font-medium">Browse</span>
 </nav>
 <!-- Page Header -->
-<div class="mb-xl">
-<h1 class="font-h1 text-h1 text-on-surface mb-xs">Browse Fragrance Clones</h1>
-<p class="font-body text-body text-on-surface-variant">Showing 142 matches in our curated collection</p>
+<div class="mb-8 md:mb-xl">
+<h1 class="font-h1 text-[32px] md:text-h1 text-on-surface mb-xs">Browse Fragrance Clones</h1>
+<p class="font-body text-[14px] md:text-body text-on-surface-variant">Showing 0 matches in our curated collection</p>
 </div>
 <!-- Sticky Filter Bar Container -->
 <!-- Sticky Filter Bar Container -->
 <!-- Sticky Filter Bar Container -->
 <!-- Sticky Filter Bar Container -->
-<div class="sticky top-[72px] bg-surface/90 backdrop-blur-lg z-40 py-lg mb-lg border-b border-outline-variant shadow-sm">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-xl items-end max-w-container_max mx-auto px-lg">
+<!-- Sticky Filter Bar Container -->
+<div class="sticky top-[64px] md:top-[72px] bg-surface/90 backdrop-blur-lg z-40 py-4 md:py-lg mb-8 md:mb-lg border-b border-outline-variant shadow-sm">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-xl items-end max-w-container_max mx-auto px-4 md:px-lg">
 <!-- Dropdown: Category -->
 <div class="flex flex-col gap-sm">
 <label class="font-small font-bold uppercase tracking-widest text-primary text-[11px] opacity-80">Category</label>
@@ -195,15 +196,11 @@
 <option value="price-high">Price: High-Low</option>
 </select>
 </div>
-</div>
-</div>
-</div>
 <!-- Active Filter Chips -->
-<div class="flex flex-wrap gap-sm mb-xxl items-center" id="active-filters">
-    <!-- Active chips will be generated via JS -->
+<div id="active-filters" class="flex flex-wrap gap-2 mt-4 md:mt-lg max-w-container_max mx-auto px-4 md:px-lg min-h-[32px]">
 </div>
 <!-- Product Grid -->
-<div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl">
+<div id="product-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-xl">
     <!-- Rendered by JS -->
 </div>
 <!-- Pagination -->
@@ -331,6 +328,7 @@
                         !cloneBrand.includes(searchQuery)) {
                         return false;
                     }
+                }
                 // Brand filter (on clone brand)
                 if (brandVal !== 'all') {
                     const cloneBrand = match && match.clone_perfumes ? match.clone_perfumes.brand : '';
@@ -380,39 +378,39 @@
                 const savingsText = savings > 0 ? `₹${savings.toLocaleString("en-IN")}` : '₹0';
 
                 const card = document.createElement('div');
-                card.className = "perfume-card reveal active bg-[#fcf9f8] rounded-[24px] overflow-hidden soft-shadow p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col";
+                card.className = "perfume-card reveal active bg-[#fcf9f8] rounded-xl md:rounded-[24px] overflow-hidden soft-shadow p-2.5 md:p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col";
                 card.innerHTML = `
-                    <div class="relative rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
+                    <div class="relative rounded-lg md:rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
                         <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" alt="${lp.name}" src="${lp.image_url}"/>
                     </div>
                     
-                    <div class="text-left mt-4 mb-3">
-                        <h3 class="font-display text-[20px] leading-tight mb-1 text-on-surface truncate">${lp.name}</h3>
-                        <p class="text-[9px] text-primary font-bold uppercase tracking-widest truncate">${lp.brand}</p>
+                    <div class="text-left mt-2 md:mt-4 mb-2 md:mb-3">
+                        <h3 class="font-display text-[15px] md:text-[20px] leading-tight mb-0.5 md:mb-1 text-on-surface truncate">${lp.name}</h3>
+                        <p class="text-[8px] md:text-[9px] text-primary font-bold uppercase tracking-widest truncate">${lp.brand}</p>
                     </div>
                     
-                    <div class="text-left mb-4">
-                        <h4 class="font-body font-bold text-[16px] text-on-surface leading-tight truncate">
-                            ${cloneName} <span class="text-gray-400 font-normal text-[13px] ml-1">&mdash; ${cloneBrand}</span>
+                    <div class="text-left mb-2 md:mb-4">
+                        <h4 class="font-body font-bold text-[12px] md:text-[16px] text-on-surface leading-tight truncate">
+                            ${cloneName} <span class="text-gray-400 font-normal text-[10px] md:text-[13px] ml-0.5 md:ml-1">&mdash; ${cloneBrand}</span>
                         </h4>
                     </div>
                     
-                    <div class="flex flex-col gap-1 mt-auto mb-3">
-                        <div class="flex justify-between items-center text-gray-500 text-[10px] font-bold tracking-wider">
+                    <div class="flex flex-col gap-0.5 md:gap-1 mt-auto mb-2 md:mb-3">
+                        <div class="flex justify-between items-center text-gray-500 text-[8px] md:text-[10px] font-bold tracking-wider">
                             <span>ORIGINAL</span>
                             <span class="line-through">₹${lp.price.toLocaleString("en-IN")}</span>
                         </div>
                         <div class="flex justify-between items-center font-bold">
-                            <span class="text-primary text-[10px] tracking-wider">CLONE</span>
-                            <span class="text-base text-gray-900">₹${clonePrice.toLocaleString("en-IN")}</span>
+                            <span class="text-primary text-[8px] md:text-[10px] tracking-wider">CLONE</span>
+                            <span class="text-[13px] md:text-base text-gray-900">₹${clonePrice.toLocaleString("en-IN")}</span>
                         </div>
-                        <div class="flex justify-between items-center text-emerald-600 text-[10px] font-bold tracking-wider pt-1 mt-0.5 border-t border-gray-200">
+                        <div class="flex justify-between items-center text-emerald-600 text-[8px] md:text-[10px] font-bold tracking-wider pt-1 mt-0.5 border-t border-gray-200">
                             <span>SAVE</span>
                             <span>${savingsText}</span>
                         </div>
                     </div>
                     
-                    <button onclick="window.location.href='perfume.html?slug=${lp.slug}'" class="w-full bg-[#251e18] text-white rounded-xl py-3.5 text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-colors">
+                    <button onclick="window.location.href='perfume.html?slug=${lp.slug}'" class="w-full bg-[#251e18] text-white rounded-lg md:rounded-xl py-2 md:py-3.5 text-[9px] md:text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-colors">
                         Best Alternatives &rarr;
                     </button>
                 `;
