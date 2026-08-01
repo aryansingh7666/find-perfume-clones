@@ -167,7 +167,7 @@
 <!-- Hero Section -->
 <section class="relative h-[600px] flex items-center justify-center text-center overflow-hidden">
 <div class="absolute inset-0 z-0">
-<img alt="Luxury perfume display" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmtO9ttwb0XdGBWLKMuZv0y-g7o4HLUGjLaiGuIp376V7cuhqD18yoBKdFZ5UdRHgekqfZcttR6WACav9uLmN0BTC5tjEgm76lBKAXy3RCzqjzIW9hK_c8dSJMbKRnHH10EIIzQdGkNYvkYWR8Z396GsRH5WlQZQTy9Z6XR3jzhE5IBlOUCdU8G6H2Uog0GL3xNUU2yHjGtidJYmMsHUhVUWV26qiqIIU9dB93wvyDQ6uA7o3WU1LI-w"/>
+<img alt="Luxury perfume display" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmtO9ttwb0XdGBWLKMuZv0y-g7o4HLUGjLaiGuIp376V7cuhqD18yoBKdFZ5UdRHgekqfZcttR6WACav9uLmN0BTC5tjEgm76lBKAXy3RCzqjzIW9hK_c8dSJMbKRnHH10EIIzQdGkNYvkYWR8Z396GsRH5WlQZQTy9Z6XR3jzhE5IBlOUCdU8G6H2Uog0GL3xNUU2yHjGtidJYmMsHUhVUWV26qiqIIU9dB93wvyDQ6uA7o3WU1LI-w"/>
 <div class="absolute inset-0 hero-overlay"></div>
 </div>
 <div class="relative z-10 max-w-3xl px-lg">
@@ -265,7 +265,7 @@
             htmlContent += `
 <div data-category="${lp.category.toLowerCase().replace(' ', '-')}" class="perfume-card reveal active bg-[#fcf9f8] rounded-[24px] overflow-hidden soft-shadow p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col" style="transition-delay: ${delay}ms;">
     <div class="relative rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
-        <img class="w-full h-full object-cover" alt="${lp.name}" src="${lp.image_url}"/>
+        <img class="w-full h-full object-cover" loading="lazy" alt="${lp.name}" src="${lp.image_url}"/>
     </div>
     
     <div class="text-left mt-4 mb-3">
@@ -386,7 +386,7 @@
             htmlContent += `
 <div data-category="${lp.category.toLowerCase().replace(' ', '-')}" class="perfume-card reveal active bg-[#fcf9f8] rounded-[24px] overflow-hidden soft-shadow p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col" style="transition-delay: ${delay}ms;">
     <div class="relative rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
-        <img class="w-full h-full object-cover" alt="${lp.name}" src="${lp.image_url}"/>
+        <img class="w-full h-full object-cover" loading="lazy" alt="${lp.name}" src="${lp.image_url}"/>
     </div>
     
     <div class="text-left mt-4 mb-3">
