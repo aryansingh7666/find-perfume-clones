@@ -850,7 +850,7 @@ window.qaParseClone = (blockId) => {
             let priceMatch = p.match(/(?:rs\.?|₹|inr)\s*([0-9,]+)/i);
             if (priceMatch) block.querySelector('.qa-clone-price').value = parseInt(priceMatch[1].replace(/,/g, ''));
             
-            let ratingMatch = p.match(/([0-9]\.[0-9])\/5/);
+            let ratingMatch = p.match(/([0-9]+(\.[0-9]+)?)\s*\/\s*5/);
             if (ratingMatch) block.querySelector('.qa-clone-rating').value = ratingMatch[1];
             else if (p.toLowerCase().includes('match') || p.toLowerCase().includes('alternative') || p.toLowerCase().includes('clone')) {
                 block.querySelector('.qa-clone-match').value = p;
@@ -901,7 +901,7 @@ document.getElementById('form-quick-add')?.addEventListener('submit', async (e) 
                 heart_notes: document.getElementById('qa-lux-heart').value,
                 base_notes: document.getElementById('qa-lux-base').value,
                 category: document.getElementById('qa-lux-category').value,
-                price: document.getElementById('qa-lux-price').value,
+                price: document.getElementById('qa-lux-price').value || null,
                 occasions: occ.length > 0 ? occ : null,
                 available_sizes: sizes.length > 0 ? sizes : null,
                 image_url: imageUrl
@@ -940,12 +940,12 @@ document.getElementById('form-quick-add')?.addEventListener('submit', async (e) 
             const { data: cData, error: cErr } = await supabase.from('clone_perfumes').insert([{
                 name: block.querySelector('.qa-clone-name').value,
                 brand: block.querySelector('.qa-clone-brand').value,
-                price: block.querySelector('.qa-clone-price').value,
-                rating: block.querySelector('.qa-clone-rating').value,
+                price: block.querySelector('.qa-clone-price').value || null,
+                rating: block.querySelector('.qa-clone-rating').value || null,
                 available_sizes: cSizes.length > 0 ? cSizes : null,
                 image_url: cloneImageUrl
             }]).select();
-            if (cErr) throw cErr;
+            if (cErr) throw new Error(`Error in ${block.querySelector('h4').textContent}: ${cErr.message}`);
             
             const cloneId = cData[0].id;
             
@@ -956,7 +956,7 @@ document.getElementById('form-quick-add')?.addEventListener('submit', async (e) 
                 clone_perfume_id: cloneId,
                 match_label: matchLabel
             }]);
-            if (mErr) throw mErr;
+            if (mErr) throw new Error(`Error in Match for ${block.querySelector('h4').textContent}: ${mErr.message}`);
             
             // Insert Affiliate Links
             const affRows = block.querySelectorAll('.qa-retailer-select');
