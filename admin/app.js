@@ -789,40 +789,34 @@ window.addQaCloneBlock = () => {
     window.addQaRetailerRow(containerId);
 };
 function parseSmartPaste(text) {
-  const labels = ["Brand", "Price (India)", "Price", "Rating", "Similarity", "Description", "Top Notes", "Heart Notes", "Base Notes"];
+  const fieldLabels = ['Brand', 'Perfume Name', 'Price \\(India\\)', 'Price',
+    'Rating', 'Similarity', 'Description', 'Top Notes', 'Heart Notes',
+    'Base Notes', 'Occasions?', 'Available Sizes'];
+  const boundaryAlternation = fieldLabels.join('|');
 
-  // Build a regex that splits the text right before any known label
-  const labelPattern = new RegExp(`(?=^(${labels.map(l => l.replace(/[().]/g, '\\\\$&')).join('|')})$)`, 'gm');
-  const parts = text.split(labelPattern).map(p => p.trim()).filter(Boolean);
+  const result = { name: '', brand: '', price: '', rating: '', similarity: '',
+                    description: '', topNotes: '', heartNotes: '', baseNotes: '' };
 
-  const result = {
-    name: parts[0] || "",
-    brand: "",
-    price: "",
-    rating: "",
-    similarity: "",
-    description: "",
-    topNotes: "",
-    heartNotes: "",
-    baseNotes: ""
-  };
+  const firstLabelIndex = text.search(new RegExp(boundaryAlternation, 'i'));
+  result.name = (firstLabelIndex > 0 ? text.slice(0, firstLabelIndex) : text.split('\n')[0]).trim();
 
-  for (let i = 1; i < parts.length; i++) {
-    const chunk = parts[i];
-    const lines = chunk.split("\\n");
-    const label = lines[0].trim();
-    const value = lines.slice(1).join("\\n").trim();
+  const globalRegex = new RegExp(
+    `(${boundaryAlternation})\\s*:?\\s*([\\s\\S]*?)(?=(?:${boundaryAlternation})\\s*:|$)`, 'gi');
 
-    if (label === "Brand") result.brand = value;
-    else if (label === "Price (India)" || label === "Price") result.price = value.replace(/[₹,]/g, "").split(/[–-]/)[0].trim();
-    else if (label === "Rating") result.rating = (value.match(/[\\d.]+/) || [""])[0];
-    else if (label === "Similarity") result.similarity = value;
-    else if (label === "Description") result.description = value;
-    else if (label === "Top Notes") result.topNotes = value;
-    else if (label === "Heart Notes") result.heartNotes = value;
-    else if (label === "Base Notes") result.baseNotes = value;
+  let match;
+  while ((match = globalRegex.exec(text)) !== null) {
+    const label = match[1].trim().toLowerCase();
+    const value = match[2].trim();
+    if (/^perfume name$/.test(label)) result.name = value;
+    else if (/^brand$/.test(label)) result.brand = value;
+    else if (/^price/.test(label)) result.price = value.replace(/[₹,]/g, '').split(/[–-]/)[0].trim();
+    else if (/^rating$/.test(label)) result.rating = (value.match(/[\d.]+/) || [''])[0];
+    else if (/^similarity$/.test(label)) result.similarity = value;
+    else if (/^description$/.test(label)) result.description = value;
+    else if (/^top notes$/.test(label)) result.topNotes = value;
+    else if (/^heart notes$/.test(label)) result.heartNotes = value;
+    else if (/^base notes$/.test(label)) result.baseNotes = value;
   }
-
   return result;
 }
 
