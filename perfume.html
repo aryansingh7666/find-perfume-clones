@@ -63,6 +63,7 @@
             scrollbar-width: none;
         }
     </style>
+<link rel="stylesheet" href="./src/gold.css">
 </head>
 <body class="bg-background text-on-background font-body">
 
@@ -85,6 +86,7 @@
 
     <script type="module">
         import { supabase } from './src/supabaseClient.js';
+        import { escapeHtml, formatPrice, imageMarkup } from './src/gold-catalogue.js';
 
         async function loadPerfume() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -121,6 +123,7 @@
                         price,
                         image_url,
                         rating,
+                        available_sizes,
                         affiliate_links (
                             retailer,
                             url
@@ -148,79 +151,35 @@
                 if (more) related = [...(related || []), ...more];
             }
 
-            if (matchErr) {
-                console.error("Match error:", matchErr);
-                container.innerHTML += `<p class="text-red-500 p-4">Debug Error: ${matchErr.message}</p>`;
-            }
-
-            // Render Clones HTML
-            let clonesHtml = '';
-            if (matches && matches.length > 0) {
-                matches.forEach((m, idx) => {
-                    const cp = m.clone_perfumes;
-                    if (!cp) return;
-
-                    let linksHtml = '';
-                    if (cp.affiliate_links && cp.affiliate_links.length > 0) {
-                        cp.affiliate_links.forEach(link => {
-                            let icon = 'shopping_cart';
-                            if (link.retailer.toLowerCase() === 'myntra') icon = 'local_mall';
-                            if (link.retailer.toLowerCase() === 'flipkart') icon = 'payments';
-                            
-                            linksHtml += `
-                            <a class="btn-outline" href="${link.url}" target="_blank">
-                                <span class="material-symbols-outlined text-[16px]">${icon}</span> ${link.retailer}
-                            </a>`;
-                        });
-                    }
-
-                    // Badge logic
-                    let pillClass = 'pill-gold';
-                    if (m.match_label.toLowerCase().includes('close')) pillClass = 'pill-pink';
-
-                    // Rating
-                    const ratingStr = cp.rating ? Number(cp.rating).toFixed(1) : "4.5";
-                    let starsHtml = '';
-                    const r = Math.round(cp.rating || 4.5);
-                    for(let i=0; i<5; i++) {
-                        starsHtml += `<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' ${i < r ? 1 : 0};">star</span>`;
-                    }
-
-                    clonesHtml += `
-                    <div class="bg-white rounded-2xl p-4 md:p-md flex flex-col md:flex-row md:items-center gap-4 md:gap-lg soft-shadow border border-outline-variant/30 mb-4 md:mb-md">
-                        <!-- Image -->
-                        <div class="w-16 h-16 md:w-24 md:h-24 bg-surface-container rounded-lg overflow-hidden flex-shrink-0">
-                            <img width="400" height="400" class="w-full h-full object-cover" loading="lazy" alt="${cp.name}" src="${cp.image_url}"/>
-                        </div>
-                        
-                        <!-- Details -->
-                        <div class="flex-1">
-                            <span class="pill ${pillClass} mb-2">${m.match_label}</span>
-                            <h3 class="font-h1 text-[18px] md:text-[22px] text-on-background leading-tight mb-1">${cp.name}</h3>
-                            <p class="text-[12px] md:text-[13px] text-outline font-body mb-2">by <a href="/clone-brands/${cp.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" class="hover:underline text-primary">${cp.brand}</a></p>
-                            <div class="flex gap-1 flex-wrap">
-                                ${cp.available_sizes && cp.available_sizes.length > 0 ? cp.available_sizes.map(s => `<span class="px-1.5 py-0.5 border border-outline-variant text-[10px] rounded text-on-surface-variant">${s}</span>`).join('') : ''}
-                            </div>
-                        </div>
-                        
-                        <!-- Price & Rating -->
-                        <div class="md:w-32 flex flex-col md:items-start mt-2 md:mt-0">
-                            <span class="font-display text-[20px] md:text-[24px] text-primary mb-1">₹${cp.price.toLocaleString("en-IN")}</span>
-                            <div class="flex items-center gap-1">
-                                <div class="flex">${starsHtml}</div>
-                                <span class="text-[10px] md:text-[11px] text-outline ml-1">(${Math.floor(Math.random()*900)+100})</span>
-                            </div>
-                        </div>
-
-                        <!-- Links -->
-                        <div class="flex flex-wrap gap-2 md:gap-sm mt-3 md:mt-0 justify-start md:justify-end md:w-64">
-                            ${linksHtml}
-                        </div>
-                    </div>`;
-                });
-            } else {
-                clonesHtml = '<p class="text-on-surface-variant py-8">No verified clones found yet.</p>';
-            }
+            const alternatives = (matches || []).filter(match => match.clone_perfumes);
+            const aventusNotes = {
+                'club de nuit intense man': ['Lowest listed price', 'A sharper citrus opening and smoky dry-down.'],
+                'supremacy silver': ['Fruity and woody', 'Pineapple and black currant lead into a woody base.'],
+                "l'aventure": ['Citrus-forward', 'Lemon and bergamot give it a brighter opening than Aventus.'],
+            };
+            const isAventus = /^creed(?:-aventus)?$/.test(slug) && /aventus/i.test(luxury.name);
+            const lowestPrice = Math.min(...alternatives.map(({ clone_perfumes: clone }) => clone.price == null ? Infinity : Number(clone.price)));
+            const clonesHtml = alternatives.map(({ clone_perfumes: clone }) => {
+                const editorial = isAventus ? aventusNotes[clone.name.toLowerCase().replace(/’/g, "'")] : null;
+                const label = editorial?.[0] === 'Lowest listed price' && Number(clone.price) !== lowestPrice ? clone.brand : editorial?.[0];
+                const savings = luxury.price != null && clone.price != null && Number(luxury.price) > Number(clone.price)
+                    ? formatPrice(Number(luxury.price) - Number(clone.price)) : '—';
+                const links = (clone.affiliate_links || []).filter(link => /^https?:\/\//i.test(link.url));
+                return `<article class="gold-card">
+                    <div class="gold-photo">${imageMarkup(clone)}</div>
+                    <div class="gold-card-body">
+                        <p class="gold-label"><a href="/clone-brands/${encodeURIComponent(clone.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${escapeHtml(clone.brand)}</a>${label && label !== clone.brand ? ' · ' + escapeHtml(label) : ''}</p>
+                        <h3>${escapeHtml(clone.name)}</h3>
+                        ${editorial ? `<p>${escapeHtml(editorial[1])}</p>` : ''}
+                        ${clone.available_sizes?.length ? `<p>${escapeHtml(clone.available_sizes.join(' · '))}</p>` : ''}
+                        <dl class="gold-prices">
+                            <div><dt>Alternative</dt><dd>${formatPrice(clone.price)}</dd></div>
+                            <div><dt>Save</dt><dd>${savings}</dd></div>
+                        </dl>
+                        ${links.map(link => `<a class="gold-action" href="${escapeHtml(link.url)}" target="_blank" rel="noopener sponsored">View price at ${escapeHtml(link.retailer)}</a>`).join('')}
+                    </div>
+                </article>`;
+            }).join('');
 
             // Format Notes
             const renderNotes = (notesStr) => {
@@ -235,7 +194,7 @@
                     relatedHtml += `
                     <div class="min-w-[240px] max-w-[280px] bg-white rounded-2xl p-md soft-shadow border border-outline-variant/30 flex flex-col flex-1 cursor-pointer hover:-translate-y-1 transition-transform" onclick="window.location.href='perfume.html?slug=${rp.slug}'">
                         <div class="w-full aspect-[4/5] bg-surface-container rounded-lg overflow-hidden mb-4">
-                            <img class="w-full h-full object-cover" loading="lazy" alt="${rp.name}" src="${rp.image_url}"/>
+                            ${imageMarkup(rp)}
                         </div>
                         <p class="text-[10px] text-outline uppercase tracking-widest font-bold mb-1 truncate">${rp.brand}</p>
                         <h4 class="font-display text-[18px] text-on-background leading-tight truncate mb-2">${rp.name}</h4>
@@ -250,7 +209,7 @@
     <!-- Image -->
     <div class="w-full md:w-[45%] flex justify-center">
         <div class="relative rounded-2xl md:rounded-[32px] overflow-hidden w-full max-w-[280px] md:max-w-none aspect-[4/5] bg-[#f5f5f5]">
-            <img class="w-full h-full object-cover" fetchpriority="high" alt="${luxury.name}" src="${luxury.image_url}"/>
+            ${imageMarkup(luxury)}
         </div>
     </div>
     
@@ -288,25 +247,23 @@
                 ${luxury.available_sizes && luxury.available_sizes.length > 0 ? luxury.available_sizes.map(s => `<span class="px-2 py-1 border border-outline-variant text-[11px] rounded text-on-surface-variant">${s}</span>`).join('') : ''}
             </div>
         </div>
+        ${alternatives.length ? `<a class="gold-action self-start mt-4" href="#alternatives">Compare ${alternatives.length} ${alternatives.length === 1 ? 'alternative' : 'alternatives'} ↓</a>` : ''}
     </div>
 </section>
 
 <!-- Available Clones Section -->
-<section class="mb-enormous">
+<section id="alternatives" class="mb-enormous">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-outline-variant/50 pb-6">
         <div>
             <h2 class="font-display text-[36px] text-on-background mb-2">Available Clones</h2>
-            <p class="text-on-surface-variant font-body">Expertly curated alternatives that capture the essence of ${luxury.name}.</p>
+            <p class="text-on-surface-variant font-body">Compare alternatives to ${escapeHtml(luxury.name)} using the prices in our catalogue.</p>
         </div>
-        <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
-            <span class="text-[13px] font-body text-primary font-bold">Community Verified Accuracy</span>
-        </div>
+
     </div>
     
     <!-- List of Clones -->
-    <div class="space-y-6">
-        ${clonesHtml}
+    <div class="gold-grid">
+        ${clonesHtml || (matchErr ? '<p>Alternatives couldn’t load. Please try again.</p>' : '<p>No alternatives are listed yet.</p>')}
     </div>
 </section>
 

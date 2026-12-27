@@ -1,0 +1,29 @@
+.gold-grid, .gold-banners { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gold-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: #fffdf9; border: 1px solid #e8e1d7; border-radius: 16px; }
+.gold-photo { display: grid; place-items: center; background: #f3eee4; aspect-ratio: 4 / 3; }
+.gold-photo img { width: 100%; height: 100%; max-height: 220px; object-fit: contain; padding: 14px; mix-blend-mode: multiply; }
+.gold-card-body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: clamp(12px, 2vw, 20px); }
+.gold-card h3 { font: 600 clamp(18px, 2.4vw, 28px)/1.15 "Playfair Display", Georgia, serif; overflow-wrap: anywhere; }
+.gold-card-body > p { font-size: 14px; color: #62574a; }
+.gold-card-body .gold-label { color: #78571d; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.gold-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 6px; margin-top: auto; padding: 10px 0; border-top: 1px solid #e8e1d7; }
+.gold-prices dt { font-size: 11px; color: #62574a; }
+.gold-prices dd { margin: 0; font-weight: 700; font-size: clamp(12px, 1.4vw, 16px); }
+.gold-action { display: inline-block; background: #251e18; color: #fff; border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 700; }
+.gold-action:hover { background: #483427; }
+.gold-banners button { background: #2b2019; color: #fff7e8; padding: 24px; border-radius: 14px; text-align: left; font: 500 clamp(22px, 3vw, 32px)/1.2 "Playfair Display", Georgia, serif; }
+.gold-banners button:nth-child(2) { background: #eadcc0; color: #352619; }
+.gold-banners span { display: block; margin-top: 10px; font: 700 13px Manrope, sans-serif; }
+.gold-suggestions { position: absolute; z-index: 20; left: 50%; transform: translateX(-50%); width: min(92%, 31rem); max-height: min(170px, 24vh); overflow: auto; text-align: left; border-radius: 12px; background: #fffdf9; color: #251e18; box-shadow: 0 6px 24px #0004; }
+.gold-suggestions a { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font-size: 13px; }
+.gold-suggestions img { width: 32px; height: 32px; object-fit: contain; }
+.gold-suggestions a:is(:hover, :focus-visible) { background: #eadcc0; }
+#home-search-input { min-width: 0; }
+#catalogue-status, #alternatives { scroll-margin-top: 100px; }
+#catalogue-status { margin-bottom: 10px; }
+@media (min-width: 850px) {
+    .gold-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .gold-banners, #alternatives .gold-grid { grid-template-columns: 1fr; }
+}

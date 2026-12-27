@@ -1,0 +1,25 @@
+export function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[character]);
+}
+
+const currency = new Intl.NumberFormat('en-IN');
+
+export function formatPrice(value) {
+    return value == null || value === '' || !Number.isFinite(Number(value)) ? '—' : '₹' + currency.format(Number(value));
+}
+
+const fallback = new URL('../assets/fragrance-placeholder.svg', import.meta.url).href;
+
+export function imageMarkup(perfume, alt = perfume.name) {
+    const source = perfume.image_url || fallback;
+    return `<img data-fragrance-image src="${escapeHtml(source)}" alt="${escapeHtml(alt)}" width="400" height="400" loading="lazy">`;
+}
+
+document.addEventListener('error', event => {
+    const image = event.target;
+    if (image instanceof HTMLImageElement && image.hasAttribute('data-fragrance-image') && image.src !== fallback) {
+        image.src = fallback;
+    }
+}, true);
