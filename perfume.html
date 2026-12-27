@@ -181,11 +181,16 @@
                 </article>`;
             }).join('');
 
-            // Format Notes
-            const renderNotes = (notesStr) => {
-                if (!notesStr) return '<span class="text-outline text-sm">N/A</span>';
-                return notesStr.split(',').map(n => `<span class="px-3 py-1 rounded-full border border-outline-variant text-primary font-small text-[12px] bg-white">${n.trim()}</span>`).join('');
-            };
+            const noteGroups = [
+                ['Top notes', luxury.top_notes],
+                ['Heart notes', luxury.heart_notes],
+                ['Base notes', luxury.base_notes],
+            ].map(([label, notes]) => [label, (notes || '').split(',').map(note => note.trim()).filter(Boolean)])
+                .filter(([, notes]) => notes.length);
+
+            const description = luxury.description?.trim();
+            const opening = description?.match(/^.*?[.!?](?=\s|$)/)?.[0] || description;
+            const descriptionRest = description?.slice(opening.length).trim();
 
             // Render Related
             let relatedHtml = '';
@@ -205,41 +210,25 @@
 
             container.innerHTML = `
 <!-- Original Perfume Hero Section -->
-<section class="flex flex-col md:flex-row gap-6 md:gap-[80px] mb-12 md:mb-enormous items-center md:items-start pt-4 md:pt-8">
-    <!-- Image -->
-    <div class="w-full md:w-[45%] flex justify-center">
-        <div class="relative rounded-2xl md:rounded-[32px] overflow-hidden w-full max-w-[280px] md:max-w-none aspect-[4/5] bg-[#f5f5f5]">
-            ${imageMarkup(luxury)}
-        </div>
+<section class="fragrance-hero" aria-labelledby="fragrance-title">
+    <div class="fragrance-hero-photo">
+        ${imageMarkup(luxury)}
     </div>
-    
-    <!-- Details -->
-    <div class="w-full md:w-[55%] flex flex-col justify-center py-2 md:py-4">
-        <p class="font-button text-[10px] md:text-[12px] text-primary uppercase tracking-[0.2em] mb-2 md:mb-4">${luxury.brand}</p>
-        <h1 class="font-display text-[32px] md:text-[56px] text-on-background mb-4 md:mb-6 leading-tight">${luxury.name}</h1>
-        
-        <p class="text-[14px] md:text-[16px] text-on-surface-variant leading-relaxed mb-6 md:mb-10 max-w-2xl font-body">
-            ${luxury.description || `Luminous and sophisticated, ${luxury.name} lays on the skin like an amber, floral and woody breeze. A poetic alchemy where the aerial notes carry facets of ambergris and woody tones of a freshly cut cedar wood.`}
-        </p>
-        
-        <div class="mb-8 md:mb-12">
-            <h3 class="font-h3 text-[16px] md:text-[18px] font-bold text-on-surface mb-4 md:mb-6">Fragrance Notes</h3>
-            <div class="flex flex-wrap gap-x-6 md:gap-x-12 gap-y-4 md:gap-y-6">
-                <div class="flex flex-col gap-2 md:gap-3">
-                    <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-outline">Top Notes</span>
-                    <div class="flex flex-wrap gap-1.5 md:gap-2">${renderNotes(luxury.top_notes)}</div>
-                </div>
-                <div class="flex flex-col gap-2 md:gap-3">
-                    <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-outline">Heart Notes</span>
-                    <div class="flex flex-wrap gap-1.5 md:gap-2">${renderNotes(luxury.heart_notes)}</div>
-                </div>
-                <div class="flex flex-col gap-2 md:gap-3">
-                    <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-outline">Base Notes</span>
-                    <div class="flex flex-wrap gap-1.5 md:gap-2">${renderNotes(luxury.base_notes)}</div>
-                </div>
-            </div>
-        </div>
-        
+    <div class="fragrance-hero-copy">
+        <p class="fragrance-brand">${escapeHtml(luxury.brand)}</p>
+        <h1 id="fragrance-title">${escapeHtml(luxury.name)}</h1>
+        ${description ? `<div class="fragrance-description">
+            <p class="fragrance-opening">${escapeHtml(opening)}</p>
+            ${descriptionRest ? `<p>${escapeHtml(descriptionRest)}</p>` : ''}
+        </div>` : ''}
+        ${noteGroups.length ? `<section class="fragrance-notes" aria-labelledby="fragrance-notes-title">
+            <h2 id="fragrance-notes-title">Fragrance notes</h2>
+            <dl>${noteGroups.map(([label, notes]) => `<div>
+                <dt>${label}</dt>
+                <dd>${notes.map(note => escapeHtml(note)).join(' · ')}</dd>
+            </div>`).join('')}</dl>
+        </section>` : ''}
+
         <div class="flex items-center gap-4 md:gap-6 flex-wrap">
             <span class="font-display text-[24px] md:text-[32px] text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
             <a href="/best-perfume-clones-for-${luxury.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" class="px-3 md:px-4 py-1.5 md:py-2 bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-full font-small text-[11px] md:text-[13px]">${luxury.category}</a>
