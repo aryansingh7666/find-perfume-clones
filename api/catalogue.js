@@ -36,7 +36,13 @@ async function allPerfumes(client) {
 }
 
 async function template() {
-    return readFile(resolve(process.cwd(), 'dist/perfume.html'), 'utf8');
+    const directory = resolve(process.cwd(), 'dist');
+    try {
+        return await readFile(resolve(directory, 'fragrance-template.html'), 'utf8');
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        return readFile(resolve(directory, 'perfume.html'), 'utf8');
+    }
 }
 
 function renderPage(html, title, meta, content, schema) {

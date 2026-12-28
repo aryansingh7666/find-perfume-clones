@@ -23,7 +23,7 @@
   ],
   "functions": {
     "api/catalogue.js": {
-      "includeFiles": "dist/perfume.html"
+      "includeFiles": "dist/fragrance-template.html"
     }
   },
   "headers": [
@@ -119,6 +119,16 @@
           "value": "noindex, follow"
         }
       ]
+    },
+    {
+      "source": "/fragrance-template.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
-  ]
+  ],
+  "buildCommand": "npm run build && mv dist/perfume.html dist/fragrance-template.html"
 }
