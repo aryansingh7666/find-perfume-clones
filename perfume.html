@@ -133,6 +133,7 @@
                 .from('matches')
                 .select(`
                     match_label,
+                    match_notes,
                     clone_perfumes (
                         id,
                         name,
@@ -175,7 +176,7 @@
                 "l'aventure": ['Citrus-forward', 'Lemon and bergamot give it a brighter opening than Aventus.'],
             };
             const isAventus = /^creed(?:-aventus)?$/.test(slug) && /aventus/i.test(luxury.name);
-            const lowestPrice = Math.min(...alternatives.map(({ clone_perfumes: clone }) => clone.price == null ? Infinity : Number(clone.price)));
+            const lowestPrice = Math.min(...alternatives.map(({ clone_perfumes: clone, match_notes }) => clone.price == null ? Infinity : Number(clone.price)));
             const clonesHtml = alternatives.map(({ clone_perfumes: clone }) => {
                 const editorial = isAventus ? aventusNotes[clone.name.toLowerCase().replace(/’/g, "'")] : null;
                 const label = editorial?.[0] === 'Lowest listed price' && Number(clone.price) !== lowestPrice ? clone.brand : editorial?.[0];
@@ -187,7 +188,7 @@
                     <div class="gold-card-body">
                         <p class="gold-label"><a href="/clone-brands/${encodeURIComponent(clone.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${escapeHtml(clone.brand)}</a>${label && label !== clone.brand ? ' · ' + escapeHtml(label) : ''}</p>
                         <h3>${escapeHtml(clone.name)}</h3>
-                        ${editorial ? `<p>${escapeHtml(editorial[1])}</p>` : ''}
+                        ${editorial || match_notes ? `<p>${escapeHtml(editorial?.[1] || match_notes)}</p>` : ''}
                         ${clone.available_sizes?.length ? `<p>${escapeHtml(clone.available_sizes.join(' · '))}</p>` : ''}
                         <dl class="gold-prices">
                             <div><dt>Alternative</dt><dd>${formatPrice(clone.price)}</dd></div>

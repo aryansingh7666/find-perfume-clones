@@ -64,7 +64,7 @@ function originalContent(row, alternatives) {
         ${notes.length ? `<section class="fragrance-notes"><h2>Fragrance notes</h2><dl>${notes.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></section>` : ''}
         <p>Original catalogue price: ${formatPrice(row.price)}</p></div></section>
         <section id="alternatives"><h2>Available alternatives</h2>
-        ${alternatives.length ? `<ul>${alternatives.map(clone => `<li>${escapeHtml(fullName(clone))} · ${formatPrice(clone.price)}</li>`).join('')}</ul>` : '<p>No alternatives are listed yet.</p>'}</section>`;
+        ${alternatives.length ? `<ul>${alternatives.map(clone => `<li>${escapeHtml(fullName(clone))} · ${formatPrice(clone.price)}${clone.match_notes ? `<p>${escapeHtml(clone.match_notes)}</p>` : ''}</li>`).join('')}</ul>` : '<p>No alternatives are listed yet.</p>'}</section>`;
 }
 
 export default async function handler(req, res) {
@@ -95,7 +95,7 @@ export default async function handler(req, res) {
         }
 
         const result = typeof slug === 'string' && slugPattern.test(slug)
-            ? await client.from('luxury_perfumes').select('*,matches(clone_perfumes(name,brand,price))').eq('slug', slug).maybeSingle()
+            ? await client.from('luxury_perfumes').select('*,matches(match_notes,clone_perfumes(name,brand,price))').eq('slug', slug).maybeSingle()
             : { data: null };
         if (result.error) throw result.error;
         const row = result.data;
@@ -104,7 +104,7 @@ export default async function handler(req, res) {
                 '<meta name="robots" content="noindex">', '<h1>Fragrance not found</h1><p><a href="/perfumes">Browse the fragrance directory</a></p>')
                 .replace(/<script type="module"[^>]*src="[^"]*\/perfume-[^"]+"[^>]*><\/script>/, ''));
         }
-        const alternatives = row.matches.map(match => match.clone_perfumes).filter(Boolean);
+        const alternatives = row.matches.filter(match => match.clone_perfumes).map(match => ({ ...match.clone_perfumes, match_notes: match.match_notes }));
         const url = site + perfumePath(slug);
         const name = fullName(row);
         const title = slug === 'creed-aventus'
