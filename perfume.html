@@ -176,8 +176,8 @@
                 "l'aventure": ['Citrus-forward', 'Lemon and bergamot give it a brighter opening than Aventus.'],
             };
             const isAventus = /^creed(?:-aventus)?$/.test(slug) && /aventus/i.test(luxury.name);
-            const lowestPrice = Math.min(...alternatives.map(({ clone_perfumes: clone, match_notes }) => clone.price == null ? Infinity : Number(clone.price)));
-            const clonesHtml = alternatives.map(({ clone_perfumes: clone }) => {
+            const lowestPrice = Math.min(...alternatives.map(({ clone_perfumes: clone }) => clone.price == null ? Infinity : Number(clone.price)));
+            const clonesHtml = alternatives.map(({ clone_perfumes: clone, match_notes }) => {
                 const editorial = isAventus ? aventusNotes[clone.name.toLowerCase().replace(/’/g, "'")] : null;
                 const label = editorial?.[0] === 'Lowest listed price' && Number(clone.price) !== lowestPrice ? clone.brand : editorial?.[0];
                 const savings = luxury.price != null && clone.price != null && Number(luxury.price) > Number(clone.price)
