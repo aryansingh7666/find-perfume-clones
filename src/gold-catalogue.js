@@ -17,7 +17,7 @@ export function imageMarkup(perfume, alt = perfume.name) {
     return `<img data-fragrance-image src="${escapeHtml(source)}" alt="${escapeHtml(alt)}" width="400" height="400" loading="lazy">`;
 }
 
-document.addEventListener('error', event => {
+if (typeof document !== 'undefined') document.addEventListener('error', event => {
     const image = event.target;
     if (image instanceof HTMLImageElement && image.hasAttribute('data-fragrance-image') && image.src !== fallback) {
         image.src = fallback;

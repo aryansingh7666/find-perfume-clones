@@ -2,7 +2,15 @@
   "rewrites": [
     {
       "source": "/sitemap.xml",
-      "destination": "https://rmpgtqyrfkwoprzgfjiq.supabase.co/functions/v1/sitemap"
+      "destination": "/api/catalogue?mode=sitemap"
+    },
+    {
+      "source": "/perfumes",
+      "destination": "/api/catalogue?mode=directory"
+    },
+    {
+      "source": "/perfume.html",
+      "destination": "/api/catalogue"
     },
     {
       "source": "/best-perfume-clones-for-:category",
@@ -11,6 +19,106 @@
     {
       "source": "/clone-brands/:brand",
       "destination": "/browse.html?brand=:brand"
+    }
+  ],
+  "functions": {
+    "api/catalogue.js": {
+      "includeFiles": "dist/perfume.html"
+    }
+  },
+  "headers": [
+    {
+      "source": "/browse.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "brand"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/browse.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "category"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/browse.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "sort"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/browse.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "budget"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/browse.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "q"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/best-perfume-clones-for-:category",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/clone-brands/:brand",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ]
 }

@@ -70,12 +70,12 @@
     <!-- TopNavBar -->
     <header class="sticky top-0 w-full h-[64px] md:h-[84px] bg-background border-b border-outline-variant z-50">
         <div class="flex justify-between items-center px-4 md:px-lg max-w-container_max mx-auto h-full">
-            <a href="index.html" class="font-display text-[22px] md:text-[28px] text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
+            <a href="/" class="font-display text-[22px] md:text-[28px] text-primary cursor-pointer hover:opacity-80 transition-opacity">Find Perfume Clones</a>
             <nav class="hidden md:flex gap-xl items-center">
                 <!-- Links removed to prevent duplication -->
             </nav>
             <div class="hidden md:block">
-                <a href="browse.html" class="bg-primary text-on-primary px-lg py-sm rounded-lg font-button uppercase tracking-widest text-[13px] hover:bg-opacity-90 transition-colors">Browse Clones</a>
+                <a href="/browse.html" class="bg-primary text-on-primary px-lg py-sm rounded-lg font-button uppercase tracking-widest text-[13px] hover:bg-opacity-90 transition-colors">Browse Clones</a>
             </div>
         </div>
     </header>
@@ -295,51 +295,6 @@
 </section>
             `;
 
-            // INJECT JSON-LD PRODUCT SCHEMA
-            let lowPrice = Infinity;
-            let highPrice = 0;
-            let offerCount = 0;
-
-            if (matches && matches.length > 0) {
-                matches.forEach(m => {
-                    if (m.clone_perfumes) {
-                        offerCount++;
-                        let p = m.clone_perfumes.price;
-                        if (p < lowPrice) lowPrice = p;
-                        if (p > highPrice) highPrice = p;
-                    }
-                });
-            }
-            
-            if (lowPrice === Infinity) {
-                lowPrice = luxury.price || 0;
-                highPrice = luxury.price || 0;
-            }
-
-            const schemaData = {
-                "@context": "https://schema.org/",
-                "@type": "Product",
-                "name": luxury.name,
-                "brand": {
-                    "@type": "Brand",
-                    "name": luxury.brand
-                },
-                "description": luxury.description || `${luxury.name} perfume by ${luxury.brand}`,
-                "image": luxury.image_url,
-                "offers": {
-                    "@type": "AggregateOffer",
-                    "priceCurrency": "INR",
-                    "lowPrice": lowPrice,
-                    "highPrice": highPrice,
-                    "offerCount": offerCount || 1
-                }
-            };
-            
-            const script = document.createElement('script');
-            script.type = 'application/ld+json';
-            script.text = JSON.stringify(schemaData);
-            document.head.appendChild(script);
-            
         }
 
         document.addEventListener('DOMContentLoaded', loadPerfume);
@@ -349,7 +304,7 @@
     <footer class="bg-obsidian text-white pt-huge pb-xl mt-xxl">
         <div class="max-w-container_max mx-auto px-lg grid grid-cols-1 md:grid-cols-4 gap-xl mb-huge">
             <div class="col-span-1">
-                <a class="font-display text-h2 text-accent-gold block mb-md" href="#">Find Perfume Clones</a>
+                <a class="font-display text-h2 text-accent-gold block mb-md" href="/">Find Perfume Clones</a>
                 <p class="text-white/60 font-body text-small">
                     Curating the finest fragrance alternatives for the discerning enthusiast. Discover your next favorite scent without the premium markup.
                 </p>
@@ -357,10 +312,10 @@
             <div>
                 <h4 class="font-h3 text-white mb-md">Explore</h4>
                 <ul class="space-y-sm">
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="browse.html">Browse All Clones</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/browse.html">Browse All Clones</a></li>
                     <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Top 10 This Month</a></li>
                     <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">New Arrivals</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Fragrance Guide</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/#guides-title">Fragrance Guide</a></li>
                 </ul>
             </div>
             <div>
