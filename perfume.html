@@ -111,7 +111,7 @@
                 return;
             }
 
-            document.title = `${luxury.brand} ${luxury.name} Alternatives in India | Find Perfume Clones`;
+            if (!document.querySelector('link[rel="canonical"]')) document.title = `${luxury.brand} ${luxury.name} Alternatives in India | Find Perfume Clones`;
             const guide = {
                 creed: '/guides/aventus-alternatives-india.html',
                 'sauvage-eau-de-parfum-aoj4': '/guides/sauvage-edp-alternatives-india.html',

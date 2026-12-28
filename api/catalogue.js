@@ -101,9 +101,11 @@ export default async function handler(req, res) {
         const alternatives = row.matches.map(match => match.clone_perfumes).filter(Boolean);
         const url = site + perfumePath(slug);
         const name = fullName(row);
-        const title = name + ' Alternatives in India | Find Perfume Clones';
+        const title = slug === 'creed-aventus'
+            ? name + ' Clone Comparison in India | Find Perfume Clones'
+            : name + ' Alternatives in India | Find Perfume Clones';
         const description = alternatives.length
-            ? `Compare fragrance notes and INR catalogue prices for ${name} and ${alternatives.length} ${alternatives.length === 1 ? 'alternative' : 'alternatives'} in India.`
+            ? `Compare fragrance notes and alternative prices for ${name} in India. Original catalogue price: ${formatPrice(row.price)}.`
             : `Explore ${name} fragrance notes and its INR catalogue price.`;
         const metadata = {
             description,
