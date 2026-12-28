@@ -3,3 +3,5 @@ Disallow: /admin/
 Allow: /
 
 Sitemap: https://findperfumeclones.com/sitemap.xml
+
+Sitemap: https://findperfumeclones.com/guides-sitemap.xml

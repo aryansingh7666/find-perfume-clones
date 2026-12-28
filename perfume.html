@@ -111,6 +111,23 @@
                 return;
             }
 
+            document.title = `${luxury.brand} ${luxury.name} Alternatives in India | Find Perfume Clones`;
+            const guide = {
+                creed: '/guides/aventus-alternatives-india.html',
+                'sauvage-eau-de-parfum-aoj4': '/guides/sauvage-edp-alternatives-india.html',
+                'maison-francis-kurkdjian-mfk': '/guides/baccarat-rouge-540-alternatives-india.html',
+            }[slug];
+            container.addEventListener('click', event => {
+                const link = event.target.closest('a');
+                if (!link || typeof window.gtag !== 'function') return;
+                if (link.getAttribute('href') === '#alternatives') {
+                    window.gtag('event', 'compare_alternatives', { fragrance_slug: slug });
+                }
+                if (link.relList.contains('sponsored')) {
+                    window.gtag('event', 'affiliate_click', { fragrance_slug: slug, retailer_domain: new URL(link.href).hostname });
+                }
+            });
+
             // 2. Fetch Clones
             const { data: matches, error: matchErr } = await supabase
                 .from('matches')
@@ -250,6 +267,8 @@
 
     </div>
     
+    ${guide ? `<p class="mb-4"><a class="text-primary underline" href="${guide}">Read the fragrance comparison guide →</a></p>` : ''}
+    ${alternatives.some(({ clone_perfumes: clone }) => clone.affiliate_links?.length) ? '<p class="mb-4 text-sm">We may earn a commission from qualifying purchases through retailer links.</p>' : ''}
     <!-- List of Clones -->
     <div class="gold-grid">
         ${clonesHtml || (matchErr ? '<p>Alternatives couldn’t load. Please try again.</p>' : '<p>No alternatives are listed yet.</p>')}
