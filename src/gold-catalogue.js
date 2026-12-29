@@ -12,9 +12,10 @@ export function formatPrice(value) {
 
 const fallback = new URL('../assets/fragrance-placeholder.svg', import.meta.url).href;
 
-export function imageMarkup(perfume, alt = [perfume.brand, perfume.name].filter(Boolean).join(" "), { priority = false } = {}) {
-    const source = perfume.image_url || fallback;
-    return `<img data-fragrance-image src="${escapeHtml(source)}" alt="${escapeHtml(alt)}" width="400" height="400" ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy" decoding="async"'}>`;
+export function imageMarkup(perfume, alt = [perfume.brand, perfume.name].filter(Boolean).join(" "), { priority = false, className = "" } = {}) {
+    const source = /^(?:https:\/\/|\/(?!\/))/.test(perfume.image_url || '') ? perfume.image_url : fallback;
+    const label = source === fallback && alt ? 'Bottle photo unavailable for ' + alt : alt;
+    return `<img data-fragrance-image${className ? ` class="${escapeHtml(className)}"` : ''} src="${escapeHtml(source)}" alt="${escapeHtml(label)}" width="400" height="400" ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy" decoding="async"'}>`;
 }
 
 if (typeof document !== 'undefined') document.addEventListener('error', event => {
