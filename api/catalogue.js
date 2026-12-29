@@ -51,11 +51,10 @@ function renderPage(html, title, meta, content, schema) {
         .replace(/(<main\b[^>]*id="perfume-container"[^>]*>)[\s\S]*?(<\/main>)/, (_, start, end) => start + content + end);
 }
 
-function originalContent(row, alternatives) {
+function originalContent(row, alternatives, image) {
     const notes = [
         ['Top notes', row.top_notes], ['Heart notes', row.heart_notes], ['Base notes', row.base_notes],
     ].filter(([, value]) => value);
-    const image = /^https:\/\//i.test(row.image_url || '') ? row.image_url : '';
     return `<section class="fragrance-hero">
         <div class="fragrance-hero-photo">${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(fullName(row))} bottle" width="400" height="400" fetchpriority="high">` : ''}</div>
         <div class="fragrance-hero-copy"><p class="fragrance-brand">${escapeHtml(row.brand)}</p>
@@ -107,6 +106,8 @@ export default async function handler(req, res) {
         const alternatives = row.matches.filter(match => match.clone_perfumes).map(match => ({ ...match.clone_perfumes, match_notes: match.match_notes }));
         const url = site + perfumePath(slug);
         const name = fullName(row);
+        const imagePath = row.image_url || '';
+        const image = /^https:\/\//i.test(imagePath) ? imagePath : /^\/(?!\/)/.test(imagePath) ? site + imagePath : '';
         const title = slug === 'creed-aventus'
             ? name + ' Clone Comparison in India | Find Perfume Clones'
             : name + ' Alternatives in India | Find Perfume Clones';
@@ -116,7 +117,7 @@ export default async function handler(req, res) {
         const metadata = {
             description,
             'og:title': title, 'og:description': description, 'og:url': url, 'og:type': 'website',
-            ...(/^https:\/\//i.test(row.image_url || '') ? { 'og:image': row.image_url } : {}),
+            ...(image ? { 'og:image': image } : {}),
         };
         const meta = `<link rel="canonical" href="${url}">` + Object.entries(metadata).map(([key, value]) =>
             `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escapeHtml(value)}">`).join('');
@@ -127,7 +128,7 @@ export default async function handler(req, res) {
                 .map(([label, item], index) => ({ '@type': 'ListItem', position: index + 1, name: label, item })),
         };
         res.setHeader('Cache-Control', cache);
-        return res.status(200).send(renderPage(html, title, meta, originalContent(row, alternatives), schema));
+        return res.status(200).send(renderPage(html, title, meta, originalContent(row, alternatives, image), schema));
     } catch (error) {
         console.error('Catalogue render failed:', error.message);
         res.setHeader('Retry-After', '60');
