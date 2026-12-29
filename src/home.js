@@ -53,19 +53,19 @@ function renderCatalogue() {
     grid.innerHTML = results.map(perfume => {
         const clone = bestClone(perfume);
         const saving = perfume.price != null && clone?.price != null && Number(perfume.price) > Number(clone.price)
-            ? formatPrice(Number(perfume.price) - Number(clone.price)) : '—';
+            ? formatPrice(Number(perfume.price) - Number(clone.price)) : '';
         return `<article class="gold-card">
             <div class="gold-photo">${imageMarkup(perfume)}</div>
             <div class="gold-card-body">
                 <p class="gold-label">${escapeHtml(perfume.brand)}</p>
                 <h3>${escapeHtml(perfume.name)}</h3>
                 <p>${clone ? 'Try ' + escapeHtml(clone.name) : 'Explore this fragrance'}</p>
-                <dl class="gold-prices">
-                    <div><dt>Original</dt><dd>${formatPrice(perfume.price)}</dd></div>
-                    <div><dt>Alternative</dt><dd>${formatPrice(clone?.price)}</dd></div>
-                    <div><dt>Save</dt><dd>${saving}</dd></div>
-                </dl>
-                <a class="gold-action" href="${detailUrl(perfume)}">${clone ? 'Best Alternatives' : 'View Fragrance'} →</a>
+                ${perfume.price != null || clone?.price != null ? `<dl class="gold-prices">
+                    ${perfume.price != null ? `<div><dt>Original</dt><dd>${formatPrice(perfume.price)}</dd></div>` : ''}
+                    ${clone?.price != null ? `<div><dt>Alternative</dt><dd>${formatPrice(clone.price)}</dd></div>` : ''}
+                    ${saving ? `<div><dt>Save</dt><dd>${saving}</dd></div>` : ''}
+                </dl>` : ''}
+                <a class="gold-action" href="${detailUrl(perfume)}">${clone ? 'View Alternatives' : 'View Fragrance'} →</a>
             </div>
         </article>`;
     }).join('');

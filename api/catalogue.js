@@ -61,9 +61,9 @@ function originalContent(row, alternatives, image) {
         <h1>${escapeHtml(row.name)}</h1>
         ${row.description ? `<p class="fragrance-description">${escapeHtml(row.description)}</p>` : ''}
         ${notes.length ? `<section class="fragrance-notes"><h2>Fragrance notes</h2><dl>${notes.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></section>` : ''}
-        <p>Original catalogue price: ${formatPrice(row.price)}</p></div></section>
+        ${row.price == null ? '' : `<p>Original catalogue price: ${formatPrice(row.price)}</p>`}</div></section>
         <section id="alternatives"><h2>Available alternatives</h2>
-        ${alternatives.length ? `<ul>${alternatives.map(clone => `<li>${escapeHtml(fullName(clone))}${clone.price == null ? '' : ` · ${formatPrice(clone.price)}`}${clone.match_notes ? `<p>${escapeHtml(clone.match_notes)}</p>` : ''}</li>`).join('')}</ul>` : '<p>No alternatives are listed yet.</p>'}</section>`;
+        ${alternatives.length ? `<ul>${alternatives.map(clone => `<li>${escapeHtml(fullName(clone))}${clone.price == null ? '' : ` · ${formatPrice(clone.price)}`}${clone.match_notes ? `<p>${escapeHtml(clone.match_notes)}</p>` : ''}</li>`).join('')}</ul>` : '<p>No alternatives have been verified yet.</p>'}</section>`;
 }
 
 export default async function handler(req, res) {
@@ -108,12 +108,13 @@ export default async function handler(req, res) {
         const name = fullName(row);
         const imagePath = row.image_url || '';
         const image = /^https:\/\//i.test(imagePath) ? imagePath : /^\/(?!\/)/.test(imagePath) ? site + imagePath : '';
-        const title = slug === 'creed-aventus'
-            ? name + ' Clone Comparison in India | Find Perfume Clones'
-            : name + ' Alternatives in India | Find Perfume Clones';
+        const titleSuffix = slug === 'creed-aventus'
+            ? 'Clone Comparison in India'
+            : alternatives.length ? 'Alternatives in India' : 'Fragrance Notes';
+        const title = name + ' ' + titleSuffix + ' | Find Perfume Clones';
         const description = alternatives.length
-            ? `Compare fragrance notes and alternative prices for ${name} in India. Original catalogue price: ${formatPrice(row.price)}.`
-            : `Explore ${name} fragrance notes and its INR catalogue price.`;
+            ? `Compare fragrance notes and alternative prices for ${name} in India.`
+            : `Explore the fragrance notes and edition details for ${name}.`;
         const metadata = {
             description,
             'og:title': title, 'og:description': description, 'og:url': url, 'og:type': 'website',

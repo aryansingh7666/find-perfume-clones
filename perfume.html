@@ -248,7 +248,7 @@
         </section>` : ''}
 
         <div class="flex items-center gap-4 md:gap-6 flex-wrap">
-            <span class="font-display text-[24px] md:text-[32px] text-on-background">₹${luxury.price.toLocaleString("en-IN")}</span>
+            ${luxury.price == null ? '' : `<span class="font-display text-[24px] md:text-[32px] text-on-background">${formatPrice(luxury.price)}</span>`}
             <a href="/best-perfume-clones-for-${luxury.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" class="px-3 md:px-4 py-1.5 md:py-2 bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-full font-small text-[11px] md:text-[13px]">${luxury.category}</a>
             <div class="flex gap-1">
                 ${luxury.available_sizes && luxury.available_sizes.length > 0 ? luxury.available_sizes.map(s => `<span class="px-2 py-1 border border-outline-variant text-[11px] rounded text-on-surface-variant">${s}</span>`).join('') : ''}
@@ -262,8 +262,8 @@
 <section id="alternatives" class="mb-enormous">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-outline-variant/50 pb-6">
         <div>
-            <h2 class="font-display text-[36px] text-on-background mb-2">Available Clones</h2>
-            <p class="text-on-surface-variant font-body">Compare alternatives to ${escapeHtml(luxury.name)} using the prices in our catalogue.</p>
+            <h2 class="font-display text-[36px] text-on-background mb-2">Fragrance Alternatives</h2>
+            ${alternatives.length ? `<p class="text-on-surface-variant font-body">Compare the scent profiles and listed prices for each alternative.</p>` : ''}
         </div>
 
     </div>
@@ -272,7 +272,7 @@
     ${alternatives.some(({ clone_perfumes: clone }) => clone.affiliate_links?.length) ? '<p class="mb-4 text-sm">We may earn a commission from qualifying purchases through retailer links.</p>' : ''}
     <!-- List of Clones -->
     <div class="gold-grid">
-        ${clonesHtml || (matchErr ? '<p>Alternatives couldn’t load. Please try again.</p>' : '<p>No alternatives are listed yet.</p>')}
+        ${clonesHtml || (matchErr ? '<p>Alternatives couldn’t load. Please try again.</p>' : '<p>No alternatives have been verified yet.</p>')}
     </div>
 </section>
 
