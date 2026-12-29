@@ -284,7 +284,7 @@
             });
 
             renderCards(filtered);
-            renderActiveChips(cat, bud);
+            renderActiveChips(cat, bud, brandVal);
         }
 
         const renderCards = (perfumes) => {
@@ -375,8 +375,6 @@
             script.type = 'application/ld+json';
             script.text = JSON.stringify(schemaData);
             document.head.appendChild(script);
-
-            renderActiveChips(cat, bud, brandVal);
         };
 
         const renderActiveChips = (cat, bud, brandVal) => {
@@ -387,7 +385,7 @@
                 hasFilters = true;
                 const span = document.createElement('span');
                 span.className = "flex items-center gap-xs px-md py-1.5 border border-primary text-primary rounded-full font-button text-[12px] bg-primary/5";
-                span.innerHTML = `${text} <span class="material-symbols-outlined text-[14px] cursor-pointer" onclick="window.removeFilter('${type}')">close</span>`;
+                span.innerHTML = `${escapeHtml(text)} <span class="material-symbols-outlined text-[14px] cursor-pointer" onclick="window.removeFilter('${type}')">close</span>`;
                 activeFiltersContainer.appendChild(span);
             };
 
