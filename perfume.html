@@ -221,7 +221,7 @@
                         </div>
                         <p class="text-[10px] text-outline uppercase tracking-widest font-bold mb-1 truncate">${rp.brand}</p>
                         <h4 class="font-display text-[18px] text-on-background leading-tight truncate mb-2">${rp.name}</h4>
-                        <p class="text-[12px] text-outline font-body truncate">${rp.category} • ₹${rp.price.toLocaleString("en-IN")}</p>
+                        <p class="text-[12px] text-outline font-body truncate">${escapeHtml(rp.category)}${rp.price == null ? '' : ' • ' + formatPrice(rp.price)}</p>
                     </div>`;
                 });
             }
