@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
+import { aventusDuplicate, aventusPrimary, collectionPages, collectionPath, guides, link, nameOf as fullName, profilePath as perfumePath, seoSlug } from '../src/catalogue-seo.js';
 import { escapeHtml, formatPrice } from '../src/gold-catalogue.js';
 
 const site = 'https://findperfumeclones.com';
-const perfumePath = slug => '/perfume.html?slug=' + encodeURIComponent(slug);
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const slugPattern = /^[a-z0-9][a-z0-9-]{0,159}$/;
 const cache = 'public, s-maxage=300, stale-while-revalidate=600';
@@ -19,19 +19,22 @@ function jsonLd(value) {
     return `<script type="application/ld+json">${json(value)}</script>`;
 }
 
-function fullName(row) {
-    return row.name.toLowerCase().startsWith(row.brand.toLowerCase() + ' ') ? row.name : row.brand + ' ' + row.name;
-}
-
-async function allPerfumes(client) {
+async function allPerfumes(client, withMatches = false) {
     const rows = [];
     const size = 500;
     for (let offset = 0; ; offset += size) {
         const { data, error } = await client.from('luxury_perfumes')
-            .select('id,slug,name,brand').order('id').range(offset, offset + size - 1);
+            .select(withMatches ? 'id,slug,name,brand,category,matches(match_label,match_notes,clone_perfumes(name,brand,price,available_sizes))' : 'id,slug,name,brand').order('id').range(offset, offset + size - 1);
         if (error) throw error;
         rows.push(...data.filter(row => slugPattern.test(row.slug || '')));
-        if (data.length < size) return rows;
+        if (data.length < size) {
+            if (withMatches) {
+                const primary = rows.find(row => row.slug === aventusPrimary);
+                const alternate = rows.find(row => row.slug === aventusDuplicate);
+                if (primary && alternate) primary.matches.push(...alternate.matches);
+            }
+            return rows.filter(row => row.slug !== aventusDuplicate);
+        }
     }
 }
 
@@ -51,7 +54,7 @@ function renderPage(html, title, meta, content, schema) {
         .replace(/(<main\b[^>]*id="perfume-container"[^>]*>)[\s\S]*?(<\/main>)/, (_, start, end) => start + content + end);
 }
 
-function originalContent(row, alternatives, image) {
+function originalContent(row, alternatives, image, related) {
     const notes = [
         ['Top notes', row.top_notes], ['Heart notes', row.heart_notes], ['Base notes', row.base_notes],
     ].filter(([, value]) => value);
@@ -62,8 +65,44 @@ function originalContent(row, alternatives, image) {
         ${row.description ? `<p class="fragrance-description">${escapeHtml(row.description)}</p>` : ''}
         ${notes.length ? `<section class="fragrance-notes"><h2>Fragrance notes</h2><dl>${notes.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></section>` : ''}
         ${row.price == null ? '' : `<p>Original catalogue price: ${formatPrice(row.price)}</p>`}</div></section>
-        <section id="alternatives"><h2>Available alternatives</h2>
-        ${alternatives.length ? `<ul>${alternatives.map(clone => `<li>${escapeHtml(fullName(clone))}${clone.price == null ? '' : ` · ${formatPrice(clone.price)}`}${clone.match_notes ? `<p>${escapeHtml(clone.match_notes)}</p>` : ''}</li>`).join('')}</ul>` : '<p>No alternatives have been verified yet.</p>'}</section>`;
+        <section id="alternatives" class="seo-collection"><h2>${escapeHtml(fullName(row))} alternatives</h2>
+        ${alternatives.length ? `<p>Compare notes, listed prices and bottle sizes. Confirm the retailer’s current price and delivery before buying.</p>
+        ${alternatives.map(clone => `<article><h3>${escapeHtml(fullName(clone))}</h3>
+            ${clone.match_label === 'Similar scent' ? '<p>Similar scent</p>' : ''}
+            ${clone.match_notes ? `<p>${escapeHtml(clone.match_notes)}</p>` : ''}
+            <p>${[clone.price == null ? '' : formatPrice(clone.price), ...(clone.available_sizes || [])].filter(Boolean).map(escapeHtml).join(' · ')}</p>
+            ${link('/clone-brands/' + seoSlug(clone.brand), 'More from ' + clone.brand)}</article>`).join('')}`
+        : '<p>No alternatives have been verified yet.</p>'}
+        ${guides[row.slug] ? `<p>${link(guides[row.slug], 'Read the comparison guide')}</p>` : ''}
+        ${related.length ? `<h2>Related perfume comparisons</h2><ul>${related.map(item => `<li>${link(perfumePath(item.slug), fullName(item))}</li>`).join('')}</ul>` : ''}</section>`;
+}
+
+const withoutApp = html => html.replace(/<script type="module"[^>]*src="[^"]*\/perfume-[^"]+"[^>]*><\/script>/, '');
+
+function breadcrumbs(entries) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: entries.map(([name, path], index) => ({
+            '@type': 'ListItem', position: index + 1, name, item: site + path,
+        })),
+    };
+}
+
+function metadata(title, description, path, image) {
+    const url = site + path;
+    const fields = {
+        description, 'og:title': title, 'og:description': description,
+        'og:url': url, 'og:type': 'website', 'twitter:card': image ? 'summary_large_image' : 'summary',
+        ...(image ? { 'og:image': image } : {}),
+    };
+    return `<link rel="canonical" href="${escapeHtml(url)}">` + Object.entries(fields).map(([key, value]) =>
+        `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escapeHtml(value)}">`).join('');
+}
+
+function missing(html, res) {
+    return res.status(404).send(renderPage(withoutApp(html), 'Page not found | Find Perfume Clones',
+        '<meta name="robots" content="noindex">', '<h1>Page not found</h1><p><a href="/perfumes">Browse the fragrance directory</a></p>'));
 }
 
 export default async function handler(req, res) {
@@ -72,9 +111,14 @@ export default async function handler(req, res) {
         const request = new URL(req.url, site);
         const mode = req.query?.mode || request.searchParams.get('mode');
         const slug = req.query?.slug || request.searchParams.get('slug');
+        if ((mode === 'detail' || !mode) && slug === aventusDuplicate) {
+            res.setHeader('Location', perfumePath(aventusPrimary));
+            return res.status(308).send('');
+        }
         if (mode === 'sitemap') {
-            const rows = await allPerfumes(client);
-            const urls = ['/', '/browse.html', '/perfumes', ...rows.map(row => perfumePath(row.slug))];
+            const rows = await allPerfumes(client, true);
+            const urls = ['/', '/browse.html', '/perfumes', ...rows.map(row => perfumePath(row.slug)),
+                ...[...collectionPages(rows).values()].filter(page => page.index).map(page => page.path)];
             res.setHeader('Content-Type', 'application/xml; charset=utf-8');
             res.setHeader('Cache-Control', cache);
             return res.status(200).send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -83,9 +127,22 @@ export default async function handler(req, res) {
 
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         const html = await template();
+        if (mode === 'collection') {
+            const kind = req.query?.kind || request.searchParams.get('kind');
+            const key = req.query?.key || request.searchParams.get('key');
+            const path = collectionPath(kind, key);
+            const page = path && collectionPages(await allPerfumes(client, true)).get(path);
+            if (!page) return missing(html, res);
+            const title = page.title + ' | Find Perfume Clones';
+            const meta = metadata(title, page.description, path) + (page.index ? '' : '<meta name="robots" content="noindex, follow">');
+            res.setHeader('Cache-Control', cache);
+            return res.status(200).send(renderPage(withoutApp(html), title, meta, page.body,
+                breadcrumbs([['Home', '/'], [page.title, path]])));
+        }
         if (mode === 'directory') {
             const rows = (await allPerfumes(client)).sort((a, b) => fullName(a).localeCompare(fullName(b)));
-            const content = '<h1 class="font-display text-4xl mb-6">Perfume comparison directory</h1><ul class="space-y-3">' +
+            const content = '<h1 class="font-display text-4xl mb-6">Perfume comparison directory</h1><p class="mb-6">' +
+                [link('/brands', 'Browse by brand'), link('/clones', 'Find by alternative'), link('/comparisons', 'Comparison guides')].join(' · ') + '</p><ul class="space-y-3">' +
                 rows.map(row => `<li><a class="text-primary underline" href="${perfumePath(row.slug)}">${escapeHtml(fullName(row))} alternatives</a></li>`).join('') + '</ul>';
             res.setHeader('Cache-Control', cache);
             return res.status(200).send(renderPage(html, 'Perfume comparison directory | Find Perfume Clones',
@@ -93,43 +150,37 @@ export default async function handler(req, res) {
                 content).replace(/<script type="module"[^>]*src="[^"]*\/perfume-[^"]+"[^>]*><\/script>/, ''));
         }
 
+        const selection = '*,matches(match_notes,match_label,clone_perfumes(name,brand,price,available_sizes))';
         const result = typeof slug === 'string' && slugPattern.test(slug)
-            ? await client.from('luxury_perfumes').select('*,matches(match_notes,clone_perfumes(name,brand,price))').eq('slug', slug).maybeSingle()
+            ? await client.from('luxury_perfumes').select(selection).eq('slug', slug).maybeSingle()
             : { data: null };
         if (result.error) throw result.error;
         const row = result.data;
-        if (!row) {
-            return res.status(404).send(renderPage(html, 'Fragrance not found | Find Perfume Clones',
-                '<meta name="robots" content="noindex">', '<h1>Fragrance not found</h1><p><a href="/perfumes">Browse the fragrance directory</a></p>')
-                .replace(/<script type="module"[^>]*src="[^"]*\/perfume-[^"]+"[^>]*><\/script>/, ''));
-        }
-        const alternatives = row.matches.filter(match => match.clone_perfumes).map(match => ({ ...match.clone_perfumes, match_notes: match.match_notes }));
-        const url = site + perfumePath(slug);
+        if (!row) return missing(html, res);
+        const relatedQuery = row.category
+            ? client.from('luxury_perfumes').select('slug,name,brand').eq('category', row.category)
+                .neq('id', row.id).neq('slug', aventusDuplicate).order('slug').limit(4)
+            : { data: [] };
+        const secondaryQuery = slug === aventusPrimary
+            ? client.from('luxury_perfumes').select(selection).eq('slug', aventusDuplicate).maybeSingle()
+            : { data: null };
+        const [related, secondary] = await Promise.all([relatedQuery, secondaryQuery]);
+        const alternatives = [...row.matches, ...(secondary.data?.matches || [])].filter(match => match.clone_perfumes)
+            .map(({ clone_perfumes, match_notes, match_label }) => ({ ...clone_perfumes, match_notes, match_label }));
+        const validRelated = (related.data || []).filter(item => slugPattern.test(item.slug || ''));
+        const path = perfumePath(slug);
         const name = fullName(row);
         const imagePath = row.image_url || '';
         const image = /^https:\/\//i.test(imagePath) ? imagePath : /^\/(?!\/)/.test(imagePath) ? site + imagePath : '';
-        const titleSuffix = slug === 'creed-aventus'
-            ? 'Clone Comparison in India'
-            : alternatives.length ? 'Alternatives in India' : 'Fragrance Notes';
-        const title = name + ' ' + titleSuffix + ' | Find Perfume Clones';
+        const title = name + (alternatives.length ? ' Alternatives in India' : ' Fragrance Notes') + ' | Find Perfume Clones';
+        const comparisonNames = alternatives.slice(0, 2).map(fullName);
+        const comparison = `Compare ${name} with ${comparisonNames.join(' and ')}. See scent notes, sizes and listed prices in India.`;
         const description = alternatives.length
-            ? `Compare fragrance notes and alternative prices for ${name} in India.`
-            : `Explore the fragrance notes and edition details for ${name}.`;
-        const metadata = {
-            description,
-            'og:title': title, 'og:description': description, 'og:url': url, 'og:type': 'website',
-            ...(image ? { 'og:image': image } : {}),
-        };
-        const meta = `<link rel="canonical" href="${url}">` + Object.entries(metadata).map(([key, value]) =>
-            `<meta ${key.startsWith('og:') ? 'property' : 'name'}="${key}" content="${escapeHtml(value)}">`).join('');
-        const schema = {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [['Home', site + '/'], ['Perfumes', site + '/perfumes'], [name, url]]
-                .map(([label, item], index) => ({ '@type': 'ListItem', position: index + 1, name: label, item })),
-        };
+            ? comparison.length <= 175 ? comparison : `Compare ${name} alternatives in India by scent notes, bottle sizes and listed prices.`
+            : `Explore fragrance notes and edition details for ${name}.`;
         res.setHeader('Cache-Control', cache);
-        return res.status(200).send(renderPage(html, title, meta, originalContent(row, alternatives, image), schema));
+        return res.status(200).send(renderPage(html, title, metadata(title, description, path, image),
+            originalContent(row, alternatives, image, validRelated), breadcrumbs([['Home', '/'], ['Perfumes', '/perfumes'], [name, path]])));
     } catch (error) {
         console.error('Catalogue render failed:', error.message);
         res.setHeader('Retry-After', '60');

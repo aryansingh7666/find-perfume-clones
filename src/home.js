@@ -1,3 +1,4 @@
+import { aventusDuplicate, profilePath } from './catalogue-seo.js';
 import { supabase } from './supabaseClient.js';
 import { escapeHtml, formatPrice, imageMarkup } from './gold-catalogue.js';
 
@@ -21,7 +22,7 @@ let budget = null;
 let loadState = 'loading';
 
 function detailUrl(perfume) {
-    return 'perfume.html?slug=' + encodeURIComponent(perfume.slug);
+    return profilePath(perfume.slug);
 }
 
 function matchesSearch(perfume) {
@@ -118,6 +119,7 @@ async function init() {
     for (let offset = 0; ; offset += pageSize) {
         const { data, error } = await supabase.from('luxury_perfumes')
             .select('id, name, brand, slug, price, image_url, occasions, matches(clone_perfumes(name, price))')
+            .neq('slug', aventusDuplicate)
             .order('id')
             .range(offset, offset + pageSize - 1);
         if (error) {
@@ -138,13 +140,8 @@ async function init() {
         itemListElement: catalogue.slice(0, 8).map((perfume, index) => ({
             '@type': 'ListItem',
             position: index + 1,
-            item: {
-                '@type': 'Product',
-                name: perfume.name,
-                brand: { '@type': 'Brand', name: perfume.brand },
-                image: perfume.image_url,
-                url: new URL(detailUrl(perfume), location.href).href,
-            },
+            name: perfume.name,
+            url: new URL(detailUrl(perfume), location.href).href,
         })),
     });
     document.head.appendChild(schema);

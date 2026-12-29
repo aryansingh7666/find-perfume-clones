@@ -10,15 +10,39 @@
     },
     {
       "source": "/perfume.html",
-      "destination": "/api/catalogue"
+      "destination": "/api/catalogue?mode=detail"
     },
     {
-      "source": "/best-perfume-clones-for-:category",
-      "destination": "/browse.html?category=:category"
+      "source": "/brands",
+      "destination": "/api/catalogue?mode=collection&kind=brands"
     },
     {
-      "source": "/clone-brands/:brand",
-      "destination": "/browse.html?brand=:brand"
+      "source": "/brands/:key",
+      "destination": "/api/catalogue?mode=collection&kind=brand&key=:key"
+    },
+    {
+      "source": "/clone-brands/:key",
+      "destination": "/api/catalogue?mode=collection&kind=clone-brand&key=:key"
+    },
+    {
+      "source": "/best-perfume-clones-for-:key",
+      "destination": "/api/catalogue?mode=collection&kind=category&key=:key"
+    },
+    {
+      "source": "/clones",
+      "destination": "/api/catalogue?mode=collection&kind=clones"
+    },
+    {
+      "source": "/clones/under-:key",
+      "destination": "/api/catalogue?mode=collection&kind=budget&key=:key"
+    },
+    {
+      "source": "/comparisons",
+      "destination": "/api/catalogue?mode=collection&kind=comparisons"
+    },
+    {
+      "source": "/editorial-policy",
+      "destination": "/api/catalogue?mode=collection&kind=policy"
     }
   ],
   "functions": {
@@ -103,25 +127,49 @@
       ]
     },
     {
-      "source": "/best-perfume-clones-for-:category",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/clone-brands/:brand",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
       "source": "/fragrance-template.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/browse.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "search"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/api/catalogue",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -130,5 +178,12 @@
       ]
     }
   ],
-  "buildCommand": "npm run build && mv dist/perfume.html dist/fragrance-template.html"
+  "buildCommand": "npm run build && mv dist/perfume.html dist/fragrance-template.html",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }

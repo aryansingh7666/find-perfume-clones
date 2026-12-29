@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="styles.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     
@@ -86,6 +86,7 @@
 
     <script type="module">
         import { supabase } from './src/supabaseClient.js';
+        import { aventusPrimary, aventusDuplicate, seoSlug } from './src/catalogue-seo.js';
         import { escapeHtml, formatPrice, imageMarkup } from './src/gold-catalogue.js';
 
         async function loadPerfume() {
@@ -129,11 +130,12 @@
             });
 
             // 2. Fetch Clones
-            const { data: matches, error: matchErr } = await supabase
+            const matchesQuery = supabase
                 .from('matches')
                 .select(`
                     match_label,
                     match_notes,
+                    luxury_perfumes!inner(slug),
                     clone_perfumes (
                         id,
                         name,
@@ -148,28 +150,35 @@
                         )
                     )
                 `)
-                .eq('luxury_perfume_id', luxury.id);
+                .in('luxury_perfumes.slug', slug === aventusPrimary ? [aventusPrimary, aventusDuplicate] : [slug]);
 
             // 3. Fetch You May Also Like (same category)
-            let { data: related } = await supabase
+            const relatedQuery = supabase
                 .from('luxury_perfumes')
                 .select('*')
                 .eq('category', luxury.category)
                 .neq('id', luxury.id)
+                .neq('slug', aventusDuplicate)
                 .limit(4);
                 
+            const [{ data: matches, error: matchErr }, relatedResult] = await Promise.all([matchesQuery, relatedQuery]);
+            let related = relatedResult.data;
+
             // Fallback if not enough in same category
             if (!related || related.length < 4) {
                 const { data: more } = await supabase
                     .from('luxury_perfumes')
                     .select('*')
                     .neq('id', luxury.id)
+                    .neq('slug', aventusDuplicate)
                     .neq('category', luxury.category)
                     .limit(4 - (related ? related.length : 0));
                 if (more) related = [...(related || []), ...more];
             }
 
             const alternatives = (matches || []).filter(match => match.clone_perfumes);
+            const mainAlternatives = alternatives.filter(match => match.luxury_perfumes.slug === slug);
+            const moreAlternatives = alternatives.filter(match => match.luxury_perfumes.slug !== slug);
             const aventusNotes = {
                 'club de nuit intense man': ['Lowest listed price', 'A sharper citrus opening and smoky dry-down.'],
                 'supremacy silver': ['Fruity and woody', 'Pineapple and black currant lead into a woody base.'],
@@ -177,7 +186,7 @@
             };
             const isAventus = /^creed(?:-aventus)?$/.test(slug) && /aventus/i.test(luxury.name);
             const lowestPrice = Math.min(...alternatives.map(({ clone_perfumes: clone }) => clone.price == null ? Infinity : Number(clone.price)));
-            const clonesHtml = alternatives.map(({ clone_perfumes: clone, match_label, match_notes }) => {
+            const cloneCard = ({ clone_perfumes: clone, match_label, match_notes }) => {
                 const editorial = isAventus ? aventusNotes[clone.name.toLowerCase().replace(/’/g, "'")] : null;
                 const editorialLabel = editorial?.[0] === 'Lowest listed price' && Number(clone.price) !== lowestPrice ? clone.brand : editorial?.[0];
                 const label = match_label === 'Similar scent' ? match_label : editorialLabel;
@@ -187,7 +196,7 @@
                 return `<article class="gold-card">
                     <div class="gold-photo">${imageMarkup(clone)}</div>
                     <div class="gold-card-body">
-                        <p class="gold-label"><a href="/clone-brands/${encodeURIComponent(clone.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${escapeHtml(clone.brand)}</a>${label && label !== clone.brand ? ' · ' + escapeHtml(label) : ''}</p>
+                        <p class="gold-label"><a href="/clone-brands/${seoSlug(clone.brand)}">${escapeHtml(clone.brand)}</a>${label && label !== clone.brand ? ' · ' + escapeHtml(label) : ''}</p>
                         <h3>${escapeHtml(clone.name)}</h3>
                         ${editorial || match_notes ? `<p>${escapeHtml(editorial?.[1] || match_notes)}</p>` : ''}
                         ${clone.available_sizes?.length ? `<p>${escapeHtml(clone.available_sizes.join(' · '))}</p>` : ''}
@@ -198,7 +207,7 @@
                         ${links.map(link => `<a class="gold-action" href="${escapeHtml(link.url)}" target="_blank" rel="noopener sponsored">View price at ${escapeHtml(link.retailer)}</a>`).join('')}
                     </div>
                 </article>`;
-            }).join('');
+            };
 
             const noteGroups = [
                 ['Top notes', luxury.top_notes],
@@ -231,7 +240,7 @@
 <!-- Original Perfume Hero Section -->
 <section class="fragrance-hero" aria-labelledby="fragrance-title">
     <div class="fragrance-hero-photo">
-        ${imageMarkup(luxury)}
+        ${imageMarkup(luxury, undefined, { priority: true })}
     </div>
     <div class="fragrance-hero-copy">
         <p class="fragrance-brand">${escapeHtml(luxury.brand)}</p>
@@ -264,7 +273,7 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-outline-variant/50 pb-6">
         <div>
             <h2 class="font-display text-[36px] text-on-background mb-2">Fragrance Alternatives</h2>
-            ${alternatives.length ? `<p class="text-on-surface-variant font-body">Compare the scent profiles and listed prices for each alternative.</p>` : ''}
+            ${alternatives.length ? `<p class="text-on-surface-variant font-body">Compare scent profiles and listed prices. Check bottle size, delivery fees and current availability with the retailer.</p>` : ''}
         </div>
 
     </div>
@@ -273,8 +282,9 @@
     ${alternatives.some(({ clone_perfumes: clone }) => clone.affiliate_links?.length) ? '<p class="mb-4 text-sm">We may earn a commission from qualifying purchases through retailer links.</p>' : ''}
     <!-- List of Clones -->
     <div class="gold-grid">
-        ${clonesHtml || (matchErr ? '<p>Alternatives couldn’t load. Please try again.</p>' : '<p>No alternatives have been verified yet.</p>')}
+        ${mainAlternatives.map(cloneCard).join('') || (matchErr ? '<p>Alternatives couldn’t load. Please try again.</p>' : '<p>No alternatives have been verified yet.</p>')}
     </div>
+    ${moreAlternatives.length ? `<h3 class="font-display text-[25px] mt-8 mb-4">More Aventus alternatives</h3><div class="gold-grid">${moreAlternatives.map(cloneCard).join('')}</div>` : ''}
 </section>
 
 <!-- You May Also Like Section -->
@@ -282,10 +292,10 @@
     <div class="flex justify-between items-center mb-8">
         <h2 class="font-display text-[32px] text-on-background">You May Also Like</h2>
         <div class="hidden md:flex gap-4">
-            <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="document.getElementById('related-grid').scrollBy({left: -300, behavior: 'smooth'})">
+            <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" aria-label="Previous fragrances" onclick="document.getElementById('related-grid').scrollBy({left: -300, behavior: 'smooth'})">
                 <span class="material-symbols-outlined">chevron_left</span>
             </button>
-            <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" onclick="document.getElementById('related-grid').scrollBy({left: 300, behavior: 'smooth'})">
+            <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" aria-label="Next fragrances" onclick="document.getElementById('related-grid').scrollBy({left: 300, behavior: 'smooth'})">
                 <span class="material-symbols-outlined">chevron_right</span>
             </button>
         </div>
@@ -312,29 +322,29 @@
                 </p>
             </div>
             <div>
-                <h4 class="font-h3 text-white mb-md">Explore</h4>
+                <h2 class="font-h3 text-white mb-md">Explore</h2>
                 <ul class="space-y-sm">
                     <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/browse.html">Browse All Clones</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Top 10 This Month</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">New Arrivals</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/clones">Find by alternative</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/brands">Browse by brand</a></li>
                     <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/#guides-title">Fragrance Guide</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-h3 text-white mb-md">Company</h4>
+                <h2 class="font-h3 text-white mb-md">Company</h2>
                 <ul class="space-y-sm">
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">About Us</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Contact Us</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">FAQ</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Shipping Policy</a></li>
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/editorial-policy">Editorial policy</a></li>
+
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/comparisons">Comparison guides</a></li>
+
                 </ul>
             </div>
             <div>
-                <h4 class="font-h3 text-white mb-md">Legal</h4>
+                <h2 class="font-h3 text-white mb-md">Legal</h2>
                 <ul class="space-y-sm">
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Privacy Policy</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Terms of Service</a></li>
-                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="#">Affiliate Disclosure</a></li>
+
+
+                    <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/editorial-policy#affiliate-disclosure">Affiliate Disclosure</a></li>
                 </ul>
             </div>
         </div>
