@@ -190,10 +190,10 @@
                         <h3>${escapeHtml(clone.name)}</h3>
                         ${editorial || match_notes ? `<p>${escapeHtml(editorial?.[1] || match_notes)}</p>` : ''}
                         ${clone.available_sizes?.length ? `<p>${escapeHtml(clone.available_sizes.join(' · '))}</p>` : ''}
-                        <dl class="gold-prices">
+                        ${clone.price == null ? '' : `<dl class="gold-prices">
                             <div><dt>Alternative</dt><dd>${formatPrice(clone.price)}</dd></div>
                             <div><dt>Save</dt><dd>${savings}</dd></div>
-                        </dl>
+                        </dl>`}
                         ${links.map(link => `<a class="gold-action" href="${escapeHtml(link.url)}" target="_blank" rel="noopener sponsored">View price at ${escapeHtml(link.retailer)}</a>`).join('')}
                     </div>
                 </article>`;

@@ -64,7 +64,7 @@ function originalContent(row, alternatives) {
         ${notes.length ? `<section class="fragrance-notes"><h2>Fragrance notes</h2><dl>${notes.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></section>` : ''}
         <p>Original catalogue price: ${formatPrice(row.price)}</p></div></section>
         <section id="alternatives"><h2>Available alternatives</h2>
-        ${alternatives.length ? `<ul>${alternatives.map(clone => `<li>${escapeHtml(fullName(clone))} · ${formatPrice(clone.price)}${clone.match_notes ? `<p>${escapeHtml(clone.match_notes)}</p>` : ''}</li>`).join('')}</ul>` : '<p>No alternatives are listed yet.</p>'}</section>`;
+        ${alternatives.length ? `<ul>${alternatives.map(clone => `<li>${escapeHtml(fullName(clone))}${clone.price == null ? '' : ` · ${formatPrice(clone.price)}`}${clone.match_notes ? `<p>${escapeHtml(clone.match_notes)}</p>` : ''}</li>`).join('')}</ul>` : '<p>No alternatives are listed yet.</p>'}</section>`;
 }
 
 export default async function handler(req, res) {
