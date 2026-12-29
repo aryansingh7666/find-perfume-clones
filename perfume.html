@@ -225,14 +225,14 @@
             if (related && related.length > 0) {
                 related.forEach(rp => {
                     relatedHtml += `
-                    <div class="min-w-[240px] max-w-[280px] bg-white rounded-2xl p-md soft-shadow border border-outline-variant/30 flex flex-col flex-1 cursor-pointer hover:-translate-y-1 transition-transform" onclick="window.location.href='perfume.html?slug=${rp.slug}'">
+                    <a class="min-w-[240px] max-w-[280px] bg-white rounded-2xl p-md soft-shadow border border-outline-variant/30 flex flex-col flex-1 hover:-translate-y-1 transition-transform" href="/perfume.html?slug=${encodeURIComponent(rp.slug)}">
                         <div class="w-full aspect-[4/5] bg-surface-container rounded-lg overflow-hidden mb-4">
                             ${imageMarkup(rp)}
                         </div>
-                        <p class="text-[10px] text-outline uppercase tracking-widest font-bold mb-1 truncate">${rp.brand}</p>
-                        <h4 class="font-display text-[18px] text-on-background leading-tight truncate mb-2">${rp.name}</h4>
-                        <p class="text-[12px] text-outline font-body truncate">${escapeHtml(rp.category)}${rp.price == null ? '' : ' • ' + formatPrice(rp.price)}</p>
-                    </div>`;
+                        <p class="text-[10px] text-[#62574a] uppercase tracking-widest font-bold mb-1 truncate">${escapeHtml(rp.brand)}</p>
+                        <h3 class="font-display text-[18px] text-on-background leading-tight truncate mb-2">${escapeHtml(rp.name)}</h3>
+                        <p class="text-[12px] text-[#62574a] font-body truncate">${escapeHtml(rp.category)}${rp.price == null ? '' : ' • ' + formatPrice(rp.price)}</p>
+                    </a>`;
                 });
             }
 
@@ -290,7 +290,7 @@
 <!-- You May Also Like Section -->
 <section class="mb-huge">
     <div class="flex justify-between items-center mb-8">
-        <h2 class="font-display text-[32px] text-on-background">You May Also Like</h2>
+        <h2 id="related-heading" class="font-display text-[32px] text-on-background">You May Also Like</h2>
         <div class="hidden md:flex gap-4">
             <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" aria-label="Previous fragrances" onclick="document.getElementById('related-grid').scrollBy({left: -300, behavior: 'smooth'})">
                 <span class="material-symbols-outlined">chevron_left</span>
@@ -301,7 +301,7 @@
         </div>
     </div>
     
-    <div id="related-grid" class="flex gap-6 overflow-x-auto scroll-hidden pb-4 snap-x">
+    <div id="related-grid" role="region" aria-labelledby="related-heading" tabindex="0" class="flex gap-6 overflow-x-auto scroll-hidden pb-4 snap-x">
         ${relatedHtml}
     </div>
 </section>
@@ -349,10 +349,10 @@
             </div>
         </div>
         <div class="max-w-container_max mx-auto px-lg border-t border-white/10 pt-xl text-center">
-            <p class="text-[11px] text-white/40 font-body mb-sm uppercase tracking-widest">
+            <p class="text-[11px] text-white/70 font-body mb-sm uppercase tracking-widest">
                 Affiliate Disclosure: We may earn commissions from qualifying purchases made through our links.
             </p>
-            <p class="text-white/40 font-body text-small">
+            <p class="text-white/70 font-body text-small">
                 © 2024 Find Perfume Clones. All rights reserved.
             </p>
         </div>

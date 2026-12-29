@@ -134,3 +134,11 @@
         padding-inline: 5px;
     }
 }
+
+#category-filters .filter-btn {
+    color: #78571d;
+}
+#category-filters .filter-btn[aria-pressed="true"],
+#category-filters .filter-btn.active:not([aria-pressed]) {
+    color: #211a13;
+}

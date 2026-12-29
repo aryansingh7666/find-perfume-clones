@@ -54,7 +54,7 @@ function renderPage(html, title, meta, content, schema) {
         .replace(/(<main\b[^>]*id="perfume-container"[^>]*>)[\s\S]*?(<\/main>)/, (_, start, end) => start + content + end);
 }
 
-function originalContent(row, alternatives, image, related) {
+function originalContent(row, alternatives, image) {
     const notes = [
         ['Top notes', row.top_notes], ['Heart notes', row.heart_notes], ['Base notes', row.base_notes],
     ].filter(([, value]) => value);
@@ -74,7 +74,7 @@ function originalContent(row, alternatives, image, related) {
             ${link('/clone-brands/' + seoSlug(clone.brand), 'More from ' + clone.brand)}</article>`).join('')}`
         : '<p>No alternatives have been verified yet.</p>'}
         ${guides[row.slug] ? `<p>${link(guides[row.slug], 'Read the comparison guide')}</p>` : ''}
-        ${related.length ? `<h2>Related perfume comparisons</h2><ul>${related.map(item => `<li>${link(perfumePath(item.slug), fullName(item))}</li>`).join('')}</ul>` : ''}</section>`;
+        ${row.category ? `<h2>Related perfume comparisons</h2><p>${link('/best-perfume-clones-for-' + seoSlug(row.category), 'Explore ' + row.category.toLowerCase() + ' perfumes')}</p>` : ''}</section>`;
 }
 
 const withoutApp = html => html.replace(/<script type="module"[^>]*src="[^"]*\/perfume-[^"]+"[^>]*><\/script>/, '');
@@ -151,23 +151,16 @@ export default async function handler(req, res) {
         }
 
         const selection = '*,matches(match_notes,match_label,clone_perfumes(name,brand,price,available_sizes))';
+        const slugs = slug === aventusPrimary ? [aventusPrimary, aventusDuplicate] : [slug];
         const result = typeof slug === 'string' && slugPattern.test(slug)
-            ? await client.from('luxury_perfumes').select(selection).eq('slug', slug).maybeSingle()
-            : { data: null };
-        if (result.error) throw result.error;
-        const row = result.data;
-        if (!row) return missing(html, res);
-        const relatedQuery = row.category
-            ? client.from('luxury_perfumes').select('slug,name,brand').eq('category', row.category)
-                .neq('id', row.id).neq('slug', aventusDuplicate).order('slug').limit(4)
+            ? await client.from('luxury_perfumes').select(selection).in('slug', slugs)
             : { data: [] };
-        const secondaryQuery = slug === aventusPrimary
-            ? client.from('luxury_perfumes').select(selection).eq('slug', aventusDuplicate).maybeSingle()
-            : { data: null };
-        const [related, secondary] = await Promise.all([relatedQuery, secondaryQuery]);
-        const alternatives = [...row.matches, ...(secondary.data?.matches || [])].filter(match => match.clone_perfumes)
+        if (result.error) throw result.error;
+        const row = result.data.find(item => item.slug === slug);
+        if (!row) return missing(html, res);
+        const secondary = result.data.find(item => item.slug !== slug);
+        const alternatives = [...row.matches, ...(secondary?.matches || [])].filter(match => match.clone_perfumes)
             .map(({ clone_perfumes, match_notes, match_label }) => ({ ...clone_perfumes, match_notes, match_label }));
-        const validRelated = (related.data || []).filter(item => slugPattern.test(item.slug || ''));
         const path = perfumePath(slug);
         const name = fullName(row);
         const imagePath = row.image_url || '';
@@ -180,7 +173,7 @@ export default async function handler(req, res) {
             : `Explore fragrance notes and edition details for ${name}.`;
         res.setHeader('Cache-Control', cache);
         return res.status(200).send(renderPage(html, title, metadata(title, description, path, image),
-            originalContent(row, alternatives, image, validRelated), breadcrumbs([['Home', '/'], ['Perfumes', '/perfumes'], [name, path]])));
+            originalContent(row, alternatives, image), breadcrumbs([['Home', '/'], ['Perfumes', '/perfumes'], [name, path]])));
     } catch (error) {
         console.error('Catalogue render failed:', error.message);
         res.setHeader('Retry-After', '60');
