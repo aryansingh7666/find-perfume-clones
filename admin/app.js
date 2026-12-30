@@ -1,4 +1,7 @@
 import { supabase } from '../src/supabaseClient.js';
+import { escapeHtml, imageMarkup } from '../src/gold-catalogue.js';
+
+const tableThumbnail = perfume => imageMarkup(perfume, '', { className: 'w-10 h-10 object-contain rounded bg-white' });
 
 // --- Auth & UI State ---
 const authContainer = document.getElementById('auth-container');
@@ -245,7 +248,7 @@ async function fetchLuxuryPerfumes() {
 function renderLuxuryPerfumes(data) {
     document.getElementById('table-luxury').innerHTML = data.map(p => `
         <tr class="border-b">
-            <td class="p-4"><img src="${p.image_url}" class="w-10 h-10 object-cover rounded"></td>
+            <td class="p-4">${tableThumbnail(p)}</td>
             <td class="p-4">${p.name}</td>
             <td class="p-4">${p.brand}</td>
             <td class="p-4">₹${p.price}</td>
@@ -302,7 +305,7 @@ async function fetchClonePerfumes() {
 function renderClonePerfumes(data) {
     document.getElementById('table-clones').innerHTML = data.map(p => `
         <tr class="border-b">
-            <td class="p-4"><img src="${p.image_url}" class="w-10 h-10 object-cover rounded"></td>
+            <td class="p-4">${tableThumbnail(p)}</td>
             <td class="p-4">${p.name}</td>
             <td class="p-4">${p.brand}</td>
             <td class="p-4">₹${p.price}</td>
@@ -322,8 +325,8 @@ document.getElementById('search-clone').addEventListener('input', (e) => {
 async function fetchMatches() {
     const { data, error } = await supabase.from('matches').select(`
         id, match_label, match_notes, luxury_perfume_id, clone_perfume_id,
-        luxury_perfumes (name),
-        clone_perfumes (name)
+        luxury_perfumes (name, image_url),
+        clone_perfumes (name, image_url)
     `);
     if (error) return console.error(error);
     matches = data;
@@ -333,8 +336,8 @@ async function fetchMatches() {
 function renderMatches(data) {
     document.getElementById('table-matches').innerHTML = data.map(m => `
         <tr class="border-b">
-            <td class="p-4">${m.luxury_perfumes?.name || 'N/A'}</td>
-            <td class="p-4">${m.clone_perfumes?.name || 'N/A'}</td>
+            <td class="p-4"><div class="flex items-center gap-3">${m.luxury_perfumes ? tableThumbnail(m.luxury_perfumes) : ''}<span>${escapeHtml(m.luxury_perfumes?.name || 'N/A')}</span></div></td>
+            <td class="p-4"><div class="flex items-center gap-3">${m.clone_perfumes ? tableThumbnail(m.clone_perfumes) : ''}<span>${escapeHtml(m.clone_perfumes?.name || 'N/A')}</span></div></td>
             <td class="p-4">${m.match_label}</td>
             <td class="p-4">
                 <button onclick="editRow('match', ${m.id})" class="text-blue-500 text-sm hover:underline mr-2">Edit</button>

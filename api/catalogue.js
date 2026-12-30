@@ -64,7 +64,7 @@ function originalContent(row, alternatives, image) {
         <h1>${escapeHtml(row.name)}</h1>
         ${row.description ? `<p class="fragrance-description">${escapeHtml(row.description)}</p>` : ''}
         ${notes.length ? `<section class="fragrance-notes"><h2>Fragrance notes</h2><dl>${notes.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></section>` : ''}
-        ${row.price == null ? '' : `<p>Original catalogue price: ${formatPrice(row.price)}</p>`}</div></section>
+        ${row.price == null ? '' : `<p>Original catalogue price: ${formatPrice(row.price)}${row.available_sizes?.length ? ' · ' + escapeHtml(row.available_sizes.join(' · ')) : ''}</p>`}</div></section>
         <section id="alternatives" class="seo-collection"><h2>${escapeHtml(fullName(row))} alternatives</h2>
         ${alternatives.length ? `<p>Compare notes, listed prices and bottle sizes. Confirm the retailer’s current price and delivery before buying.</p>
         ${alternatives.map(clone => `<article><h3>${escapeHtml(fullName(clone))}</h3>
@@ -73,7 +73,7 @@ function originalContent(row, alternatives, image) {
             <p>${[clone.price == null ? '' : formatPrice(clone.price), ...(clone.available_sizes || [])].filter(Boolean).map(escapeHtml).join(' · ')}</p>
             ${link('/clone-brands/' + seoSlug(clone.brand), 'More from ' + clone.brand)}</article>`).join('')}`
         : '<p>No alternatives have been verified yet.</p>'}
-        ${guides[row.slug] ? `<p>${link(guides[row.slug], 'Read the comparison guide')}</p>` : ''}
+        ${guides[row.slug] ? `<p>${link(guides[row.slug], 'See checked bottle sizes, prices and retailer sources')}</p>` : ''}
         ${row.category ? `<h2>Related perfume comparisons</h2><p>${link('/best-perfume-clones-for-' + seoSlug(row.category), 'Explore ' + row.category.toLowerCase() + ' perfumes')}</p>` : ''}</section>`;
 }
 

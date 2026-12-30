@@ -207,7 +207,7 @@
                         ${clone.available_sizes?.length ? `<p>${escapeHtml(clone.available_sizes.join(' · '))}</p>` : ''}
                         ${clone.price == null ? '' : `<dl class="gold-prices">
                             <div><dt>Alternative</dt><dd>${formatPrice(clone.price)}</dd></div>
-                            <div><dt>Save</dt><dd>${savings}</dd></div>
+                            ${guide ? '' : `<div><dt>Save</dt><dd>${savings}</dd></div>`}
                         </dl>`}
                         ${links.map(link => `<a class="gold-action" href="${escapeHtml(link.url)}" target="_blank" rel="noopener sponsored">View price at ${escapeHtml(link.retailer)}</a>`).join('')}
                     </div>
@@ -266,7 +266,7 @@
             ${luxury.price == null ? '' : `<span class="font-display text-[24px] md:text-[32px] text-on-background">${formatPrice(luxury.price)}</span>`}
             <a href="/best-perfume-clones-for-${luxury.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" class="px-3 md:px-4 py-1.5 md:py-2 bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-full font-small text-[11px] md:text-[13px]">${luxury.category}</a>
             <div class="flex gap-1">
-                ${luxury.available_sizes && luxury.available_sizes.length > 0 ? luxury.available_sizes.map(s => `<span class="px-2 py-1 border border-outline-variant text-[11px] rounded text-on-surface-variant">${s}</span>`).join('') : ''}
+                ${luxury.available_sizes && luxury.available_sizes.length > 0 ? luxury.available_sizes.map(s => `<span class="px-2 py-1 border border-outline-variant text-[11px] rounded text-on-surface-variant">${escapeHtml(s)}</span>`).join('') : ''}
             </div>
         </div>
         ${alternatives.length ? `<a class="gold-action self-start mt-4" href="#alternatives">Compare ${alternatives.length} ${alternatives.length === 1 ? 'alternative' : 'alternatives'} ↓</a>` : ''}
@@ -283,7 +283,7 @@
 
     </div>
     
-    ${guide ? `<p class="mb-4"><a class="text-primary underline" href="${guide}">Read the fragrance comparison guide →</a></p>` : ''}
+    ${guide ? `<p class="mb-4"><a class="text-primary underline" href="${guide}">See checked bottle sizes, prices and retailer sources →</a></p>` : ''}
     ${alternatives.some(({ clone_perfumes: clone }) => clone.affiliate_links?.length) ? '<p class="mb-4 text-sm">We may earn a commission from qualifying purchases through retailer links.</p>' : ''}
     <!-- List of Clones -->
     <div class="gold-grid">

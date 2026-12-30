@@ -14,3 +14,21 @@ article section { padding: 14px 20px; margin: 14px 0; border: 1px solid #e8e1d7;
 article section h2 { margin: 0; }
 .button { background: #251e18; color: white; padding: 10px 15px; border-radius: 8px; display: inline-block; }
 nav { margin-top: 36px; }
+
+.comparison-table-wrap { overflow-x: auto; }
+.comparison-table-wrap:focus-visible { outline: 2px solid #6e4d14; outline-offset: 3px; }
+.comparison-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.comparison-table caption { text-align: left; padding: 4px 0; font-weight: 600; }
+.comparison-table th, .comparison-table td { text-align: left; vertical-align: middle; padding: 10px 8px; border-bottom: 1px solid #e8e1d7; }
+.comparison-table thead th { background: #f4ede0; }
+.comparison-table td:last-child { min-width: 7rem; }
+.table-fragrance { display: flex; align-items: center; gap: 10px; }
+.table-fragrance img { object-fit: contain; flex: 0 0 64px; border-radius: 8px; background: #fff; }
+.table-fragrance small { display: block; font-weight: 400; color: #62574a; line-height: 1.4; }
+@media (max-width: 480px) {
+    .comparison-table { min-width: 310px; }
+    .comparison-table th, .comparison-table td { padding: 8px 5px; }
+    .comparison-table td:last-child { min-width: 5.5rem; }
+    .table-fragrance { display: block; }
+    .table-fragrance img { display: block; width: 48px; height: 48px; margin-bottom: 5px; }
+}
