@@ -93,6 +93,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const slug = urlParams.get('slug');
             const container = document.getElementById('perfume-container');
+            const hasRenderedComparison = Boolean(container.querySelector('h1'));
 
             if (!slug) {
                 container.innerHTML = '<p class="text-red-500 p-4">No perfume specified.</p>';
@@ -108,7 +109,9 @@
 
             if (luxErr || !luxury) {
                 console.error('Error fetching perfume:', luxErr);
-                container.innerHTML = '<p class="text-red-500 p-4">Perfume not found.</p>';
+                if (!hasRenderedComparison) {
+                    container.innerHTML = '<p class="text-red-500 p-4">Perfume details couldn’t load.</p>';
+                }
                 return;
             }
 
@@ -162,6 +165,8 @@
                 .limit(4);
                 
             const [{ data: matches, error: matchErr }, relatedResult] = await Promise.all([matchesQuery, relatedQuery]);
+            // Keep the complete server-rendered comparison if hydration cannot fetch its alternatives.
+            if (matchErr && hasRenderedComparison) return;
             let related = relatedResult.data;
 
             // Fallback if not enough in same category
