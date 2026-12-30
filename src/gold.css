@@ -142,3 +142,6 @@
 #category-filters .filter-btn.active:not([aria-pressed]) {
     color: #211a13;
 }
+
+/* Keep the long directory list stable while the site fonts load. */
+.fragrance-directory { font-family: system-ui, sans-serif; }

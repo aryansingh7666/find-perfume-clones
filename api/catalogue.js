@@ -147,7 +147,7 @@ export default async function handler(req, res) {
             res.setHeader('Cache-Control', cache);
             return res.status(200).send(renderPage(html, 'Perfume comparison directory | Find Perfume Clones',
                 `<link rel="canonical" href="${site}/perfumes"><meta name="description" content="Browse every original fragrance and its alternatives in the Find Perfume Clones catalogue.">`,
-                content).replace(/<script type="module"[^>]*src="[^"]*\/perfume-[^"]+"[^>]*><\/script>/, ''));
+                `<div class="fragrance-directory">${content}</div>`).replace(/<script type="module"[^>]*src="[^"]*\/perfume-[^"]+"[^>]*><\/script>/, ''));
         }
 
         const selection = '*,matches(match_notes,match_label,clone_perfumes(name,brand,price,available_sizes))';
