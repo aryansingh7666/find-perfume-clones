@@ -145,3 +145,50 @@
 
 /* Keep the long directory list stable while the site fonts load. */
 .fragrance-directory { font-family: system-ui, sans-serif; }
+
+.home-shop-hero { min-height: 290px; padding: 46px 0; }
+.home-shop-hero > div:first-child { overflow: hidden; }
+#trending-container .gold-action, #product-grid .gold-action { margin-top: auto; }
+.gold-card .shop-card-price { color: #33271d; }
+.browse-heading { display: grid; gap: 12px; margin-bottom: 16px; }
+.browse-search { display: flex; gap: 8px; }
+.browse-search input, .browse-filter-fields select { border: 1px solid #d9ccba; border-radius: 8px; padding: 10px; background: #fffdf9; }
+.browse-search input { flex: 1; min-width: 0; }
+.browse-filters { border: 1px solid #e8e1d7; border-radius: 10px; background: #fffdf9; padding: 9px 12px; }
+.browse-filters summary { cursor: pointer; font-weight: 700; }
+.browse-filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 10px; }
+.browse-filter-fields label { display: grid; gap: 4px; min-width: 0; font-size: 13px; }
+.browse-filter-fields select { width: 100%; }
+.browse-results { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+.browse-results button { color: #755420; text-decoration: underline; white-space: nowrap; }
+.comparison-card-summary { display: grid; grid-template-columns: 82px minmax(0, 1fr); }
+.comparison-card-summary .gold-photo { aspect-ratio: auto; min-height: 100px; }
+.comparison-card-summary img { max-height: 120px; padding: 6px; }
+.comparison-card-summary .gold-card-body { padding: 10px 12px; gap: 4px; }
+.comparison-card-summary h3 { font-size: clamp(18px, 2vw, 24px); }
+.comparison-card-offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; border-top: 1px solid #e8e1d7; padding: 10px 12px; }
+.comparison-card-offer small { display: block; color: #62574a; font-size: 12px; }
+.retailer-action { background: #654819; }
+.retailer-action:hover { background: #4d3510; }
+.comparison-date { color: #62574a; font-size: 14px; }
+.fragrance-notes summary { cursor: pointer; font-weight: 700; }
+.fragrance-notes[open] summary { margin-bottom: 8px; }
+@media (min-width: 720px) {
+    .home-shop-hero { min-height: 405px; }
+    .browse-filter-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .fragrance-hero-priority { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; margin: 8px 0 22px; }
+    .fragrance-hero-priority .fragrance-hero-photo img { height: 108px; }
+    .fragrance-hero-priority h1 { font-size: clamp(27px, 8vw, 40px); margin-bottom: 8px; }
+    .fragrance-hero-priority .fragrance-description { display: none; }
+    .fragrance-hero-priority .fragrance-notes { padding: 8px; margin-bottom: 8px; }
+}
+
+.comparison-mobile-description { display: none; }
+@media (max-width: 600px) {
+    .comparison-mobile-description { display: block; margin-bottom: 8px; }
+}
+
+.comparison-original-link { margin-top: 7px; }
+.comparison-original-link .gold-action { background: transparent; color: #654819; text-decoration: underline; padding: 3px 0; }

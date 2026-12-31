@@ -45,6 +45,7 @@
         }
     </style>
 <link rel="canonical" href="https://findperfumeclones.com/browse.html">
+<link rel="stylesheet" href="./src/gold.css">
 </head>
 <body class="bg-background text-on-background font-body selection:bg-primary-fixed">
 <!-- TopNavBar -->
@@ -63,81 +64,42 @@
 <span class="material-symbols-outlined text-[14px] md:text-[16px]">chevron_right</span>
 <span class="text-primary font-medium">Browse</span>
 </nav>
-<!-- Page Header -->
-<div class="mb-8 md:mb-xl">
-<h1 class="font-h1 text-[32px] md:text-h1 text-on-surface mb-xs">Browse Fragrance Clones</h1>
-<p class="font-body text-[14px] md:text-body text-on-surface-variant">Loading the fragrance catalogue…</p>
-</div>
-<!-- Sticky Filter Bar Container -->
-<!-- Sticky Filter Bar Container -->
-<!-- Sticky Filter Bar Container -->
-<!-- Sticky Filter Bar Container -->
-<!-- Sticky Filter Bar Container -->
-<div class="sticky top-[64px] md:top-[72px] bg-surface/90 backdrop-blur-lg z-40 py-4 md:py-lg mb-8 md:mb-lg border-b border-outline-variant shadow-sm">
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-xl items-end max-w-container_max mx-auto px-4 md:px-lg">
-<!-- Dropdown: Category -->
-<div class="flex flex-col gap-sm">
-<label for="filter-category" class="font-small font-bold uppercase tracking-widest text-primary text-[11px]">Category</label>
-<div class="relative">
-<select id="filter-category" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
-<option value="all">All Categories</option>
-<option value="For Him">For Him</option>
-<option value="For Her">For Her</option>
-<option value="Unisex">Unisex</option>
-</select>
-</div>
-</div>
-<!-- Dropdown: Brand -->
-<div class="flex flex-col gap-sm">
-<label for="filter-brand" class="font-small font-bold uppercase tracking-widest text-primary text-[11px]">Brand</label>
-<div class="relative">
-<select id="filter-brand" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
-<option value="all">All Brands</option>
-<option value="Armaf">Armaf</option>
-<option value="Lattafa">Lattafa</option>
-<option value="Afnan">Afnan</option>
-<option value="Al Haramain">Al Haramain</option>
-</select>
-</div>
-</div>
-<!-- Budget Range -->
-<div class="flex flex-col gap-sm">
-<div class="flex justify-between items-center px-1">
-<label for="filter-budget" class="font-small font-bold uppercase tracking-widest text-primary text-[11px]">Budget</label>
-<span id="budget-label" class="font-small text-primary font-bold text-[13px] bg-primary/10 px-2 py-0.5 rounded-full">Under ₹15000</span>
-</div>
-<div class="px-2 py-3">
-<input id="filter-budget" class="w-full h-1.5 bg-outline-variant/50 rounded-lg appearance-none custom-range cursor-pointer" max="15000" min="500" step="500" type="range" value="15000"/>
-</div>
-</div>
-<!-- Dropdown: Sort -->
-<div class="flex flex-col gap-sm">
-<label for="sort-select" class="font-small font-bold uppercase tracking-widest text-primary text-[11px]">Sort By</label>
-<div class="relative">
-<select id="sort-select" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded-xl px-lg py-3 focus:ring-2 focus:ring-primary focus:border-primary appearance-none text-body font-button cursor-pointer hover:bg-surface-dim transition-colors">
-<option value="popularity">Popularity</option>
-<option value="price-low">Price: Low-High</option>
-<option value="price-high">Price: High-Low</option>
-</select>
-</div>
-</div>
-</div>
-</div>
-<!-- Active Filter Chips -->
-<div id="active-filters" class="flex flex-wrap gap-2 mt-4 md:mt-lg max-w-container_max mx-auto px-4 md:px-lg min-h-[32px]">
-</div>
-<!-- Product Grid -->
-<h2 class="sr-only">Fragrance results</h2>
-<div id="product-grid" aria-busy="true" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-xl">
-    <!-- Rendered by JS -->
-</div>
+<section class="browse-heading">
+    <h1 class="font-h1 text-[32px] md:text-h1 text-on-surface">Browse perfume alternatives</h1>
+    <form id="browse-search" class="browse-search" action="/browse.html">
+        <input id="browse-search-input" name="search" type="search" placeholder="Search a perfume, clone or brand" aria-label="Search a perfume, clone or brand">
+        <button class="gold-action" type="submit">Search</button>
+    </form>
+    <details id="browse-filters" class="browse-filters">
+        <summary>Filters</summary>
+        <div class="browse-filter-fields">
+            <label>Category <select id="filter-category"><option value="">All categories</option></select></label>
+            <label>Clone brand <select id="filter-brand"><option value="">All clone brands</option></select></label>
+            <label>Alternative budget <select id="filter-budget">
+                <option value="">Any price</option>
+                <option value="500">Up to ₹500</option><option value="1000">Up to ₹1,000</option>
+                <option value="2000">Up to ₹2,000</option><option value="3000">Up to ₹3,000</option>
+                <option value="5000">Up to ₹5,000</option><option value="10000">Up to ₹10,000</option>
+                <option value="15000">Up to ₹15,000</option>
+            </select></label>
+            <label>Sort comparisons <select id="sort-select">
+                <option value="name">Fragrance name A–Z</option>
+                <option value="price-low">Alternative price: low to high</option>
+                <option value="price-high">Alternative price: high to low</option>
+            </select></label>
+        </div>
+    </details>
+    <div class="browse-results"><p id="browse-status" role="status">Loading fragrances…</p><button type="button" id="clear-filters" hidden>Clear filters</button></div>
+</section>
+<div id="product-grid" aria-busy="true" class="gold-grid"></div>
+<noscript><p><a href="/perfumes">Browse the perfume comparison directory</a></p></noscript>
 </main>
 <!-- Footer -->
 <footer class="w-full py-huge bg-inverse-surface dark:bg-surface-dim">
 <div class="grid grid-cols-1 md:grid-cols-4 gap-xl px-lg max-w-container_max mx-auto">
 <div class="col-span-1 md:col-span-1">
 <span class="font-display text-h2 text-inverse-on-surface mb-md block">Find Perfume Clones</span>
-<p class="font-body text-small text-surface-variant leading-relaxed">Your curated guide to luxury fragrance alternatives. Compare fragrance notes, alternatives and listed prices.</p>
+<p class="font-body text-small text-surface-variant leading-relaxed">Compare fragrance notes, bottle sizes and listed prices.</p>
 </div>
 <div class="flex flex-col gap-md">
 <h2 class="font-button text-primary-fixed font-bold uppercase tracking-widest text-[12px]">Quick links</h2>
@@ -161,260 +123,6 @@
 </div>
 </footer>
 
-    <script type="module">
-        import { aventusDuplicate } from './src/catalogue-seo.js';
-        import { supabase } from './src/supabaseClient.js';
-        import { escapeHtml, formatPrice, imageMarkup } from './src/gold-catalogue.js';
-
-        const productGrid = document.getElementById('product-grid');
-        const activeFiltersContainer = document.getElementById('active-filters');
-        
-        const filterCategory = document.getElementById('filter-category');
-        const filterBrand = document.getElementById('filter-brand');
-        const filterBudget = document.getElementById('filter-budget');
-        const sortSelect = document.getElementById('sort-select');
-
-        const urlParams = new URLSearchParams(window.location.search);
-        let searchQuery = urlParams.get('search') ? urlParams.get('search').toLowerCase() : '';
-        let urlCategory = urlParams.get('category') ? urlParams.get('category').toLowerCase().replace(/-/g, ' ') : '';
-        let urlBrand = urlParams.get('brand') ? urlParams.get('brand').toLowerCase().replace(/-/g, ' ') : '';
-
-        // Store active data
-        let luxuryPerfumes = [];
-
-        async function fetchAndRender() {
-            productGrid.setAttribute('aria-busy', 'true');
-            productGrid.innerHTML = '<p class="text-on-surface p-4">Loading...</p>';
-
-            // Build Query
-            let query = supabase.from('luxury_perfumes').select(`
-                *,
-                matches (
-                    match_label,
-                    clone_perfumes (*)
-                )
-            `);
-
-            // Apply category filter directly to query
-            const cat = filterCategory.value;
-            if (urlCategory) {
-                query = query.ilike('category', `%${urlCategory}%`);
-            } else if (cat !== 'all') {
-                if (cat === 'For Him') {
-                    query = query.or('category.ilike.%men%,category.ilike.%him%');
-                } else if (cat === 'For Her') {
-                    query = query.or('category.ilike.%women%,category.ilike.%her%');
-                } else if (cat === 'Unisex') {
-                    query = query.ilike('category', '%unisex%');
-                } else {
-                    query = query.eq('category', cat);
-                }
-            }
-
-            // Execute Query
-            const { data, error } = await query.neq('slug', aventusDuplicate);
-            productGrid.setAttribute('aria-busy', 'false');
-
-            if (error) {
-                console.error('Error fetching perfumes:', error);
-                productGrid.innerHTML = '<p class="text-red-500 p-4">Error loading data.</p>';
-                return;
-            }
-
-            // Post-fetch filtering for search and budget 
-            // (Budget requires looking at clone_perfumes price if the budget is on clones, 
-            // but the UI doesn't specify. Assuming budget is on clone price as that's what people buy).
-            const bud = filterBudget.value;
-            const brandVal = filterBrand.value;
-            
-            let filtered = data.filter(lp => {
-                // Get best clone
-                const match = (lp.matches && lp.matches.length > 0) ? lp.matches[0] : null;
-                const clonePrice = match?.clone_perfumes?.price;
-                
-                // Search filter
-                if (searchQuery) {
-                    const cloneName = match && match.clone_perfumes ? match.clone_perfumes.name.toLowerCase() : '';
-                    const cloneBrand = match && match.clone_perfumes ? match.clone_perfumes.brand.toLowerCase() : '';
-                    if (!lp.name.toLowerCase().includes(searchQuery) && 
-                        !lp.brand.toLowerCase().includes(searchQuery) &&
-                        !cloneName.includes(searchQuery) &&
-                        !cloneBrand.includes(searchQuery)) {
-                        return false;
-                    }
-                }
-                // Brand filter (on clone brand)
-                if (brandVal !== 'all') {
-                    const cloneBrand = match && match.clone_perfumes ? match.clone_perfumes.brand : '';
-                    if (cloneBrand !== brandVal) return false;
-                }
-
-                // Budget filter
-                if (clonePrice == null ? bud !== filterBudget.max : Number(clonePrice) > Number(bud)) return false;
-
-                return true;
-            });
-
-            // Sorting
-            const sort = sortSelect.value;
-            filtered.sort((a, b) => {
-                if (sort !== 'price-low' && sort !== 'price-high') return 0;
-                const priceA = a.matches?.[0]?.clone_perfumes?.price;
-                const priceB = b.matches?.[0]?.clone_perfumes?.price;
-                if (priceA == null || priceB == null) return Number(priceA == null) - Number(priceB == null);
-                
-                if(sort === 'price-low') {
-                    return priceA - priceB;
-                } else if (sort === 'price-high') {
-                    return priceB - priceA;
-                }
-                return 0; // Default or Popularity
-            });
-
-            renderCards(filtered);
-            renderActiveChips(cat, bud, brandVal);
-        }
-
-        const renderCards = (perfumes) => {
-            productGrid.innerHTML = '';
-            
-            if (perfumes.length === 0) {
-                productGrid.innerHTML = '<p class="text-on-surface p-4">No matches found.</p>';
-                document.querySelector('p.text-on-surface-variant').textContent = `Showing 0 matches`;
-                return;
-            }
-
-            perfumes.forEach(lp => {
-                const match = (lp.matches && lp.matches.length > 0) ? lp.matches[0] : null;
-                const cloneName = match?.clone_perfumes?.name;
-                const cloneBrand = match && match.clone_perfumes ? match.clone_perfumes.brand : '';
-                const clonePrice = match?.clone_perfumes?.price;
-                
-                const savings = lp.price != null && clonePrice != null ? Number(lp.price) - Number(clonePrice) : 0;
-
-                const card = document.createElement('div');
-                card.className = "perfume-card reveal active bg-[#fcf9f8] rounded-xl md:rounded-[24px] overflow-hidden soft-shadow p-2.5 md:p-4 group hover:-translate-y-1 transition-transform duration-300 border border-gray-100 flex flex-col";
-                card.innerHTML = `
-                    <div class="relative rounded-lg md:rounded-[16px] overflow-hidden aspect-square w-full bg-gray-100">
-                        ${imageMarkup(lp, undefined, { className: "w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" })}
-                    </div>
-                    
-                    <div class="text-left mt-2 md:mt-4 mb-2 md:mb-3">
-                        <h3 class="font-display text-[15px] md:text-[20px] leading-tight mb-0.5 md:mb-1 text-on-surface truncate">${escapeHtml(lp.name)}</h3>
-                        <p class="text-[8px] md:text-[9px] text-primary font-bold uppercase tracking-widest truncate">${escapeHtml(lp.brand)}</p>
-                    </div>
-                    
-                    <div class="text-left mb-2 md:mb-4">
-                        <h4 class="font-body font-bold text-[12px] md:text-[16px] text-on-surface leading-tight truncate">
-                            ${cloneName ? `${escapeHtml(cloneName)} <span class="text-[#62574a] font-normal text-[10px] md:text-[13px] ml-0.5 md:ml-1">&mdash; ${escapeHtml(cloneBrand)}</span>` : 'Explore this fragrance'}
-                        </h4>
-                    </div>
-                    
-                    <div class="flex flex-col gap-0.5 md:gap-1 mt-auto mb-2 md:mb-3">
-                        ${lp.price != null ? `<div class="flex justify-between items-center text-gray-500 text-[8px] md:text-[10px] font-bold tracking-wider">
-                            <span>ORIGINAL</span>
-                            <span>${formatPrice(lp.price)}</span>
-                        </div>` : ''}
-                        ${clonePrice != null ? `<div class="flex justify-between items-center font-bold">
-                            <span class="text-primary text-[8px] md:text-[10px] tracking-wider">ALTERNATIVE</span>
-                            <span class="text-[13px] md:text-base text-gray-900">${formatPrice(clonePrice)}</span>
-                        </div>` : ''}
-                        ${savings > 0 ? `<div class="flex justify-between items-center text-[#78571d] text-[8px] md:text-[10px] font-bold tracking-wider pt-1 mt-0.5 border-t border-gray-200">
-                            <span>SAVE</span>
-                            <span>${formatPrice(savings)}</span>
-                        </div>` : ''}
-                    </div>
-                    
-                    <a href="/perfume.html?slug=${encodeURIComponent(lp.slug)}" class="block text-center w-full bg-[#251e18] text-white rounded-lg md:rounded-xl py-2 md:py-3.5 text-[9px] md:text-[11px] font-bold uppercase tracking-widest hover:bg-black transition-colors">
-                        ${cloneName ? 'View Alternatives' : 'View Fragrance'} &rarr;
-                    </a>
-                `;
-                productGrid.appendChild(card);
-            });
-            
-            const resultsLabel = document.querySelector('p.text-on-surface-variant');
-            if (resultsLabel) {
-                 resultsLabel.textContent = `Showing ${perfumes.length} matches in our curated collection`;
-            }
-            
-            // INJECT JSON-LD ITEMLIST SCHEMA
-            const schemaData = {
-                "@context": "https://schema.org",
-                "@type": "ItemList",
-                "itemListElement": perfumes.slice(0, 20).map((lp, index) => ({
-                    "@type": "ListItem",
-                    "position": index + 1,
-                    "name": lp.name,
-                    "url": window.location.origin + "/perfume.html?slug=" + encodeURIComponent(lp.slug)
-                }))
-            };
-            const existingScript = document.getElementById('jsonld-browse');
-            if (existingScript) existingScript.remove();
-            const script = document.createElement('script');
-            script.id = 'jsonld-browse';
-            script.type = 'application/ld+json';
-            script.text = JSON.stringify(schemaData);
-            document.head.appendChild(script);
-        };
-
-        const renderActiveChips = (cat, bud, brandVal) => {
-            activeFiltersContainer.innerHTML = '';
-            let hasFilters = false;
-
-            const addChip = (text, type) => {
-                hasFilters = true;
-                const span = document.createElement('span');
-                span.className = "flex items-center gap-xs px-md py-1.5 border border-primary text-primary rounded-full font-button text-[12px] bg-primary/5";
-                span.innerHTML = `${escapeHtml(text)} <span class="material-symbols-outlined text-[14px] cursor-pointer" onclick="window.removeFilter('${type}')">close</span>`;
-                activeFiltersContainer.appendChild(span);
-            };
-
-            if(searchQuery) addChip(`Search: "${searchQuery}"`, 'search');
-            if(cat !== 'all') addChip(cat, 'category');
-            if(brandVal !== 'all') addChip(brandVal, 'brand');
-            if(bud < 15000) addChip(`Under ₹${bud}`, 'budget');
-
-            if(hasFilters) {
-                const clearBtn = document.createElement('button');
-                clearBtn.className = "font-button text-[12px] text-on-surface-variant hover:text-primary transition-colors underline ml-md";
-                clearBtn.textContent = "Clear All";
-                clearBtn.onclick = () => {
-                    filterCategory.value = 'all';
-                    filterBrand.value = 'all';
-                    filterBudget.value = 15000;
-                    sortSelect.value = 'popularity';
-                    searchQuery = '';
-                    fetchAndRender();
-                };
-                activeFiltersContainer.appendChild(clearBtn);
-            }
-        };
-
-        window.removeFilter = (type) => {
-            if(type === 'search') {
-                searchQuery = '';
-            }
-            if(type === 'category') filterCategory.value = 'all';
-            if(type === 'brand') filterBrand.value = 'all';
-            if(type === 'budget') {
-                filterBudget.value = 15000;
-                document.getElementById('budget-label').textContent = `Under ₹15000`;
-            }
-            fetchAndRender();
-        };
-
-        if (filterCategory) filterCategory.addEventListener('change', fetchAndRender);
-        if (filterBrand) filterBrand.addEventListener('change', fetchAndRender);
-        if (filterBudget) {
-            filterBudget.addEventListener('input', (e) => {
-                document.getElementById('budget-label').textContent = `Under ₹${e.target.value}`;
-            });
-            filterBudget.addEventListener('change', fetchAndRender);
-        }
-        if (sortSelect) sortSelect.addEventListener('change', fetchAndRender);
-
-        // Initial fetch
-        document.addEventListener('DOMContentLoaded', fetchAndRender);
-    </script>
-
-</body></html>
+    <script type="module" src="./src/browse.js"></script>
+</body>
+</html>

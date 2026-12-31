@@ -86,8 +86,10 @@
 
     <script type="module">
         import { supabase } from './src/supabaseClient.js';
-        import { aventusPrimary, aventusDuplicate, seoSlug } from './src/catalogue-seo.js';
+        import { aventusPrimary, aventusDuplicate, guides, seoSlug } from './src/catalogue-seo.js';
         import { escapeHtml, formatPrice, imageMarkup } from './src/gold-catalogue.js';
+        import { isPublishedAlternative } from './src/shopping.js';
+        import { checkedDate, comparisonSummaries, retailerOffers, retailerLinks, retailerButton } from './src/retailer-offers.js';
 
         async function loadPerfume() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -99,6 +101,22 @@
                 container.innerHTML = '<p class="text-red-500 p-4">No perfume specified.</p>';
                 return;
             }
+
+            container.addEventListener('click', event => {
+                const link = event.target.closest('a');
+                if (!link || typeof window.gtag !== 'function') return;
+                if (link.getAttribute('href') === '#alternatives') {
+                    window.gtag('event', 'compare_alternatives', { fragrance_slug: slug });
+                }
+                if (link.dataset.retailer) {
+                    const affiliate = link.relList.contains('sponsored');
+                    window.gtag('event', affiliate ? 'affiliate_click' : 'retailer_click', {
+                        fragrance_slug: slug,
+                        product_key: link.dataset.item,
+                        retailer_domain: new URL(link.href).hostname,
+                    });
+                }
+            });
 
             // 1. Fetch Luxury Perfume
             const { data: luxury, error: luxErr } = await supabase
@@ -116,21 +134,7 @@
             }
 
             if (!document.querySelector('link[rel="canonical"]')) document.title = `${luxury.brand} ${luxury.name} Alternatives in India | Find Perfume Clones`;
-            const guide = {
-                creed: '/guides/aventus-alternatives-india.html',
-                'sauvage-eau-de-parfum-aoj4': '/guides/sauvage-edp-alternatives-india.html',
-                'maison-francis-kurkdjian-mfk': '/guides/baccarat-rouge-540-alternatives-india.html',
-            }[slug];
-            container.addEventListener('click', event => {
-                const link = event.target.closest('a');
-                if (!link || typeof window.gtag !== 'function') return;
-                if (link.getAttribute('href') === '#alternatives') {
-                    window.gtag('event', 'compare_alternatives', { fragrance_slug: slug });
-                }
-                if (link.relList.contains('sponsored')) {
-                    window.gtag('event', 'affiliate_click', { fragrance_slug: slug, retailer_domain: new URL(link.href).hostname });
-                }
-            });
+            const guide = guides[slug];
 
             // 2. Fetch Clones
             const matchesQuery = supabase
@@ -181,35 +185,29 @@
                 if (more) related = [...(related || []), ...more];
             }
 
-            const alternatives = (matches || []).filter(match => match.clone_perfumes);
+            const alternatives = (matches || []).filter(match => isPublishedAlternative(match.clone_perfumes));
             const mainAlternatives = alternatives.filter(match => match.luxury_perfumes.slug === slug);
             const moreAlternatives = alternatives.filter(match => match.luxury_perfumes.slug !== slug);
-            const aventusNotes = {
-                'club de nuit intense man': ['Lowest listed price', 'A sharper citrus opening and smoky dry-down.'],
-                'supremacy silver': ['Fruity and woody', 'Pineapple and black currant lead into a woody base.'],
-                "l'aventure": ['Citrus-forward', 'Lemon and bergamot give it a brighter opening than Aventus.'],
-            };
-            const isAventus = /^creed(?:-aventus)?$/.test(slug) && /aventus/i.test(luxury.name);
-            const lowestPrice = Math.min(...alternatives.map(({ clone_perfumes: clone }) => clone.price == null ? Infinity : Number(clone.price)));
             const cloneCard = ({ clone_perfumes: clone, match_label, match_notes }) => {
-                const editorial = isAventus ? aventusNotes[clone.name.toLowerCase().replace(/’/g, "'")] : null;
-                const editorialLabel = editorial?.[0] === 'Lowest listed price' && Number(clone.price) !== lowestPrice ? clone.brand : editorial?.[0];
-                const label = match_label === 'Similar scent' ? match_label : editorialLabel;
-                const savings = luxury.price != null && clone.price != null && Number(luxury.price) > Number(clone.price)
-                    ? formatPrice(Number(luxury.price) - Number(clone.price)) : '—';
-                const links = (clone.affiliate_links || []).filter(link => /^https?:\/\//i.test(link.url));
-                return `<article class="gold-card">
-                    <div class="gold-photo">${imageMarkup(clone)}</div>
-                    <div class="gold-card-body">
-                        <p class="gold-label"><a href="/clone-brands/${seoSlug(clone.brand)}">${escapeHtml(clone.brand)}</a>${label && label !== clone.brand ? ' · ' + escapeHtml(label) : ''}</p>
-                        <h3>${escapeHtml(clone.name)}</h3>
-                        ${editorial || match_notes ? `<p>${escapeHtml(editorial?.[1] || match_notes)}</p>` : ''}
-                        ${clone.available_sizes?.length ? `<p>${escapeHtml(clone.available_sizes.join(' · '))}</p>` : ''}
-                        ${clone.price == null ? '' : `<dl class="gold-prices">
-                            <div><dt>Alternative</dt><dd>${formatPrice(clone.price)}</dd></div>
-                            ${guide ? '' : `<div><dt>Save</dt><dd>${savings}</dd></div>`}
-                        </dl>`}
-                        ${links.map(link => `<a class="gold-action" href="${escapeHtml(link.url)}" target="_blank" rel="noopener sponsored">View price at ${escapeHtml(link.retailer)}</a>`).join('')}
+                const offer = retailerOffers[clone.id];
+                const links = retailerLinks(clone);
+                const variants = offer ? [offer.size, offer.concentration] : clone.available_sizes || [];
+                return `<article class="gold-card comparison-card">
+                    <div class="comparison-card-summary">
+                        <div class="gold-photo">${imageMarkup(clone)}</div>
+                        <div class="gold-card-body">
+                            <p class="gold-label">${escapeHtml(offer?.label || clone.brand)}${!offer && match_label === 'Similar scent' ? ' · Similar scent' : ''}</p>
+                            <h3>${escapeHtml(offer?.title || clone.name)}</h3>
+                            ${offer || match_notes ? `<p>${escapeHtml(offer?.note || match_notes)}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="comparison-card-offer">
+                        <div>
+                            ${(offer?.price ?? clone.price) != null ? `<strong>${formatPrice(offer?.price ?? clone.price)}</strong>` : ''}
+                            ${variants.length ? `<small>${variants.map(escapeHtml).join(' · ')}</small>` : ''}
+                            ${!offer && clone.price != null ? '<small>Catalogue reference price</small>' : ''}
+                        </div>
+                        ${links.map(link => retailerButton(link, clone.id)).join('')}
                     </div>
                 </article>`;
             };
@@ -221,7 +219,7 @@
             ].map(([label, notes]) => [label, (notes || '').split(',').map(note => note.trim()).filter(Boolean)])
                 .filter(([, notes]) => notes.length);
 
-            const description = luxury.description?.trim();
+            const description = comparisonSummaries[slug] || luxury.description?.trim();
             const opening = description?.match(/^.*?[.!?](?=\s|$)/)?.[0] || description;
             const descriptionRest = description?.slice(opening.length).trim();
 
@@ -243,7 +241,7 @@
 
             container.innerHTML = `
 <!-- Original Perfume Hero Section -->
-<section class="fragrance-hero" aria-labelledby="fragrance-title">
+<section class="fragrance-hero${guide ? ' fragrance-hero-priority' : ''}" aria-labelledby="fragrance-title">
     <div class="fragrance-hero-photo">
         ${imageMarkup(luxury, undefined, { priority: true })}
     </div>
@@ -254,22 +252,24 @@
             <p class="fragrance-opening">${escapeHtml(opening)}</p>
             ${descriptionRest ? `<p>${escapeHtml(descriptionRest)}</p>` : ''}
         </div>` : ''}
-        ${noteGroups.length ? `<section class="fragrance-notes" aria-labelledby="fragrance-notes-title">
-            <h2 id="fragrance-notes-title">Fragrance notes</h2>
+        ${noteGroups.length ? `<details class="fragrance-notes">
+            <summary>Fragrance notes</summary>
+            ${guide && description ? `<p class="comparison-mobile-description">${escapeHtml(description)}</p>` : ''}
             <dl>${noteGroups.map(([label, notes]) => `<div>
                 <dt>${label}</dt>
                 <dd>${notes.map(note => escapeHtml(note)).join(' · ')}</dd>
             </div>`).join('')}</dl>
-        </section>` : ''}
+        </details>` : ''}
 
         <div class="flex items-center gap-4 md:gap-6 flex-wrap">
             ${luxury.price == null ? '' : `<span class="font-display text-[24px] md:text-[32px] text-on-background">${formatPrice(luxury.price)}</span>`}
-            <a href="/best-perfume-clones-for-${luxury.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" class="px-3 md:px-4 py-1.5 md:py-2 bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-full font-small text-[11px] md:text-[13px]">${luxury.category}</a>
+            ${luxury.category ? `<a href="/best-perfume-clones-for-${seoSlug(luxury.category)}" class="px-3 md:px-4 py-1.5 md:py-2 bg-surface-container-high text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-full font-small text-[11px] md:text-[13px]">${escapeHtml(luxury.category)}</a>` : ''}
             <div class="flex gap-1">
                 ${luxury.available_sizes && luxury.available_sizes.length > 0 ? luxury.available_sizes.map(s => `<span class="px-2 py-1 border border-outline-variant text-[11px] rounded text-on-surface-variant">${escapeHtml(s)}</span>`).join('') : ''}
             </div>
         </div>
         ${alternatives.length ? `<a class="gold-action self-start mt-4" href="#alternatives">Compare ${alternatives.length} ${alternatives.length === 1 ? 'alternative' : 'alternatives'} ↓</a>` : ''}
+        ${retailerOffers[slug] ? `<p class="comparison-original-link">${retailerButton(retailerOffers[slug], slug)}</p>` : ''}
     </div>
 </section>
 
@@ -278,12 +278,12 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-outline-variant/50 pb-6">
         <div>
             <h2 class="font-display text-[36px] text-on-background mb-2">Fragrance Alternatives</h2>
-            ${alternatives.length ? `<p class="text-on-surface-variant font-body">Compare scent profiles and listed prices. Check bottle size, delivery fees and current availability with the retailer.</p>` : ''}
+            ${alternatives.length ? `<p class="text-on-surface-variant font-body">Compare the scent and bottle size, then check the retailer’s current price and delivery.</p>` : ''}
         </div>
 
     </div>
     
-    ${guide ? `<p class="mb-4"><a class="text-primary underline" href="${guide}">See checked bottle sizes, prices and retailer sources →</a></p>` : ''}
+    ${guide ? `<p class="mb-4 comparison-date">Retail listings checked ${checkedDate}. <a class="text-primary underline" href="${guide}">See price sources</a>.</p>` : ''}
     ${alternatives.some(({ clone_perfumes: clone }) => clone.affiliate_links?.length) ? '<p class="mb-4 text-sm">We may earn a commission from qualifying purchases through retailer links.</p>' : ''}
     <!-- List of Clones -->
     <div class="gold-grid">
@@ -323,7 +323,7 @@
             <div class="col-span-1">
                 <a class="font-display text-h2 text-accent-gold block mb-md" href="/">Find Perfume Clones</a>
                 <p class="text-white/60 font-body text-small">
-                    Curating the finest fragrance alternatives for the discerning enthusiast. Discover your next favorite scent without the premium markup.
+                    Compare fragrance notes, bottle sizes and prices from Indian retailer listings.
                 </p>
             </div>
             <div>
@@ -336,7 +336,7 @@
                 </ul>
             </div>
             <div>
-                <h2 class="font-h3 text-white mb-md">Company</h2>
+                <h2 class="font-h3 text-white mb-md">About the site</h2>
                 <ul class="space-y-sm">
                     <li><a class="text-white/60 hover:text-accent-gold transition-colors font-body text-small" href="/editorial-policy">Editorial policy</a></li>
 
@@ -358,7 +358,7 @@
                 Affiliate Disclosure: We may earn commissions from qualifying purchases made through our links.
             </p>
             <p class="text-white/70 font-body text-small">
-                © 2024 Find Perfume Clones. All rights reserved.
+                © Find Perfume Clones
             </p>
         </div>
     </footer>

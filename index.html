@@ -76,36 +76,35 @@
     
     <!-- Right: Button -->
     <div class="flex-shrink-0 flex justify-end items-center gap-2 md:gap-6">
-        <span class="hidden md:inline-block material-symbols-outlined text-[#4a4a4a] text-[28px] cursor-pointer hover:text-[#c69c65] transition-colors" style="font-variation-settings: 'FILL' 0, 'wght' 300;">bookmark</span>
-        <button class="bg-[#cc9f62] text-[#211a13] px-4 py-2 md:px-8 md:py-2.5 rounded-full font-body font-semibold tracking-wide hover:bg-[#b88c51] transition-all duration-300 shadow-sm text-[13px] md:text-[15px] whitespace-nowrap" onclick="window.location.href='browse.html'">
-            Find Your Clone
-        </button>
+        <a href="/browse.html" class="bg-[#cc9f62] text-[#211a13] px-4 py-2 md:px-8 md:py-2.5 rounded-full font-body font-semibold tracking-wide hover:bg-[#b88c51] transition-all duration-300 shadow-sm text-[13px] md:text-[15px] whitespace-nowrap">
+            Browse perfumes
+        </a>
     </div>
 </div>
 </header>
 <main>
 <!-- Hero Section -->
-<section class="relative h-[400px] md:h-[600px] flex items-center justify-center text-center overflow-hidden">
+<section class="relative home-shop-hero flex items-center justify-center text-center">
 <div class="absolute inset-0 z-0">
 <img width="800" height="600" alt="Luxury perfume display" fetchpriority="high" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmtO9ttwb0XdGBWLKMuZv0y-g7o4HLUGjLaiGuIp376V7cuhqD18yoBKdFZ5UdRHgekqfZcttR6WACav9uLmN0BTC5tjEgm76lBKAXy3RCzqjzIW9hK_c8dSJMbKRnHH10EIIzQdGkNYvkYWR8Z396GsRH5WlQZQTy9Z6XR3jzhE5IBlOUCdU8G6H2Uog0GL3xNUU2yHjGtidJYmMsHUhVUWV26qiqIIU9dB93wvyDQ6uA7o3WU1LI-w"/>
 <div class="absolute inset-0 hero-overlay"></div>
 </div>
 <div class="relative z-10 max-w-3xl px-4 md:px-lg mt-8 md:mt-0">
 <h1 class="font-display text-white text-[32px] leading-tight md:text-display mb-4 md:mb-md">
-                    Discover Your Signature Scent, Without the Luxury Price Tag.
+                    Discover your signature scent
                 </h1>
 <p class="text-white/90 font-body text-[14px] md:text-body mb-6 md:mb-xl max-w-xl mx-auto">
-                    Compare designer fragrances with affordable alternatives by scent notes and listed prices in INR.
+                    Search a perfume or clone. Compare bottle sizes and prices in India.
                 </p>
-<form id="catalogue-search" class="flex max-w-lg mx-auto bg-white rounded-full border-2 border-accent-gold overflow-hidden p-1 md:p-xs shadow-xl">
-<input id="home-search-input" aria-label="Search designer fragrances" autocomplete="off" class="flex-grow border-none focus:ring-0 px-4 py-2 md:px-lg md:py-md text-on-surface font-body outline-none text-[14px] md:text-base" placeholder="Search for a designer fragrance..." type="text"/>
+<form id="catalogue-search" action="/browse.html" method="get" class="flex max-w-lg mx-auto bg-white rounded-full border-2 border-accent-gold overflow-hidden p-1 md:p-xs shadow-xl">
+<input id="home-search-input" name="search" aria-label="Search perfumes, clones or brands" autocomplete="off" class="flex-grow border-none focus:ring-0 px-4 py-2 md:px-lg md:py-md text-on-surface font-body outline-none text-[14px] md:text-base" placeholder="Try Aventus or Armaf" type="text"/>
 <button type="submit" class="bg-accent-gold text-[#211a13] px-4 py-2 md:px-xl md:py-sm rounded-full font-button uppercase tracking-widest hover:opacity-90 transition-opacity text-[12px] md:text-[14px]">Search</button>
 </form>
 <div id="suggestions" class="gold-suggestions" hidden aria-label="Fragrance suggestions"></div>
 </div>
 </section>
 <!-- Category Chips -->
-<section class="max-w-container_max mx-auto py-8 md:py-xl px-4 md:px-lg">
+<section class="max-w-container_max mx-auto py-4 md:py-6 px-4 md:px-lg">
 <div class="flex flex-wrap justify-center gap-2 md:gap-md" id="category-filters">
 <button data-filter="all" class="filter-btn active px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold bg-accent-gold text-white font-button transition-colors text-[11px] md:text-[14px]">All</button>
 <button data-filter="date-night" class="filter-btn px-4 py-2 md:px-xl md:py-sm rounded-full border border-accent-gold text-accent-gold font-button hover:bg-accent-gold/10 transition-colors text-[11px] md:text-[14px]">Date Night</button>
@@ -117,7 +116,7 @@
 </div>
 </section>
 <!-- Luxury Perfumes and Alternatives -->
-<section class="max-w-container_max mx-auto py-xxl px-lg">
+<section class="max-w-container_max mx-auto py-7 md:py-10 px-4 md:px-lg">
 <div class="flex items-end justify-between mb-xl">
 <div>
 <h2 class="font-h2 text-h2 text-on-surface">Luxury Perfumes and Alternatives</h2>
@@ -126,7 +125,7 @@
 <a class="text-primary font-button hover:underline" href="/perfumes">View All Originals</a>
 </div>
 <p id="catalogue-status" role="status">Loading perfumes…</p>
-<div id="trending-container" class="gold-grid"></div>
+<div id="trending-container" aria-busy="true" class="gold-grid"></div>
 </section>
 <section class="max-w-container_max mx-auto px-4 md:px-lg pb-12" aria-labelledby="discovery-title">
     <h2 id="discovery-title" class="font-display text-[32px] mb-4">Find a scent for the occasion</h2>

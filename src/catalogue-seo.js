@@ -1,3 +1,4 @@
+import { isPublishedAlternative } from './shopping.js';
 import { escapeHtml as esc, formatPrice } from './gold-catalogue.js';
 
 export const aventusPrimary = 'creed';
@@ -68,7 +69,7 @@ export function collectionPages(rows) {
         if (original.category) addGroup(categories, original.category, original);
         for (const match of original.matches) {
             const clone = match.clone_perfumes;
-            if (!clone?.name || !clone.brand) continue;
+            if (!isPublishedAlternative(clone) || !clone.brand) continue;
             const entry = { original, clone, match };
             entries.push(entry);
             addGroup(cloneBrands, clone.brand, entry);
@@ -121,8 +122,9 @@ export function collectionPages(rows) {
         <h2>What does “similar scent” mean?</h2><p>A similar scent shares a recognisable part of the fragrance profile, such as a sandalwood base or a smoky opening. Read the individual comparison for the main difference before choosing.</p>`);
     addPage(pages, '/editorial-policy', 'Editorial policy and affiliate disclosure',
         'How Find Perfume Clones describes alternatives, presents prices and uses affiliate links.',
-        `<h2>How to read our comparisons</h2><p>Our catalogue groups fragrances by the original they are compared with. An inspired fragrance may follow the profile closely. A similar scent may share only a prominent note or style. Check the named edition, notes and comparison text.</p>
+        `<h2>How to read our comparisons</h2><p>Our catalogue groups fragrances by the original they are compared with. Editorial comparisons use published fragrance notes and product listings. A similar scent may share just one note or style. We label the bottle size and concentration when the source provides them.</p>
         <h2>Prices and availability</h2><p>Prices are catalogue references. Check the retailer for the current price, volume, stock and delivery to your address. Where a comparison describes a foreign listing, shipping and import costs may apply.</p>
+        <h2>Corrections</h2><p>Find Perfume Clones publishes these comparisons. If a bottle, price or seller link looks wrong, ${link('https://github.com/aryansingh7666/find-perfume-clones/issues', 'report a catalogue correction')} with the comparison URL and the source you checked.</p>
         <h2>Visitor privacy</h2><p>This website uses Google Analytics to measure visits and interactions such as clicks on retailer links. Google Analytics can use cookies and device information for these measurements. When you open a retailer’s website, its privacy policy applies. See ${link('https://policies.google.com/technologies/partner-sites', 'how Google uses data from sites that use its services')}.</p>
         <h2 id="affiliate-disclosure">Affiliate disclosure</h2><p>Find Perfume Clones may earn a commission when a purchase qualifies through a retailer link. The retailer sets prices, stock and delivery terms.</p>`);
 
